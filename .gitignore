@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+sync/last_report_stdout.json
+# Series input is committed gzip+base64 text (89MB -> ~5.3MB);
+# all compressed data in this repo is base64 UTF-8 text (.gz.b64).
+# the plain TSV is a local working copy only.
+extract_merged.tsv
+mof_pdf_metadata.tsv
+mof_sheet_metadata.tsv
