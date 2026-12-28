@@ -974,9 +974,7 @@ function ratioPct(p, name) {
   const g = refVal(name, p.y);  // GDP stored in trillion yen
   return g ? p.v / (g * 1e12) * 100 : null;
 }
-const PALETTE = ["#246", "#c33", "#282", "#c60", "#609", "#088", "#963",
-                 "#36c", "#a6a", "#660", "#069", "#933", "#396", "#cc3",
-                 "#669", "#c69", "#3a6", "#960", "#06c", "#666"];
+const PALETTE = ["#1a73e8", "#ea4335", "#34a853", "#fbbc04", "#9334e6", "#12b5cb", "#fa7b17", "#e52592", "#4285f4", "#00897b", "#a142f4", "#188038", "#c5221f", "#1967d2", "#e37400", "#7627bb", "#007b83", "#b80672", "#3c4043", "#80868b"];
 
 /* ---------- composition-group detection for stacked charts ---------- */
 // Components = sibling keywords of the selected keyword within the same
@@ -1170,16 +1168,16 @@ function secondarySeries(pts, view) {
   const series = [], axes = [];
   const annual = pts.filter(p => p.y < 100000);
   if (view.ratioNom || view.ratioReal)
-    axes.push({id: "pct", title: t("axis_ratio"), color: "#555",
+    axes.push({id: "pct", title: t("axis_ratio"), color: "#5f6368",
                includeZero: true});
   if (view.ratioNom) series.push({
-    label: t("ratio_nom"), color: "#c60", axis: "pct", axisTitle: t("axis_ratio"),
+    label: t("ratio_nom"), color: "#fa7b17", axis: "pct", axisTitle: t("axis_ratio"),
     breaks: refBreakPairs("nominal_gdp"),
     data: annual.map(p => ({y: p.y, v: ratioPct(p, "nominal_gdp")}))
                 .filter(d => d.v !== null),
   });
   if (view.ratioReal) series.push({
-    label: t("ratio_real"), color: "#609", axis: "pct", axisTitle: t("axis_ratio"),
+    label: t("ratio_real"), color: "#9334e6", axis: "pct", axisTitle: t("axis_ratio"),
     breaks: refBreakPairs("real_gdp"),
     data: annual.map(p => ({y: p.y, v: ratioPct(p, "real_gdp")}))
                 .filter(d => d.v !== null),
@@ -1198,20 +1196,20 @@ function secondarySeries(pts, view) {
     };
     const gdpAxis = () => {
       if (!axes.some(a => a.id === "gdp"))
-        axes.push({id: "gdp", title: t("axis_gdp"), color: "#8a6d00",
+        axes.push({id: "gdp", title: t("axis_gdp"), color: "#b06000",
                    includeZero: false, yenTrillion: true});
     };
     if (view.gdpNom) {
       const data = spanData("nominal_gdp");
       if (data.length) { gdpAxis(); series.push({
-        label: t("gdp_nom"), color: "#b8860b", axis: "gdp",
+        label: t("gdp_nom"), color: "#e37400", axis: "gdp",
         axisTitle: t("axis_gdp_right"),
         breaks: refBreakPairs("nominal_gdp"), data}); }
     }
     if (view.gdpReal) {
       const data = spanData("real_gdp");
       if (data.length) { gdpAxis(); series.push({
-        label: t("gdp_real"), color: "#4682b4", axis: "gdp",
+        label: t("gdp_real"), color: "#12b5cb", axis: "gdp",
         axisTitle: t("axis_gdp_2020"),
         breaks: refBreakPairs("real_gdp"), data}); }
     }
@@ -1219,9 +1217,9 @@ function secondarySeries(pts, view) {
       const data = spanData("real_gdp_growth");
       if (data.length) {
         axes.push({id: "gdpGrowth", title: t("gdp_growth"),
-                   color: "#a33", includeZero: true});
+                   color: "#ea4335", includeZero: true});
         series.push({
-          label: t("gdp_growth"), color: "#a33",
+          label: t("gdp_growth"), color: "#ea4335",
           axis: "gdpGrowth",
           axisTitle: t("gdp_growth"),
           breaks: refBreakPairs("real_gdp_growth"), data});
@@ -1234,10 +1232,10 @@ function secondarySeries(pts, view) {
       series.push({label, color, axis: axisId, axisTitle: title,
                    breaks: [], data});
     };
-    if (view.minWage) nominal("tokyo_min_wage", t("minwage"), "#282",
+    if (view.minWage) nominal("tokyo_min_wage", t("minwage"), "#34a853",
                               "wageHour", t("axis_minwage"));
     if (view.median) nominal("mhlw_scheduled_wage_median_monthly",
-      t("median"), "#088", "wageMonth", t("axis_median"));
+      t("median"), "#00897b", "wageMonth", t("axis_median"));
   }
   return {series, axes};
 }
@@ -1345,9 +1343,9 @@ const $ = id => document.getElementById(id);
 // a point never blends into the line it sits on. Overlay markers are
 // white-filled rings in the overlay colour (hollow, unlike the solid
 // orange main markers).
-const LINE_COLOR = "#1f4e79";
-const POINT_FILL = "#e8590c";
-const POINT_EDGE = "#5c1a00";
+const LINE_COLOR = "#1a73e8";
+const POINT_FILL = "#f29900";
+const POINT_EDGE = "#ffffff";
 function makeChart(canvasId, readoutId) {
   const cv = $(canvasId), readout = $(readoutId);
   let pts = [], view = {resolvedType: "line"}, geom = null, hover = null;
@@ -1397,7 +1395,7 @@ function makeChart(canvasId, readoutId) {
     ctx.clearRect(0, 0, cssW, cssH);
     ctx.font = "12.5px sans-serif";
     if (!pts.length) {
-      ctx.fillStyle = "#333"; ctx.fillText(t("no_data"), 20, 30);
+      ctx.fillStyle = "#5f6368"; ctx.fillText(t("no_data"), 20, 30);
       geom = null; return;
     }
     const type = view.resolvedType || "line";
@@ -1518,15 +1516,15 @@ function makeChart(canvasId, readoutId) {
     ticks.forEach((t, i) => {
       const y = Y(t);
       if (y < padT - 1 || y > padT + H + 1) return;
-      ctx.strokeStyle = t === 0 ? "#777" : "#ccc";
+      ctx.strokeStyle = t === 0 ? "#9aa0a6" : "#e8eaed";
       ctx.lineWidth = t === 0 ? 1.5 : 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + W, y); ctx.stroke();
-      ctx.fillStyle = "#222"; ctx.fillText(tickLabels[i], padL - 6, y);
+      ctx.fillStyle = "#3c4043"; ctx.fillText(tickLabels[i], padL - 6, y);
     });
     ctx.lineWidth = 1;
     // Left axis title above the plot, clamped inside the canvas.
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#222"; ctx.font = "bold 13px sans-serif";
+    ctx.fillStyle = "#3c4043"; ctx.font = "600 13px Inter, Noto Sans JP, sans-serif";
     const leftTitle = unit.label +
       (isNetDebt(view.seriesName, view.keyword)
         ? `（${t("net_debt_colon", {sign: netDebtSign()})}）` : "");
@@ -1560,18 +1558,18 @@ function makeChart(canvasId, readoutId) {
     for (const y of yearTicks(Math.ceil(xMin), Math.floor(xMax), maxLabels)) {
       const x = X(y);
       if (x < padL || x > padL + W) continue;
-      ctx.strokeStyle = "#e3e3e3";
+      ctx.strokeStyle = "#f1f3f4";
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + H); ctx.stroke();
       const label = String(y);
       const half = ctx.measureText(label).width / 2;
-      ctx.fillStyle = "#222";
+      ctx.fillStyle = "#3c4043";
       ctx.fillText(label, Math.max(half + 2, Math.min(cssW - half - 2, x)),
                    padT + H + 20);
     }
-    ctx.fillStyle = "#222";
+    ctx.fillStyle = "#3c4043";
     ctx.fillText(monthly ? t("axis_ym") : t("axis_year"), padL + W / 2, cssH - 6);
     // Plot frame + right axis lines
-    ctx.strokeStyle = "#555"; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "#9aa0a6"; ctx.lineWidth = 1.2;
     ctx.strokeRect(padL, padT, W, H);
     ctx.beginPath();
     for (const ax of secAxes) { ctx.moveTo(ax.x, padT); ctx.lineTo(ax.x, padT + H); }
@@ -1684,7 +1682,7 @@ function makeChart(canvasId, readoutId) {
     }
     if (hover && type !== "stacked" && !(type === "log" && hover.v <= 0)) {
       const x = X(hover.y), y = Y(yVal(hover));
-      ctx.strokeStyle = "#b00"; ctx.lineWidth = 2.4;
+      ctx.strokeStyle = "#d93025"; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 7); ctx.stroke();
       ctx.lineWidth = 1;
     }
