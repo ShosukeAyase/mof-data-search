@@ -1,0 +1,640 @@
+#!/usr/bin/env python3
+"""Apply Google-product-inspired UI to build_static_site.py without overwriting the original.
+
+Creates: build_static_site_google_ui.py
+Usage:
+    python3 apply_google_ui.py
+    python3 build_static_site_google_ui.py
+"""
+import re
+import sys
+from pathlib import Path
+
+SRC = Path("build_static_site.py")
+DST = Path("build_static_site_google_ui.py")
+
+GOOGLE_STYLE = r"""<style>
+:root {
+  --g-blue: #1a73e8;
+  --g-blue-hover: #1557b0;
+  --g-blue-tint: #e8f0fe;
+  --g-blue-text: #1967d2;
+  --g-surface: #f8f9fa;
+  --g-surface-2: #f0f4f9;
+  --g-card: #ffffff;
+  --g-border: #dadce0;
+  --g-border-soft: #e6e9ed;
+  --g-text: #202124;
+  --g-text-sub: #5f6368;
+  --g-green-bg: #e6f4ea;
+  --g-green-text: #137333;
+  --g-cat-bg: #e1f5fe;
+  --g-cat-text: #0277bd;
+  --g-shadow: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.04);
+  --g-shadow-hover: 0 1px 3px rgba(60, 64, 67, 0.14), 0 4px 8px 3px rgba(60, 64, 67, 0.06);
+  --g-radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0 0 3em;
+  background: var(--g-surface);
+  color: var(--g-text);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.g-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--g-border);
+}
+
+.g-header-inner,
+.g-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25em;
+}
+
+.g-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.75em 0 0.35em;
+}
+
+.g-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-width: 0;
+}
+
+.g-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--g-blue-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--g-text);
+}
+
+.langbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  align-items: center;
+  font-size: 0.85em;
+  color: var(--g-text-sub);
+}
+
+.langbar label {
+  margin: 0;
+  font-weight: 500;
+}
+
+#lang-select {
+  border: 1px solid var(--g-border);
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--g-text);
+  padding: 0.38em 0.9em;
+  font-size: 0.95em;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4em;
+  padding: 0.35em 0 0.65em;
+  margin: 0;
+  border-bottom: none;
+  overflow-x: auto;
+}
+
+.tabs button {
+  margin: 0;
+  padding: 0.5em 1.2em;
+  border: none;
+  background: transparent;
+  color: var(--g-text-sub);
+  font-size: 0.92em;
+  font-weight: 500;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tabs button:hover {
+  background: #f1f3f4;
+  color: var(--g-text);
+}
+
+.tabs button.active {
+  background: var(--g-blue-tint);
+  color: var(--g-blue-text);
+  font-weight: 600;
+}
+
+.g-source-strip {
+  margin: 1.1em 0;
+  padding: 0.65em 1em;
+  border-radius: 12px;
+  background: var(--g-surface-2);
+  border: 1px solid #dce3ec;
+}
+
+.g-source-strip .note {
+  margin: 0;
+  color: #444746;
+  font-size: 0.86em;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.g-card {
+  background: var(--g-card);
+  border: 1px solid var(--g-border-soft);
+  border-radius: var(--g-radius);
+  box-shadow: var(--g-shadow);
+  padding: 1em 1.2em;
+  margin-bottom: 1em;
+}
+
+.g-card:hover {
+  box-shadow: var(--g-shadow-hover);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em 0.95em;
+  align-items: flex-end;
+  margin: 0.5em 0;
+}
+
+.controls + .controls {
+  margin-top: 0.9em;
+  padding-top: 0.85em;
+  border-top: 1px solid #eef0f3;
+}
+
+.controls .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  min-width: 120px;
+}
+
+.controls .field span {
+  font-size: 0.78em;
+  color: var(--g-text-sub);
+  font-weight: 500;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+  max-width: 24em;
+  padding: 0.48em 0.72em;
+  border: 1px solid var(--g-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--g-text);
+  font-size: 0.92em;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:focus,
+input[type="number"]:focus,
+input[type="text"]:focus {
+  border-color: var(--g-blue);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
+}
+
+input[type="number"] { width: 6.8em; }
+#min-ministry, #min-series { max-width: 38em; }
+
+/* Comparison overlay checkboxes styled as clean Material chips */
+.controls > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0.36em 0.72em;
+  border: 1px solid var(--g-border);
+  border-radius: 8px;
+  background: #fff;
+  color: #3c4043;
+  font-size: 0.84em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.controls > label:hover {
+  background: #f1f3f4;
+}
+
+.controls > label:has(input:checked) {
+  background: var(--g-blue-tint);
+  border-color: #aecbfa;
+  color: var(--g-blue-text);
+}
+
+button {
+  margin-left: 0;
+  padding: 0.52em 1.25em;
+  border: none;
+  border-radius: 9999px;
+  background: var(--g-blue);
+  color: #fff;
+  font-size: 0.88em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  background: var(--g-blue-hover);
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.32);
+}
+
+.note {
+  color: var(--g-text-sub);
+  font-size: 0.86em;
+  margin: 0.45em 0;
+}
+
+.warn {
+  color: #c5221f;
+  font-weight: 600;
+}
+
+canvas {
+  width: 100%;
+  height: 440px;
+  border: 1px solid var(--g-border-soft);
+  border-radius: 12px;
+  display: block;
+  background: #fff;
+  direction: ltr;
+}
+
+.legend {
+  font-size: 0.88em;
+  margin: 0.65em 0 0.2em;
+  color: #3c4043;
+}
+
+.readout {
+  min-height: 1.5em;
+  font-size: 0.92em;
+  font-weight: 500;
+  color: var(--g-text);
+  margin: 0.3em 0;
+}
+
+.g-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--g-border-soft);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88em;
+  background: #fff;
+}
+
+th, td {
+  border: none;
+  border-bottom: 1px solid #eef0f3;
+  padding: 0.62em 0.85em;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f8f9fa;
+  color: var(--g-text-sub);
+  font-weight: 600;
+  font-size: 0.84em;
+  white-space: nowrap;
+}
+
+tr:hover td {
+  background: #f8fbff;
+}
+
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+td a {
+  color: var(--g-blue);
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+/* Search panel (Google Search inspired) */
+.g-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65em 0.85em;
+  align-items: center;
+  margin: 0.75em 0;
+}
+
+.g-search-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: 0.88em;
+  color: var(--g-text-sub);
+}
+
+#sq {
+  min-width: 260px;
+  max-width: 100%;
+  border-radius: 9999px;
+  padding: 0.58em 1.1em;
+}
+
+.hit {
+  background: #fff;
+  border: 1px solid var(--g-border-soft);
+  border-radius: 12px;
+  padding: 0.85em 1.1em;
+  margin: 0.65em 0;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.04);
+}
+
+.hit a {
+  color: #1a0dab;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hit a:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  color: var(--g-text-sub);
+  font-size: 0.82em;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 9999px;
+  font-size: 0.76em;
+  font-weight: 600;
+  margin-left: 0.45em;
+  vertical-align: middle;
+}
+
+.badge-cat { background: var(--g-cat-bg); color: var(--g-cat-text); }
+.badge-fts { background: var(--g-green-bg); color: var(--g-green-text); }
+.snippet { color: #3c4043; font-size: 0.9em; margin-top: 0.25em; }
+mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
+
+/* RTL Support for Arabic / Hebrew */
+[dir="rtl"] .controls,
+[dir="rtl"] .tabs,
+[dir="rtl"] .g-topbar,
+[dir="rtl"] .g-search-bar {
+  flex-direction: row-reverse;
+}
+[dir="rtl"] .badge { margin-left: 0; margin-right: 0.45em; }
+
+@media (max-width: 640px) {
+  .g-card { padding: 0.85em 0.9em; border-radius: 12px; }
+  canvas { height: 320px; }
+  #sq { width: 100%; min-width: 0; }
+}
+</style>
+"""
+
+GOOGLE_BODY = r"""<body>
+<header class="g-header">
+  <div class="g-header-inner">
+    <div class="g-topbar">
+      <div class="g-brand">
+        <div class="g-brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="13" width="4" height="8" rx="1.5" fill="#1a73e8"/>
+            <rect x="10" y="8" width="4" height="13" rx="1.5" fill="#34a853"/>
+            <rect x="17" y="4" width="4" height="17" rx="1.5" fill="#fbbc04"/>
+            <circle cx="5" cy="9" r="2" fill="#ea4335"/>
+          </svg>
+        </div>
+        <h1 data-i18n="h1">財務省データ検索</h1>
+      </div>
+      <div class="langbar">
+        <label for="lang-select" data-i18n="language">言語</label>
+        <select id="lang-select"></select>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="tabbtn-doc" class="active" data-i18n="tab_doc">資料別</button>
+      <button id="tabbtn-min" data-i18n="tab_min">省庁別</button>
+      <button id="tabbtn-search" data-i18n="tab_search">検索</button>
+    </div>
+  </div>
+</header>
+
+<main class="g-main">
+  <div class="g-source-strip">
+    <p class="note" id="source-note"></p>
+  </div>
+
+  <section id="panel-doc" class="panel active">
+    <div class="g-card">
+      <div class="controls">
+        <div class="field"><span data-i18n="category">大分類</span><select id="doc-category"></select></div>
+        <div class="field"><span data-i18n="series">系列（資料）</span><select id="doc-series"></select></div>
+        <div class="field"><span data-i18n="revision">区分</span><select id="doc-revision"></select></div>
+        <div class="field" id="doc-account-field" style="display:none"><span data-i18n="account">会計</span><select id="doc-account"></select></div>
+        <div class="field"><span data-i18n="item">項目</span><select id="doc-keyword"></select></div>
+        <div class="field" id="doc-region-field" style="display:none"><span data-i18n="region">地域・国</span><select id="doc-region"></select></div>
+        <div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="doc-y0"></div>
+        <div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="doc-y1"></div>
+        <button id="doc-csv" data-i18n="csv_download">CSVダウンロード</button>
+      </div>
+      <p class="note" id="doc-catnote"></p>
+      <p class="note" id="doc-loading"></p>
+      <div class="controls">
+        <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="doc-type">
+          <option value="auto" data-i18n="type_auto">自動</option>
+          <option value="line" data-i18n="type_line">折れ線</option>
+          <option value="bar" data-i18n="type_bar">棒</option>
+          <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
+          <option value="log" data-i18n="type_log">対数折れ線</option>
+        </select></div>
+        <label><input type="checkbox" id="doc-ratio-nom"> <span data-i18n="ratio_nom">名目GDP比</span></label>
+        <label><input type="checkbox" id="doc-ratio-real"> <span data-i18n="ratio_real">実質GDP比</span></label>
+        <label><input type="checkbox" id="doc-gdp-nom"> <span data-i18n="gdp_nom">名目GDP額面</span></label>
+        <label><input type="checkbox" id="doc-gdp-real"> <span data-i18n="gdp_real">実質GDP額面（2020年価格・連鎖価格表示）</span></label>
+        <label><input type="checkbox" id="doc-gdp-growth"> <span data-i18n="gdp_growth">実質GDP成長率（前年度比%）</span></label>
+        <label><input type="checkbox" id="doc-minwage"> <span data-i18n="minwage">東京最低賃金</span></label>
+        <label><input type="checkbox" id="doc-median"> <span data-i18n="median">厚労省の所定内給与中位数（月額、賞与・残業除く）</span></label>
+      </div>
+    </div>
+
+    <div class="g-card">
+      <canvas id="doc-chart"></canvas>
+      <div id="doc-legend" class="legend"></div>
+      <p class="readout" id="doc-readout"></p>
+      <p class="note" id="doc-refnote"></p>
+      <p class="note" data-i18n="chart_note_doc"></p>
+    </div>
+
+    <div class="g-card">
+      <div class="g-table-wrap">
+        <table id="doc-points"><thead><tr>
+          <th data-i18n="th_year">年度</th><th data-i18n="th_value">値</th><th data-i18n="th_raw">原表記</th><th data-i18n="th_source">出典（文書名・ページ）</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-min" class="panel">
+    <div class="g-card">
+      <div class="controls">
+        <div class="field"><span data-i18n="ministry_label">省庁・所管（現行／旧／その他）</span><select id="min-ministry"></select></div>
+        <div class="field"><span data-i18n="breakdown_label">内訳項目（資料・区分別）</span><select id="min-series"></select></div>
+        <div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="min-y0"></div>
+        <div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="min-y1"></div>
+        <button id="min-csv" data-i18n="csv_download">CSVダウンロード</button>
+      </div>
+      <div class="controls">
+        <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="min-type">
+          <option value="auto" data-i18n="type_auto">自動</option>
+          <option value="line" data-i18n="type_line">折れ線</option>
+          <option value="bar" data-i18n="type_bar">棒</option>
+          <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
+          <option value="log" data-i18n="type_log">対数折れ線</option>
+        </select></div>
+        <label><input type="checkbox" id="min-ratio-nom"> <span data-i18n="ratio_nom">名目GDP比</span></label>
+        <label><input type="checkbox" id="min-ratio-real"> <span data-i18n="ratio_real">実質GDP比</span></label>
+        <label><input type="checkbox" id="min-gdp-nom"> <span data-i18n="gdp_nom">名目GDP額面</span></label>
+        <label><input type="checkbox" id="min-gdp-real"> <span data-i18n="gdp_real">実質GDP額面（2020年価格・連鎖価格表示）</span></label>
+        <label><input type="checkbox" id="min-gdp-growth"> <span data-i18n="gdp_growth">実質GDP成長率（前年度比%）</span></label>
+        <label><input type="checkbox" id="min-minwage"> <span data-i18n="minwage">東京最低賃金</span></label>
+        <label><input type="checkbox" id="min-median"> <span data-i18n="median">厚労省の所定内給与中位数（月額、賞与・残業除く）</span></label>
+      </div>
+      <p class="note" id="min-loading"></p>
+    </div>
+
+    <div class="g-card">
+      <canvas id="min-chart"></canvas>
+      <div id="min-legend" class="legend"></div>
+      <p class="readout" id="min-readout"></p>
+      <p class="note" id="min-refnote"></p>
+      <p class="note" data-i18n="chart_note_min1"></p>
+      <p class="note" data-i18n="chart_note_min2"></p>
+    </div>
+
+    <div class="g-card">
+      <div class="g-table-wrap">
+        <table id="min-points"><thead><tr>
+          <th data-i18n="th_year">年度</th><th data-i18n="th_value">値</th><th data-i18n="th_raw">原表記</th><th data-i18n="th_source">出典（文書名・ページ）</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-search" class="panel">
+    <div class="g-card">
+      <p class="note"><span data-i18n="search_note"></span> <span class="badge badge-cat" data-i18n="badge_cat">カタログ一致</span>／<span class="badge badge-fts" data-i18n="badge_fts">全文一致</span></p>
+      <p id="search-status" class="note" data-i18n="search_loading">カタログと全文検索インデックスを読み込み中…</p>
+      <div class="g-search-bar">
+        <label><span data-i18n="keyword">キーワード</span> <input type="text" id="sq" size="32" data-i18n-ph="keyword_placeholder" placeholder="例：税制改正 予算"></label>
+        <label><span data-i18n="doc_type">種別</span> <select id="sty">
+          <option value="" data-i18n="all">すべて</option>
+          <option value="pdf">PDF</option>
+          <option value="sheet" data-i18n="spreadsheet">スプレッドシート</option>
+        </select></label>
+        <label><span data-i18n="host">ホスト</span> <select id="shost"><option value="" data-i18n="all">すべて</option></select></label>
+        <button id="ssearch" data-i18n="search_btn">検索</button>
+      </div>
+      <p id="search-hits" class="note"></p>
+    </div>
+    <div id="search-results"></div>
+  </section>
+</main>
+"""
+
+
+def main() -> int:
+    if not SRC.exists():
+        print(f"ERROR: {SRC} not found in {Path.cwd()}", file=sys.stderr)
+        return 1
+
+    text = SRC.read_text(encoding="utf-8")
+
+    # Replace <style>...</style>
+    new_text, n_style = re.subn(
+        r"<style>.*?</style>",
+        lambda _: GOOGLE_STYLE,
+        text,
+        count=1,
+        flags=re.S,
+    )
+    if n_style != 1:
+        print(f"ERROR: Expected 1 <style> block, matched {n_style}", file=sys.stderr)
+        return 1
+
+    # Replace <body>... up to the first <script>
+    new_text, n_body = re.subn(
+        r"<body>.*?(?=<script)",
+        lambda _: GOOGLE_BODY + "\n",
+        new_text,
+        count=1,
+        flags=re.S,
+    )
+    if n_body != 1:
+        print(f"ERROR: Expected 1 <body>...<script> block, matched {n_body}", file=sys.stderr)
+        return 1
+
+    DST.write_text(new_text, encoding="utf-8")
+    print(f"Created {DST} successfully (original {SRC} unchanged).")
+    print(f"Next step: run `python3 {DST}` to rebuild docs/index.html with the Google-style UI.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
