@@ -341,6 +341,7 @@ def main() -> int:
     ap.add_argument("--url", help="bb.mof.go.jp archive URL to fetch directly")
     ap.add_argument("--input-dir", help="Directory containing local kamoku .zip/.csv files")
     ap.add_argument("--from-merged", help="Fallback: build searchable records from extract_merged.tsv")
+    ap.add_argument("--reclean-json", help="Re-clean, deduplicate & normalize units on an existing kamoku_breakdown.json")
     ap.add_argument("--out-dir", default="kamoku_out")
     args = ap.parse_args()
 
@@ -401,6 +402,48 @@ def main() -> int:
                     else:
                         all_records.extend(parse_csv_bytes(raw, str(fp)))
 
+    if not all_records and args.reclean_json:
+        rj = Path(args.reclean_json)
+        if rj.exists() and rj.stat().st_size > 2:
+            raw_docs = json.loads(rj.read_text(encoding="utf-8"))
+            if isinstance(raw_docs, list):
+                for r in raw_docs:
+                    src = str(r.get("source") or "")
+                    sf, tl = detect_table_meta(src)
+                    if r.get("source_file"):
+                        sf = str(r["source_file"])
+                    amt = r.get("amount_thousand_yen")
+                    prev = r.get("prev_amount_thousand_yen")
+                    unit_det = str(r.get("unit_detected") or "")
+                    if not unit_det and re.search(r"(?:77|78)\d{3}[ab]?\.csv$", sf.lower()):
+                        if isinstance(amt, (int, float)):
+                            amt = round(amt * 0.001, 1)
+                        if isinstance(prev, (int, float)):
+                            prev = round(prev * 0.001, 1)
+                        unit_det = "円(推定→千円換算)"
+                    ag = str(r.get("agency") or "")
+                    org = str(r.get("org") or "")
+                    kou = str(r.get("kou") or "")
+                    moku = str(r.get("moku") or "")
+                    detail = str(r.get("detail") or "")
+                    all_records.append({
+                        "agency": ag,
+                        "org": org,
+                        "org_type": r.get("org_type") or classify_org_type(org),
+                        "kou": kou,
+                        "moku": moku,
+                        "detail": detail,
+                        "amount_thousand_yen": amt,
+                        "prev_amount_thousand_yen": prev,
+                        "amount_raw": r.get("amount_raw") or "",
+                        "unit_detected": unit_det or "千円",
+                        "source_file": sf,
+                        "table_level": r.get("table_level") or tl,
+                        "is_summary": bool(r.get("is_summary")) if "is_summary" in r else is_summary_row(ag, org, kou, moku, detail, tl),
+                        "source": src,
+                    })
+                print(f"Re-cleaned {len(all_records):,} rows from {rj}")
+
     if not all_records and args.from_merged:
         mp = Path(args.from_merged)
         if mp.exists():
@@ -413,7 +456,7 @@ def main() -> int:
 
     out_json = out_dir / "kamoku_breakdown.json"
     out_tsv = out_dir / "kamoku_breakdown.tsv"
-    out_json.write_text(json.dumps(all_records, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_json.write_text(json.dumps(all_records, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     fieldnames = [
         "agency", "org", "org_type", "kou", "moku", "detail",
