@@ -669,6 +669,51 @@ def main() -> int:
             n_colors += new_text.count(old_c)
             new_text = new_text.replace(old_c, new_c)
 
+    # Force all non-log monetary axes (main Y-axis and secondary GDP axis) to start at 0
+    old_main_zero = (
+        '      if (type === "bar" || type === "stacked" || dLo < 0 && dHi > 0 ||\n'
+        '          (dLo >= 0 && dLo < 0.25 * dHi) || (dHi <= 0 && dHi > 0.25 * dLo)) {\n'
+        '        dLo = Math.min(0, dLo); dHi = Math.max(0, dHi);\n'
+        '      }'
+    )
+    new_main_zero = (
+        '      // Always include 0 on non-log monetary axes\n'
+        '      dLo = Math.min(0, dLo); dHi = Math.max(0, dHi);'
+    )
+    n_zero = 0
+    if old_main_zero in new_text:
+        new_text = new_text.replace(old_main_zero, new_main_zero, 1)
+        n_zero += 1
+
+    # Prevent negative padding below 0 when all values are non-negative
+    old_pad = '      lo -= pad; hi += pad;'
+    new_pad = '      lo = dLo < 0 ? lo - pad : 0; hi += pad;'
+    if old_pad in new_text:
+        new_text = new_text.replace(old_pad, new_pad, 1)
+        n_zero += 1
+
+    # Force secondary GDP monetary axis to include 0 (and start at 0 when non-negative)
+    old_gdp_zero = 'includeZero: false, yenTrillion: true'
+    new_gdp_zero = 'includeZero: true, min: 0, yenTrillion: true'
+    if old_gdp_zero in new_text:
+        new_text = new_text.replace(old_gdp_zero, new_gdp_zero)
+        n_zero += 1
+
+    # Also update tick filtering for main axis when clamped at 0 so negative ticks aren't shown
+    old_main_ticks = (
+        '      tickLabels = ticks.map(t => fmtAxisTick(t, nt.step, unit));\n'
+        '      lo = Math.min(dLo, ticks[0]); hi = Math.max(dHi, ticks[ticks.length - 1]);'
+    )
+    new_main_ticks = (
+        '      if (dLo >= 0) ticks = ticks.filter(t => t >= 0);\n'
+        '      tickLabels = ticks.map(t => fmtAxisTick(t, nt.step, unit));\n'
+        '      lo = dLo >= 0 ? 0 : Math.min(dLo, ticks[0]); hi = Math.max(dHi, ticks[ticks.length - 1]);'
+    )
+    if old_main_ticks in new_text:
+        new_text = new_text.replace(old_main_ticks, new_main_ticks, 1)
+        n_zero += 1
+
+    print(f"Applied {n_zero} zero-baseline axis rules.")
     DST.write_text(new_text, encoding="utf-8")
     print(f"Created {DST} successfully (original {SRC} unchanged; updated {n_colors} color rules).")
     print(f"Next step: run `python3 {DST} --out docs` to rebuild docs/index.html with the Google-style UI.")
