@@ -582,6 +582,7 @@ GOOGLE_BODY = r"""<body>
       <button id="tabbtn-doc" class="active" data-i18n="tab_doc">資料別</button>
       <button id="tabbtn-min" data-i18n="tab_min">省庁別</button>
       <button id="tabbtn-search" data-i18n="tab_search">検索</button>
+      <button id="tabbtn-kamoku" type="button">科目別（内局・外局）</button>
     </div>
   </div>
 </header>
@@ -704,6 +705,50 @@ GOOGLE_BODY = r"""<body>
       <p id="search-hits" class="note"></p>
     </div>
     <div id="search-results"></div>
+  </section>
+
+  <section id="panel-kamoku" class="panel">
+    <div class="g-card">
+      <div class="controls">
+        <div class="field"><span>所管（省庁）</span><select id="km-agency"><option value="">すべて</option></select></div>
+        <div class="field"><span>組織種別</span><select id="km-org-type">
+          <option value="">すべて</option>
+          <option value="内部部局">内部部局</option>
+          <option value="内部部局・官房">内部部局・官房</option>
+          <option value="外局">外局</option>
+          <option value="特別の機関">特別の機関</option>
+          <option value="その他">その他</option>
+        </select></div>
+        <div class="field"><span>組織（内閣官房・金融庁・国税庁等）</span><select id="km-org"><option value="">すべて</option></select></div>
+        <div class="field"><span>項・目 キーワード</span><input type="text" id="km-q" placeholder="例：税務、金融監督、給与"></div>
+        <button id="km-csv" type="button">CSVダウンロード</button>
+      </div>
+      <p class="note" id="km-status">「科目別（内局・外局）」タブを開くと docs/kamoku_breakdown.json を読み込みます。</p>
+      <div class="controls" id="km-summary" style="gap:1.5em;font-size:0.9em;border-top:1px solid #eef0f3;padding-top:0.7em;margin-top:0.5em">
+        <span>一致件数: <strong id="km-count">0</strong> 件</span>
+        <span>合計要求・予算額: <strong id="km-total">0</strong> 千円</span>
+      </div>
+    </div>
+
+    <div class="g-card">
+      <div class="g-table-wrap">
+        <table id="km-table">
+          <thead>
+            <tr>
+              <th>所管</th>
+              <th>組織</th>
+              <th>種別</th>
+              <th>項</th>
+              <th>目</th>
+              <th class="num">本年度額（千円）</th>
+              <th class="num">前年度額（千円）</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="km-note" style="margin-top:0.6em"></p>
+    </div>
   </section>
 </main>
 """
@@ -893,6 +938,161 @@ def main() -> int:
       applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
+})();
+</script>
+<script>
+(function () {
+  const tabKamoku = document.getElementById("tabbtn-kamoku");
+  const panelKamoku = document.getElementById("panel-kamoku");
+  if (!tabKamoku || !panelKamoku) return;
+
+  const otherTabs = ["tabbtn-doc", "tabbtn-min", "tabbtn-search"]
+    .map(id => document.getElementById(id)).filter(Boolean);
+  const otherPanels = ["panel-doc", "panel-min", "panel-search"]
+    .map(id => document.getElementById(id)).filter(Boolean);
+
+  let kmData = null;
+  let kmFiltered = [];
+  let kmLoading = false;
+
+  const elAgency = document.getElementById("km-agency");
+  const elOrgType = document.getElementById("km-org-type");
+  const elOrg = document.getElementById("km-org");
+  const elQ = document.getElementById("km-q");
+  const elStatus = document.getElementById("km-status");
+  const elCount = document.getElementById("km-count");
+  const elTotal = document.getElementById("km-total");
+  const elBody = document.querySelector("#km-table tbody");
+  const elNote = document.getElementById("km-note");
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function fmtNum(v) {
+    return (typeof v === "number" && isFinite(v)) ? v.toLocaleString("ja-JP") : "—";
+  }
+
+  function fillSelect(sel, values) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">すべて</option>' +
+      values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    if (values.includes(cur)) sel.value = cur;
+  }
+
+  function syncOrgOptions() {
+    if (!kmData) return;
+    const ag = elAgency.value;
+    const ot = elOrgType.value;
+    const orgs = [...new Set(kmData
+      .filter(r => (!ag || r.agency === ag) && (!ot || r.org_type === ot))
+      .map(r => r.org).filter(Boolean))].sort();
+    fillSelect(elOrg, orgs);
+  }
+
+  function renderKamoku() {
+    if (!kmData) return;
+    const ag = elAgency.value;
+    const ot = elOrgType.value;
+    const org = elOrg.value;
+    const q = (elQ.value || "").trim().toLowerCase();
+
+    kmFiltered = kmData.filter(r => {
+      if (ag && r.agency !== ag) return false;
+      if (ot && r.org_type !== ot) return false;
+      if (org && r.org !== org) return false;
+      if (q && !(`${r.agency} ${r.org} ${r.kou} ${r.moku}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const total = kmFiltered.reduce((acc, r) => acc + (typeof r.amount_thousand_yen === "number" ? r.amount_thousand_yen : 0), 0);
+    elCount.textContent = kmFiltered.length.toLocaleString("ja-JP");
+    elTotal.textContent = total.toLocaleString("ja-JP");
+
+    const limit = 300;
+    const slice = kmFiltered.slice(0, limit);
+    elBody.innerHTML = slice.map(r => `
+      <tr>
+        <td>${esc(r.agency)}</td>
+        <td>${esc(r.org)}</td>
+        <td><span class="badge badge-cat" style="margin:0">${esc(r.org_type)}</span></td>
+        <td>${esc(r.kou)}</td>
+        <td>${esc(r.moku)}</td>
+        <td class="num">${fmtNum(r.amount_thousand_yen)}</td>
+        <td class="num">${fmtNum(r.prev_amount_thousand_yen)}</td>
+      </tr>
+    `).join("");
+
+    elNote.textContent = kmFiltered.length > limit
+      ? `上位 ${limit.toLocaleString("ja-JP")} 件を表示中（全 ${kmFiltered.length.toLocaleString("ja-JP")} 件）。全件はCSVダウンロードで取得できます。`
+      : `表示件数：${kmFiltered.length.toLocaleString("ja-JP")} 件`;
+  }
+
+  async function ensureKamokuLoaded() {
+    if (kmData !== null || kmLoading) return;
+    kmLoading = true;
+    elStatus.textContent = "科目別データ（kamoku_breakdown.json）を読み込み中…";
+    try {
+      const resp = await fetch("./kamoku_breakdown.json", { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      if (!Array.isArray(json)) throw new Error("JSON配列ではありません");
+      kmData = json;
+      const agencies = [...new Set(kmData.map(r => r.agency).filter(Boolean))].sort();
+      fillSelect(elAgency, agencies);
+      syncOrgOptions();
+      elStatus.textContent = kmData.length
+        ? `読み込み完了：${kmData.length.toLocaleString("ja-JP")} 件（所管 ${agencies.length} 区分）`
+        : "kamoku_breakdown.json は空です（bb.mof.go.jp のCSVリンクが取得でき次第自動反映されます）。";
+      renderKamoku();
+    } catch (err) {
+      kmData = [];
+      elStatus.textContent = "科目別データ（docs/kamoku_breakdown.json）がまだ配置されていません。sync-mof.yml で kamoku_out/kamoku_breakdown.json を docs/ へコピーしてから再実行してください。";
+      elBody.innerHTML = "";
+    } finally {
+      kmLoading = false;
+    }
+  }
+
+  tabKamoku.addEventListener("click", () => {
+    otherTabs.forEach(t => t.classList.remove("active"));
+    otherPanels.forEach(p => p.classList.remove("active"));
+    tabKamoku.classList.add("active");
+    panelKamoku.classList.add("active");
+    ensureKamokuLoaded();
+  });
+
+  otherTabs.forEach(t => {
+    t.addEventListener("click", () => {
+      tabKamoku.classList.remove("active");
+      panelKamoku.classList.remove("active");
+    });
+  });
+
+  elAgency.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
+  elOrgType.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
+  elOrg.addEventListener("change", renderKamoku);
+  elQ.addEventListener("input", renderKamoku);
+
+  document.getElementById("km-csv").addEventListener("click", () => {
+    if (!kmFiltered.length) return;
+    const header = "所管,組織,種別,項,目,本年度額(千円),前年度額(千円),出典\n";
+    const rows = kmFiltered.map(r => [
+      r.agency, r.org, r.org_type, r.kou, r.moku,
+      r.amount_thousand_yen ?? "", r.prev_amount_thousand_yen ?? "", r.source ?? ""
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kamoku_breakdown_filtered.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
 })();
 </script>
 </body>"""
