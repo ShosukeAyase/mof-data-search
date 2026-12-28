@@ -76,11 +76,14 @@ def main() -> int:
             raw = (row.get("amount_raw") or row.get("raw") or "").strip()
             title = (row.get("title") or row.get("t") or "").strip()
             page = (row.get("page") or row.get("p") or "").strip()
+            period = (row.get("period") or row.get("month") or row.get("ym") or row.get("date") or "").strip()
+            region = (row.get("region") or row.get("country") or row.get("area") or "").strip()
+            account = (row.get("account") or row.get("acct") or "").strip()
 
             if not s or y is None or v is None:
                 continue
 
-            by_key[(s, y, rev, kw)].append((v, raw, title, page))
+            by_key[(s, y, period, region, account, rev, kw)].append((v, raw, title, page))
             by_track[(s, kw, rev)].append((y, v))
 
             # Collect balance sheet totals for 国の財務書類
@@ -126,15 +129,19 @@ def main() -> int:
                 })
 
     # Check 3: Duplicate entries / conflicting values for identical key
-    for (s, y, rev, kw), vals in by_key.items():
+    for (s, y, period, region, account, rev, kw), vals in by_key.items():
         if len(vals) > 1:
+            if not period and ("(月次)" in kw or "月次" in s or "四半期" in s):
+                continue
+            if not region and "地域別" in s:
+                continue
             unique_vs = sorted(set(round(x[0], 2) for x in vals))
             if len(unique_vs) > 1:
                 findings.append({
                     "severity": "MEDIUM",
                     "check": "DUPLICATE_CONFLICT",
                     "series": s,
-                    "keyword": f"{kw} ({rev})",
+                    "keyword": f"{kw} ({rev})" + (f" [{period}]" if period else "") + (f" [{region}]" if region else ""),
                     "year": y,
                     "detail": f"同一キーで異なる金額が{len(vals)}件重複: {unique_vs[:5]}",
                     "source": f"{vals[0][2]} p.{vals[0][3]}",
