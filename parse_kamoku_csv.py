@@ -78,7 +78,15 @@ def classify_org_type(org_name: str) -> str:
 
 def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
     text = decode_bytes(raw)
-    reader = csv.DictReader(io.StringIO(text))
+    lines = text.splitlines()
+    if not lines:
+        return []
+    header_idx = 0
+    for i, ln in enumerate(lines[:15]):
+        if any(k in ln for k in ("所管", "主管")) and any(k in ln for k in ("組織", "部局", "項", "目")):
+            header_idx = i
+            break
+    reader = csv.DictReader(io.StringIO("\n".join(lines[header_idx:])))
     records = []
     if not reader.fieldnames:
         return records
@@ -143,6 +151,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", help="Local kamoku CSV file path")
     ap.add_argument("--from-html", help="Saved bb.mof.go.jp archive HTML to discover & download CSV links")
+    ap.add_argument("--url", help="bb.mof.go.jp archive URL to fetch directly (e.g. https://www.bb.mof.go.jp/archive/reiwa7.html)")
     ap.add_argument("--out-dir", default="kamoku_out")
     args = ap.parse_args()
 
@@ -158,11 +167,26 @@ def main() -> int:
         else:
             all_records.extend(parse_csv_bytes(raw, str(p)))
 
+    html_sources = []
     if args.from_html:
         html_path = Path(args.from_html)
         if html_path.exists():
-            urls = find_data_links_in_html(html_path.read_bytes())
-            print(f"Found {len(urls)} CSV/ZIP links in {html_path}")
+            html_sources.append((str(html_path), html_path.read_bytes(), "https://www.bb.mof.go.jp/archive/"))
+        else:
+            print(f"WARN: --from-html file not found: {html_path}")
+    if args.url:
+        try:
+            req = urllib.request.Request(args.url, headers={"User-Agent": "Mozilla/5.0 mof-data-search-parser/1.0"})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                html_sources.append((args.url, resp.read(), args.url))
+            print(f"Fetched archive HTML from {args.url}")
+        except Exception as e:
+            print(f"WARN: failed to fetch archive HTML {args.url}: {e}")
+
+    for src_label, src_bytes, base_url in html_sources:
+        if True:
+            urls = find_data_links_in_html(src_bytes, base_url=base_url)
+            print(f"Found {len(urls)} CSV/ZIP links in {src_label}")
             for url in urls[:40]:
                 try:
                     req = urllib.request.Request(url, headers={"User-Agent": "mof-data-search-parser/1.0"})
