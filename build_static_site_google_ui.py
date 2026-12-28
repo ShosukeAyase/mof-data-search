@@ -558,6 +558,112 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
 }
 [dir="rtl"] .badge { margin-left: 0; margin-right: 0.45em; }
 
+/* Dark Mode (Google Material 3 dark palette) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.38em 0.78em;
+  border: 1px solid var(--g-border);
+  border-radius: 9999px;
+  background: var(--g-card);
+  color: var(--g-text);
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover {
+  background: #f1f3f4;
+  box-shadow: none;
+}
+
+[data-theme="dark"] {
+  --g-blue: #8ab4f8;
+  --g-blue-hover: #aecbfa;
+  --g-blue-tint: rgba(138, 180, 248, 0.16);
+  --g-blue-text: #8ab4f8;
+  --g-surface: #131314;
+  --g-surface-2: #1e1f20;
+  --g-card: #1e1f20;
+  --g-border: #3c4043;
+  --g-border-soft: #303134;
+  --g-text: #e8eaed;
+  --g-text-sub: #9aa0a6;
+  --g-green-bg: rgba(129, 201, 149, 0.18);
+  --g-green-text: #81c995;
+  --g-cat-bg: rgba(120, 217, 236, 0.18);
+  --g-cat-text: #78d9ec;
+  --g-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --g-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .g-header {
+  background: rgba(19, 19, 20, 0.94);
+}
+[data-theme="dark"] .g-source-strip {
+  border-color: #303134;
+}
+[data-theme="dark"] .g-source-strip .note {
+  color: #c4c7c5;
+}
+[data-theme="dark"] .tabs button:hover,
+[data-theme="dark"] .theme-toggle:hover,
+[data-theme="dark"] .controls > label:hover {
+  background: #28292a;
+}
+[data-theme="dark"] #lang-select,
+[data-theme="dark"] select,
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] .controls > label,
+[data-theme="dark"] table,
+[data-theme="dark"] .hit {
+  background: #202124;
+  color: var(--g-text);
+  border-color: var(--g-border);
+}
+[data-theme="dark"] .controls > label:has(input:checked) {
+  background: var(--g-blue-tint);
+  border-color: rgba(138, 180, 248, 0.45);
+  color: var(--g-blue-text);
+}
+[data-theme="dark"] th {
+  background: #28292a;
+  color: #bdc1c6;
+}
+[data-theme="dark"] th,
+[data-theme="dark"] td {
+  border-bottom-color: #303134;
+}
+[data-theme="dark"] tr:hover td {
+  background: #28292a;
+}
+[data-theme="dark"] .controls + .controls {
+  border-top-color: #303134;
+}
+[data-theme="dark"] button:not(.tabs button):not(.theme-toggle) {
+  color: #202124;
+}
+[data-theme="dark"] .legend,
+[data-theme="dark"] .snippet {
+  color: #bdc1c6;
+}
+[data-theme="dark"] .hit a {
+  color: #8ab4f8;
+}
+[data-theme="dark"] canvas {
+  background: #202124;
+  border-color: #3c4043;
+}
+[data-theme="dark"] mark {
+  background: rgba(253, 214, 99, 0.35);
+  color: #fef7e0;
+}
+
 @media (max-width: 640px) {
   .g-card { padding: 0.85em 0.9em; border-radius: 12px; }
   canvas { height: 320px; }
@@ -582,6 +688,10 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
         <h1 data-i18n="h1">財務省データ検索</h1>
       </div>
       <div class="langbar">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークモード切替">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">ダーク</span>
+        </button>
         <label for="lang-select" data-i18n="language">言語</label>
         <select id="lang-select"></select>
       </div>
@@ -1395,7 +1505,7 @@ function makeChart(canvasId, readoutId) {
     ctx.clearRect(0, 0, cssW, cssH);
     ctx.font = "12.5px sans-serif";
     if (!pts.length) {
-      ctx.fillStyle = "#5f6368"; ctx.fillText(t("no_data"), 20, 30);
+      ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#9aa0a6" : "#5f6368"; ctx.fillText(t("no_data"), 20, 30);
       geom = null; return;
     }
     const type = view.resolvedType || "line";
@@ -1515,15 +1625,15 @@ function makeChart(canvasId, readoutId) {
     ticks.forEach((t, i) => {
       const y = Y(t);
       if (y < padT - 1 || y > padT + H + 1) return;
-      ctx.strokeStyle = t === 0 ? "#9aa0a6" : "#e8eaed";
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? (t === 0 ? "#5f6368" : "#3c4043") : (t === 0 ? "#9aa0a6" : "#e8eaed");
       ctx.lineWidth = t === 0 ? 1.5 : 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + W, y); ctx.stroke();
-      ctx.fillStyle = "#3c4043"; ctx.fillText(tickLabels[i], padL - 6, y);
+      ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043"; ctx.fillText(tickLabels[i], padL - 6, y);
     });
     ctx.lineWidth = 1;
     // Left axis title above the plot, clamped inside the canvas.
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#3c4043"; ctx.font = "600 13px Inter, Noto Sans JP, sans-serif";
+    ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043"; ctx.font = "600 13px Inter, Noto Sans JP, sans-serif";
     const leftTitle = unit.label +
       (isNetDebt(view.seriesName, view.keyword)
         ? `（${t("net_debt_colon", {sign: netDebtSign()})}）` : "");
@@ -1557,18 +1667,18 @@ function makeChart(canvasId, readoutId) {
     for (const y of yearTicks(Math.ceil(xMin), Math.floor(xMax), maxLabels)) {
       const x = X(y);
       if (x < padL || x > padL + W) continue;
-      ctx.strokeStyle = "#f1f3f4";
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#2d2e31" : "#f1f3f4";
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + H); ctx.stroke();
       const label = String(y);
       const half = ctx.measureText(label).width / 2;
-      ctx.fillStyle = "#3c4043";
+      ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043";
       ctx.fillText(label, Math.max(half + 2, Math.min(cssW - half - 2, x)),
                    padT + H + 20);
     }
-    ctx.fillStyle = "#3c4043";
+    ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043";
     ctx.fillText(monthly ? t("axis_ym") : t("axis_year"), padL + W / 2, cssH - 6);
     // Plot frame + right axis lines
-    ctx.strokeStyle = "#9aa0a6"; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#80868b" : "#9aa0a6"; ctx.lineWidth = 1.2;
     ctx.strokeRect(padL, padT, W, H);
     ctx.beginPath();
     for (const ax of secAxes) { ctx.moveTo(ax.x, padT); ctx.lineTo(ax.x, padT + H); }
@@ -1615,7 +1725,7 @@ function makeChart(canvasId, readoutId) {
       const xs = pts.map(p => xOf(p.y));
       const gapLimit = gapLimitFor(xs, monthly);
       const showDots = pts.length <= 160;
-      ctx.strokeStyle = LINE_COLOR;
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#8ab4f8" : LINE_COLOR;
       ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.lineCap = "round";
       // prev carries the data year AND the pixel position under
       // distinct names. (Bug fixed 2026-12-27: prev = {y: p.y, x, y}
@@ -1638,8 +1748,8 @@ function makeChart(canvasId, readoutId) {
           ctx.beginPath();
           ctx.arc(x, y, pts.length === 1 ? 5.5 : 3.6, 0, 7);
           ctx.fillStyle = POINT_FILL; ctx.fill();
-          ctx.strokeStyle = POINT_EDGE; ctx.lineWidth = 1.4; ctx.stroke();
-          ctx.strokeStyle = LINE_COLOR; ctx.lineWidth = 2.6;
+          ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#202124" : POINT_EDGE; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#8ab4f8" : LINE_COLOR; ctx.lineWidth = 2.6;
         }
         prev = {year: p.y, px: x, py: y};
       }
@@ -2710,6 +2820,42 @@ function applyI18n() {
   else { document.documentElement.lang = "ja";
          $("source-note").textContent = t("source_note", {date: AS_OF}); }
 }
+</script>
+<script>
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const icon = document.getElementById("theme-icon");
+  const label = document.getElementById("theme-label");
+
+  function applyTheme(mode, save) {
+    const isDark = mode === "dark";
+    root.dataset.theme = isDark ? "dark" : "light";
+    if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+    if (label) label.textContent = isDark ? "ライト" : "ダーク";
+    if (save) {
+      try { localStorage.setItem("mof-theme", mode); } catch (_) {}
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  let initial = "light";
+  try {
+    const saved = localStorage.getItem("mof-theme");
+    if (saved === "dark" || saved === "light") {
+      initial = saved;
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      initial = "dark";
+    }
+  } catch (_) {}
+  applyTheme(initial, false);
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+  }
+})();
 </script>
 </body>
 </html>
