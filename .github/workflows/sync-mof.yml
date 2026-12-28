@@ -71,8 +71,7 @@ jobs:
         if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p kamoku_raw
-          python3 parse_kamoku_csv.py --url https://www.bb.mof.go.jp/archive/reiwa7.html --out-dir kamoku_out || true
-          test -s kamoku_out/kamoku_breakdown.json && grep -q '"agency"' kamoku_out/kamoku_breakdown.json || python3 parse_kamoku_csv.py --url https://www.bb.mof.go.jp/archive/reiwa8.html --out-dir kamoku_out || true
+          python3 parse_kamoku_csv.py --input-dir kamoku_raw --from-merged extract_merged.tsv --out-dir kamoku_out || true
           cp -f kamoku_out/kamoku_breakdown.json docs/kamoku_breakdown.json || true
           python3 build_kamoku_fts.py --input docs/kamoku_breakdown.json --out docs/kamoku_fts_index.json || true
 
