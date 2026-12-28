@@ -54,7 +54,8 @@ def main() -> int:
         moku = r.get("moku") or ""
         by_agency[ag] += 1
         by_org_type[ot] += 1
-        text = f"{ag} {org} {kou} {moku}"
+        detail = r.get("detail") or ""
+        text = f"{ag} {org} {kou} {moku} {detail}"
         for bg in bigrams(text):
             inv[bg].append(doc_id)
 
