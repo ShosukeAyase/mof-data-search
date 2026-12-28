@@ -630,9 +630,48 @@ def main() -> int:
         print(f"ERROR: Expected 1 <body>...<script> block, matched {n_body}", file=sys.stderr)
         return 1
 
+    # Apply Google Material / Charts color palette inside <script>
+    google_palette = (
+        'const PALETTE = ["#1a73e8", "#ea4335", "#34a853", "#fbbc04", "#9334e6", '
+        '"#12b5cb", "#fa7b17", "#e52592", "#4285f4", "#00897b", "#a142f4", "#188038", '
+        '"#c5221f", "#1967d2", "#e37400", "#7627bb", "#007b83", "#b80672", "#3c4043", "#80868b"];'
+    )
+    new_text, n_pal = re.subn(r"const PALETTE = \[.*?\];", google_palette, new_text, count=1, flags=re.S)
+
+    color_replacements = [
+        # Main line & observation dots (Google Blue + crisp Amber dot with white halo)
+        ('const LINE_COLOR = "#1f4e79";', 'const LINE_COLOR = "#1a73e8";'),
+        ('const POINT_FILL = "#e8590c";', 'const POINT_FILL = "#f29900";'),
+        ('const POINT_EDGE = "#5c1a00";', 'const POINT_EDGE = "#ffffff";'),
+        # Secondary / overlay series colors
+        ('color: "#555",', 'color: "#5f6368",'),
+        ('color: "#c60",', 'color: "#fa7b17",'),
+        ('color: "#609",', 'color: "#9334e6",'),
+        ('color: "#8a6d00",', 'color: "#b06000",'),
+        ('color: "#b8860b",', 'color: "#e37400",'),
+        ('color: "#4682b4",', 'color: "#12b5cb",'),
+        ('color: "#a33",', 'color: "#ea4335",'),
+        ('"#282",', '"#34a853",'),
+        ('"#088",', '"#00897b",'),
+        # Canvas grid, axes, ticks & highlight lines
+        ('ctx.strokeStyle = t === 0 ? "#777" : "#ccc";', 'ctx.strokeStyle = t === 0 ? "#9aa0a6" : "#e8eaed";'),
+        ('ctx.strokeStyle = "#e3e3e3";', 'ctx.strokeStyle = "#f1f3f4";'),
+        ('ctx.strokeStyle = "#555";', 'ctx.strokeStyle = "#9aa0a6";'),
+        ('ctx.strokeStyle = "#b00";', 'ctx.strokeStyle = "#d93025";'),
+        ('ctx.fillStyle = "#222";', 'ctx.fillStyle = "#3c4043";'),
+        ('ctx.fillStyle = "#333";', 'ctx.fillStyle = "#5f6368";'),
+        # Font family inside canvas labels
+        ('ctx.font = "bold 13px sans-serif";', 'ctx.font = "600 13px Inter, Noto Sans JP, sans-serif";'),
+    ]
+    n_colors = n_pal
+    for old_c, new_c in color_replacements:
+        if old_c in new_text:
+            n_colors += new_text.count(old_c)
+            new_text = new_text.replace(old_c, new_c)
+
     DST.write_text(new_text, encoding="utf-8")
-    print(f"Created {DST} successfully (original {SRC} unchanged).")
-    print(f"Next step: run `python3 {DST}` to rebuild docs/index.html with the Google-style UI.")
+    print(f"Created {DST} successfully (original {SRC} unchanged; updated {n_colors} color rules).")
+    print(f"Next step: run `python3 {DST} --out docs` to rebuild docs/index.html with the Google-style UI.")
     return 0
 
 
