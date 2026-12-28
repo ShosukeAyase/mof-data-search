@@ -31130,7 +31130,7 @@ function secondarySeries(pts, view) {
     const gdpAxis = () => {
       if (!axes.some(a => a.id === "gdp"))
         axes.push({id: "gdp", title: t("axis_gdp"), color: "#b06000",
-                   includeZero: false, yenTrillion: true});
+                   includeZero: true, min: 0, yenTrillion: true});
     };
     if (view.gdpNom) {
       const data = spanData("nominal_gdp");
@@ -31378,18 +31378,17 @@ function makeChart(canvasId, readoutId) {
         vals = pts.map(p => p.v);
       }
       let dLo = Math.min(...vals), dHi = Math.max(...vals);
-      if (type === "bar" || type === "stacked" || dLo < 0 && dHi > 0 ||
-          (dLo >= 0 && dLo < 0.25 * dHi) || (dHi <= 0 && dHi > 0.25 * dLo)) {
-        dLo = Math.min(0, dLo); dHi = Math.max(0, dHi);
-      }
+      // Always include 0 on non-log monetary axes
+      dLo = Math.min(0, dLo); dHi = Math.max(0, dHi);
       if (!(dHi > dLo)) { dHi = dLo + Math.abs(dLo) * 0.1 + 1; }
       const nt = niceTicks(dLo, dHi, 6);
       ticks = nt.ticks;
       unit = chooseUnit(nt.step);
+      if (dLo >= 0) ticks = ticks.filter(t => t >= 0);
       tickLabels = ticks.map(t => fmtAxisTick(t, nt.step, unit));
-      lo = Math.min(dLo, ticks[0]); hi = Math.max(dHi, ticks[ticks.length - 1]);
+      lo = dLo >= 0 ? 0 : Math.min(dLo, ticks[0]); hi = Math.max(dHi, ticks[ticks.length - 1]);
       const pad = (hi - lo) * 0.03;
-      lo -= pad; hi += pad;
+      lo = dLo < 0 ? lo - pad : 0; hi += pad;
       yVal = p => p.v;
     }
     view.axisUnitLabel = unit.label;
