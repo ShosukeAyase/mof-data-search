@@ -695,6 +695,7 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
     <div id="min-mode-kamoku" style="display:none">
       <div class="g-card">
         <div class="controls">
+          <div class="field"><span>対象ファイル（予算区分）</span><select id="km-file"><option value="__primary__">主要明細（重複除外・b.csv）</option><option value="">全ファイル</option></select></div>
           <div class="field"><span>所管（省庁）</span><select id="km-agency"><option value="">すべて</option></select></div>
           <div class="field"><span>組織種別</span><select id="km-org-type">
             <option value="">すべて</option>
@@ -32902,6 +32903,7 @@ function applyI18n() {
     return allowed;
   }
 
+  const elFile = document.getElementById("km-file");
   const elAgency = document.getElementById("km-agency");
   const elOrgType = document.getElementById("km-org-type");
   const elOrg = document.getElementById("km-org");
@@ -33041,36 +33043,116 @@ function applyI18n() {
     });
   }
 
+  function getSourceFile(r) {
+    if (r.source_file) return r.source_file;
+    const raw = String(r.source || "");
+    const member = raw.split("::").pop() || "";
+    return member.split("/").pop() || raw.split("/").pop() || "unknown";
+  }
+
+  function isRowSummary(r) {
+    if (r.is_summary === true) return true;
+    const sf = getSourceFile(r).toLowerCase();
+    if (/a\.csv$/.test(sf)) return true;
+    if (!String(r.org || "").trim()) return true;
+    const ag = String(r.agency || "");
+    if (ag.length > 18 && (ag.includes("、") || ag.includes("及び"))) return true;
+    return false;
+  }
+
+  function normalizeRow(r, idx) {
+    const sf = getSourceFile(r);
+    const low = sf.toLowerCase();
+    let factor = 1;
+    // Fallback unit normalization for legacy kamoku_breakdown.json without unit_detected
+    if (!r.unit_detected && /(?:77|78)\d{3}[ab]?\.csv$/.test(low)) factor = 0.001;
+    const amt = (typeof r.amount_thousand_yen === "number" && isFinite(r.amount_thousand_yen))
+      ? Math.round(r.amount_thousand_yen * factor * 10) / 10
+      : null;
+    const prev = (typeof r.prev_amount_thousand_yen === "number" && isFinite(r.prev_amount_thousand_yen))
+      ? Math.round(r.prev_amount_thousand_yen * factor * 10) / 10
+      : null;
+    return {
+      ...r,
+      _origIdx: idx,
+      _file: sf,
+      _isSummary: isRowSummary(r),
+      _amt: amt,
+      _prev: prev,
+    };
+  }
+
+  function dedupeNormalized(rows) {
+    const seen = new Set();
+    const out = [];
+    for (const r of rows) {
+      const k = [r._file, r.agency, r.org, r.kou, r.moku, r.detail || "", r._amt, r._prev].join("\t");
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(r);
+    }
+    return out;
+  }
+
+  function pickPrimaryFile(rows) {
+    const counts = new Map();
+    for (const r of rows) {
+      if (r._isSummary) continue;
+      counts.set(r._file, (counts.get(r._file) || 0) + 1);
+    }
+    let best = "";
+    let bestN = -1;
+    for (const [f, n] of counts.entries()) {
+      const bonus = /11001b\.csv$/i.test(f) ? 1e9 : (/b\.csv$/i.test(f) ? 1e6 : 0);
+      if (n + bonus > bestN) {
+        bestN = n + bonus;
+        best = f;
+      }
+    }
+    return best;
+  }
+
+  let kmNorm = [];
+  let kmPrimaryFile = "";
+
   function renderKamoku() {
     if (!kmData) return;
+    const fSel = elFile ? elFile.value : "__primary__";
     const ag = elAgency.value;
     const ot = elOrgType.value;
     const org = elOrg.value;
     const qRaw = (elQ.value || "").trim();
     const q = qRaw.toLowerCase();
-    const ftsIds = (qRaw.length >= 2) ? ftsMatchIds(qRaw) : null;
+    const ftsIds = (qRaw.length >= 1) ? ftsMatchIds(qRaw) : null;
 
-    kmFiltered = kmData.filter((r, idx) => {
+    kmFiltered = kmNorm.filter(r => {
+      if (fSel === "__primary__") {
+        if (kmPrimaryFile && r._file !== kmPrimaryFile) return false;
+        if (r._isSummary) return false;
+      } else if (fSel) {
+        if (r._file !== fSel) return false;
+      }
       if (ag && r.agency !== ag) return false;
       if (ot && r.org_type !== ot) return false;
       if (org && r.org !== org) return false;
       if (q) {
-        if (ftsIds !== null && !ftsIds.has(idx)) return false;
-        if (!(`${r.agency} ${r.org} ${r.kou} ${r.moku} ${r.detail || ''}`.toLowerCase().includes(q))) return false;
+        if (ftsIds !== null && !ftsIds.has(r._origIdx)) return false;
+        const hay = `${r.agency} ${r.org} ${r.kou} ${r.moku} ${r.detail || ""} ${r._file}`.toLowerCase();
+        if (!q.split(/\s+/).every(tok => hay.includes(tok))) return false;
       }
       return true;
     });
 
-    const total = kmFiltered.reduce((acc, r) => acc + (typeof r.amount_thousand_yen === "number" ? r.amount_thousand_yen : 0), 0);
+    const total = kmFiltered.reduce((acc, r) => acc + (typeof r._amt === "number" ? r._amt : 0), 0);
     const oku = (total / 100000).toLocaleString("ja-JP", { maximumFractionDigits: 1 });
     elCount.textContent = kmFiltered.length.toLocaleString("ja-JP");
-    elTotal.textContent = `${total.toLocaleString("ja-JP")}（約 ${oku} 億円）`;
+    elTotal.textContent = `${Math.round(total).toLocaleString("ja-JP")}（約 ${oku} 億円）`;
 
     const limit = 300;
     const slice = kmFiltered.slice(0, limit);
     elBody.innerHTML = slice.map(r => {
-      const diffPct = (typeof r.amount_thousand_yen === "number" && typeof r.prev_amount_thousand_yen === "number" && r.prev_amount_thousand_yen !== 0)
-        ? (((r.amount_thousand_yen - r.prev_amount_thousand_yen) / Math.abs(r.prev_amount_thousand_yen)) * 100).toFixed(1) + "%"
+      const diffPct = (typeof r._amt === "number" && typeof r._prev === "number" && r._prev !== 0)
+        ? (((r._amt - r._prev) / Math.abs(r._prev)) * 100).toFixed(1) + "%"
         : "—";
       return `
         <tr>
@@ -33080,19 +33162,29 @@ function applyI18n() {
           <td>${esc(r.kou)}</td>
           <td>${esc(r.moku)}</td>
           <td>${esc(r.detail || "—")}</td>
-          <td class="num">${fmtNum(r.amount_thousand_yen)}</td>
-          <td class="num">${fmtNum(r.prev_amount_thousand_yen)}</td>
+          <td class="num">${fmtNum(r._amt)}</td>
+          <td class="num">${fmtNum(r._prev)}</td>
           <td class="num">${diffPct}</td>
           <td>${formatSourceLink(r.source)}</td>
         </tr>
       `;
     }).join("");
 
-    elNote.textContent = kmFiltered.length > limit
-      ? `上位 ${limit.toLocaleString("ja-JP")} 件を表示中（全 ${kmFiltered.length.toLocaleString("ja-JP")} 件）。全件はCSVダウンロードで取得できます。`
-      : `表示件数：${kmFiltered.length.toLocaleString("ja-JP")} 件`;
+    const modeTag = (fSel === "__primary__")
+      ? `重複・集計行除外（対象: ${kmPrimaryFile || "—"}）`
+      : (fSel ? `ファイル: ${fSel}` : "全ファイル（重複除外後）");
+    const ftsTag = q
+      ? (ftsIds !== null ? ` / 全文検索(2-gram)一致: ${kmFiltered.length.toLocaleString("ja-JP")}件` : ` / 部分一致: ${kmFiltered.length.toLocaleString("ja-JP")}件`)
+      : "";
+    elNote.textContent = (kmFiltered.length > limit
+      ? `上位 ${limit.toLocaleString("ja-JP")} 件を表示中（全 ${kmFiltered.length.toLocaleString("ja-JP")} 件・${modeTag}）`
+      : `表示件数：${kmFiltered.length.toLocaleString("ja-JP")} 件（${modeTag}）`) + ftsTag;
 
-    drawKamokuChart(kmFiltered);
+    drawKamokuChart(kmFiltered.map(r => ({
+      ...r,
+      amount_thousand_yen: r._amt,
+      prev_amount_thousand_yen: r._prev,
+    })));
   }
 
   async function ensureKamokuLoaded() {
@@ -33108,21 +33200,34 @@ function applyI18n() {
       const json = await resp.json();
       if (!Array.isArray(json)) throw new Error("JSON配列ではありません");
       kmData = json;
+      kmNorm = dedupeNormalized(kmData.map(normalizeRow));
+      kmPrimaryFile = pickPrimaryFile(kmNorm);
+
+      if (elFile) {
+        const files = [...new Set(kmNorm.map(r => r._file).filter(Boolean))].sort();
+        elFile.innerHTML =
+          `<option value="__primary__">主要明細・重複除外（${esc(kmPrimaryFile || "b.csv")}）</option>` +
+          `<option value="">全ファイル（重複除外後）</option>` +
+          files.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+      }
+
       if (ftsResp && ftsResp.ok) {
         try { kmFts = await ftsResp.json(); } catch (_) { kmFts = null; }
       }
-      const agencies = [...new Set(kmData.map(r => r.agency).filter(Boolean))].sort();
+      const agencies = [...new Set(kmNorm.map(r => r.agency).filter(Boolean))].sort();
       fillSelect(elAgency, agencies);
       syncOrgOptions();
       const ftsInfo = (kmFts && kmFts.term_count)
         ? ` / 全文検索インデックス有効（${kmFts.term_count.toLocaleString("ja-JP")}語）`
-        : "";
+        : " / 全文検索インデックス未配置（部分一致フォールバック）";
+      const droppedN = kmData.length - kmNorm.length;
       elStatus.textContent = kmData.length
-        ? `読み込み完了：${kmData.length.toLocaleString("ja-JP")} 件（所管 ${agencies.length} 区分）${ftsInfo}`
+        ? `読み込み完了：生データ ${kmData.length.toLocaleString("ja-JP")} 件 → 重複除外後 ${kmNorm.length.toLocaleString("ja-JP")} 件（除外 ${droppedN.toLocaleString("ja-JP")} 件・所管 ${agencies.length} 区分）${ftsInfo}`
         : "kamoku_breakdown.json は空です（bb.mof.go.jp のZIP/CSVを再取得してください）。";
       renderKamoku();
     } catch (err) {
       kmData = [];
+      kmNorm = [];
       elStatus.textContent = "科目別データ（docs/kamoku_breakdown.json）がまだ配置されていません。";
       elBody.innerHTML = "";
     } finally {
@@ -33147,6 +33252,7 @@ function applyI18n() {
     }
   });
 
+  if (elFile) elFile.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
   elAgency.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
   elOrgType.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
   elOrg.addEventListener("change", renderKamoku);
@@ -33159,7 +33265,7 @@ function applyI18n() {
     const header = "所管,組織,種別,項,目,目の細分・事業名,本年度額(千円),前年度額(千円),出典" + NL;
     const rows = kmFiltered.map(r => [
       r.agency, r.org, r.org_type, r.kou, r.moku, r.detail ?? "",
-      r.amount_thousand_yen ?? "", r.prev_amount_thousand_yen ?? "", r.source ?? ""
+      r._amt ?? r.amount_thousand_yen ?? "", r._prev ?? r.prev_amount_thousand_yen ?? "", r.source ?? ""
     ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join(NL);
     const blob = new Blob([BOM + header + rows], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
