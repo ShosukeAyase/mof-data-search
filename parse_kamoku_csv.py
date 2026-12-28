@@ -98,22 +98,32 @@ def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
                     return (row.get(k) or "").strip()
         return ""
 
+    CODE_EX = ("番号", "コード", "CD", "cd", "Code", "code", "Ｎｏ", "No", "NO")
     for row in reader:
-        agency = pick(row, "所管", "主管")
-        org = pick(row, "組織", "部局")
-        kou = pick(row, "項")
-        moku = pick(row, "目")
-        amt_raw = pick(row, "本年度", "要求額", "予算額", "金額", "令和", exclude=("前年度",))
-        prev_raw = pick(row, "前年度")
+        agency = pick(row, "所管名", "所管", "主管", exclude=CODE_EX)
+        org = pick(row, "組織名", "組織", "部局名", "部局", exclude=CODE_EX)
+        kou_code = pick(row, "項番号", "項コード", "項CD")
+        kou = pick(row, "項名", "事項名", "事項", "項", exclude=CODE_EX)
+        moku_code = pick(row, "目番号", "目コード", "目CD")
+        moku = pick(row, "目名", "目", exclude=CODE_EX + ("細分", "目の細分", "種別"))
+        detail = pick(row, "目の細分名", "目の細分", "細分名", "細分", "事業名", "経費名", "摘要", "説明", "名称", exclude=CODE_EX)
+        # If kou/moku still got bare numeric codes, swap in detail/fallback labels
+        if kou_code and kou == kou_code:
+            kou = ""
+        if moku_code and moku == moku_code:
+            moku = ""
+        amt_raw = pick(row, "本年度要求額", "本年度予算額", "要求額", "本年度", "予算額", "金額", "令和", exclude=("前年度", "差引", "増減", "比較", "比率"))
+        prev_raw = pick(row, "前年度予算額", "前年度", exclude=("差引", "増減", "比較", "比率"))
         amt = parse_number(amt_raw)
-        if not (agency or org or kou or moku):
+        if not (agency or org or kou or moku or detail):
             continue
         records.append({
             "agency": agency,
             "org": org,
             "org_type": classify_org_type(org),
-            "kou": kou,
-            "moku": moku,
+            "kou": f"{kou_code} {kou}".strip() if (kou_code and kou) else (kou or kou_code),
+            "moku": f"{moku_code} {moku}".strip() if (moku_code and moku) else (moku or moku_code),
+            "detail": detail,
             "amount_thousand_yen": amt,
             "prev_amount_thousand_yen": parse_number(prev_raw),
             "amount_raw": amt_raw,
@@ -147,11 +157,55 @@ def parse_zip_bytes(raw: bytes, source_label: str) -> list[dict]:
     return records
 
 
+
+def parse_merged_tsv(path: Path) -> list[dict]:
+    """Fallback builder from the repository's own extract_merged.tsv."""
+    records = []
+    with path.open("r", encoding="utf-8", errors="replace") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            s = (row.get("series") or row.get("s") or "").strip()
+            rev = (row.get("revision") or row.get("r") or "").strip()
+            kw = (row.get("keyword") or row.get("k") or "").strip()
+            y = (row.get("fiscal_year") or row.get("year") or row.get("y") or "").strip()
+            v_raw = (row.get("value_yen") or row.get("v") or "").strip()
+            amt_raw = (row.get("amount_raw") or row.get("raw") or "").strip()
+            title = (row.get("title") or row.get("t") or "").strip()
+            url = (row.get("source_url") or row.get("u") or "").strip()
+            if not s:
+                continue
+            v = parse_number(v_raw)
+            v_thousand = round(v / 1000.0, 1) if v is not None else None
+            # Try splitting "財務省：国税庁" style org names if present
+            agency = s
+            org = rev or s
+            if "：" in kw:
+                parts = kw.split("：", 1)
+                org = parts[0].strip()
+                moku = parts[1].strip()
+            else:
+                moku = kw
+            records.append({
+                "agency": agency,
+                "org": org,
+                "org_type": classify_org_type(f"{agency} {org} {moku}"),
+                "kou": f"{y}年度" if y else rev,
+                "moku": moku,
+                "amount_thousand_yen": v_thousand,
+                "prev_amount_thousand_yen": None,
+                "amount_raw": amt_raw,
+                "source": url or title or str(path),
+            })
+    return records
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", help="Local kamoku CSV file path")
     ap.add_argument("--from-html", help="Saved bb.mof.go.jp archive HTML to discover & download CSV links")
     ap.add_argument("--url", help="bb.mof.go.jp archive URL to fetch directly (e.g. https://www.bb.mof.go.jp/archive/reiwa7.html)")
+    ap.add_argument("--input-dir", help="Directory containing local kamoku .zip/.csv files")
+    ap.add_argument("--from-merged", help="Fallback: build searchable records from extract_merged.tsv")
     ap.add_argument("--out-dir", default="kamoku_out")
     args = ap.parse_args()
 
@@ -201,12 +255,29 @@ def main() -> int:
                 except Exception as e:
                     print(f"  WARN: skipped {url}: {e}")
 
+    if args.input_dir:
+        in_dir = Path(args.input_dir)
+        if in_dir.exists():
+            for fp in sorted(in_dir.iterdir()):
+                if fp.suffix.lower() in (".zip", ".csv"):
+                    raw = fp.read_bytes()
+                    if fp.suffix.lower() == ".zip" or raw[:2] == b"PK":
+                        all_records.extend(parse_zip_bytes(raw, str(fp)))
+                    else:
+                        all_records.extend(parse_csv_bytes(raw, str(fp)))
+
+    if not all_records and args.from_merged:
+        mp = Path(args.from_merged)
+        if mp.exists():
+            all_records.extend(parse_merged_tsv(mp))
+            print(f"Fallback: loaded {len(all_records)} records from {mp}")
+
     out_json = out_dir / "kamoku_breakdown.json"
     out_tsv = out_dir / "kamoku_breakdown.tsv"
     out_json.write_text(json.dumps(all_records, ensure_ascii=False, indent=2), encoding="utf-8")
 
     fieldnames = [
-        "agency", "org", "org_type", "kou", "moku",
+        "agency", "org", "org_type", "kou", "moku", "detail",
         "amount_thousand_yen", "prev_amount_thousand_yen", "amount_raw", "source",
     ]
     with out_tsv.open("w", encoding="utf-8", newline="") as f:
