@@ -1,0 +1,109 @@
+name: Sync MOF & Audit Data
+on:
+  schedule:
+    # Run every 6 hours (UTC) — 00:15, 06:15, 12:15, 18:15
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check MOF RSS & bb.mof.go.jp archive for updates
+        id: check
+        run: |
+          mkdir -p sync_state reports
+          python3 - << 'PY'
+          import hashlib, json, urllib.request
+          from pathlib import Path
+
+          URLS = {
+              "mof_news_rss": "https://www.mof.go.jp/news.rss",
+              "bb_reiwa8": "https://www.bb.mof.go.jp/archive/reiwa8.html",
+              "bb_reiwa7": "https://www.bb.mof.go.jp/archive/reiwa7.html",
+              "bb_reiwa6": "https://www.bb.mof.go.jp/archive/reiwa6.html",
+          }
+          state_file = Path("sync_state/hashes.json")
+          prev = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {}
+          curr = {}
+          changed = []
+
+          for key, url in URLS.items():
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "mof-data-search-sync/1.0"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      data = resp.read()
+                  h = hashlib.sha256(data).hexdigest()
+                  curr[key] = h
+                  if prev.get(key) != h:
+                      changed.append(key)
+                  Path(f"sync_state/{key}.raw").write_bytes(data)
+              except Exception as e:
+                  print(f"WARN: failed to fetch {url}: {e}")
+                  if key in prev:
+                      curr[key] = prev[key]
+
+          state_file.write_text(json.dumps(curr, indent=2, ensure_ascii=False), encoding="utf-8")
+          print("Changed sources:", changed)
+          with open(Path("sync_state/changed.txt"), "w", encoding="utf-8") as f:
+              f.write("true" if changed else "false")
+          PY
+          echo "changed=$(cat sync_state/changed.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Decompress TSV data files
+        run: |
+          cat extract_merged.tsv.gz.b64.part* | tr -d '\r\n ' | base64 -d | gunzip > extract_merged.tsv
+          tr -d '\r\n ' < mof_pdf_metadata.tsv.gz.b64 | base64 -d | gunzip > mof_pdf_metadata.tsv
+          tr -d '\r\n ' < mof_sheet_metadata.tsv.gz.b64 | base64 -d | gunzip > mof_sheet_metadata.tsv
+
+      - name: Download & parse latest kamoku CSVs from bb.mof.go.jp (if available)
+        if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p kamoku_raw
+          python3 parse_kamoku_csv.py --from-html sync_state/bb_reiwa7.raw --out-dir kamoku_out || true
+          test -s kamoku_out/kamoku_breakdown.json && grep -q 'agency' kamoku_out/kamoku_breakdown.json || python3 parse_kamoku_csv.py --from-html sync_state/bb_reiwa8.raw --out-dir kamoku_out || true
+          cp -f kamoku_out/kamoku_breakdown.json docs/kamoku_breakdown.json || true
+          python3 build_kamoku_fts.py --input docs/kamoku_breakdown.json --out docs/kamoku_fts_index.json || true
+
+      - name: Run missing-year gap audit
+        run: |
+          python3 audit_missing_years.py --series extract_merged.tsv --out reports/missing_years_report.csv
+
+      - name: Run double-entry bookkeeping audit
+        run: |
+          python3 audit_double_entry.py \
+            --series extract_merged.tsv \
+            --out-csv reports/double_entry_audit_findings.csv \
+            --out-md reports/double_entry_audit_report.md
+
+      - name: Rebuild Google-style UI static site
+        if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 apply_google_ui.py
+          python3 build_static_site_google_ui.py --out docs
+
+      - name: Upload audit reports as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mof-audit-reports
+          path: reports/
+
+      - name: Clean temporary raw TSVs and push updated docs/reports
+        run: |
+          rm -f extract_merged.tsv mof_pdf_metadata.tsv mof_sheet_metadata.tsv sync_state/*.raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sync_state/hashes.json reports/ docs/ kamoku_out/ build_static_site_google_ui.py || true
+          git diff --cached --quiet || git commit -m "chore: auto-sync MOF sources and update audit reports"
+          git push
