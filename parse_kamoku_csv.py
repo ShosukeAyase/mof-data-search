@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Parse MOF bb.mof.go.jp '歳出予定経費要求書（科目別内訳）CSV版' into structured hierarchy.
+
+Extracts:
+  所管 (agency) -> 組織 (org: 内部部局 / 外局 such as 内閣官房, 金融庁, 国税庁) -> 項 (kou) -> 目 (moku)
+
+Usage:
+    python3 parse_kamoku_csv.py --input path/to/kamoku.csv --out-dir kamoku_out
+    python3 parse_kamoku_csv.py --from-html sync_state/bb_reiwa8.raw --out-dir kamoku_out
+"""
+import argparse
+import csv
+import io
+import json
+import re
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ORG_HINTS = {
+    "内閣官房": "内部部局・官房",
+    "金融庁": "外局",
+    "国税庁": "外局",
+    "消費者庁": "外局",
+    "消防庁": "外局",
+    "公安調査庁": "外局",
+    "出入国在留管理庁": "外局",
+    "文化庁": "外局",
+    "スポーツ庁": "外局",
+    "林野庁": "外局",
+    "水産庁": "外局",
+    "資源エネルギー庁": "外局",
+    "特許庁": "外局",
+    "中小企業庁": "外局",
+    "観光庁": "外局",
+    "気象庁": "外局",
+    "海上保安庁": "外局",
+    "原子力規制委員会": "外局",
+    "防衛装備庁": "外局",
+    "こども家庭庁": "外局",
+    "警察庁": "特別の機関",
+}
+
+
+def decode_bytes(raw: bytes) -> str:
+    for enc in ("utf-8-sig", "cp932", "shift_jis", "utf-8"):
+        try:
+            return raw.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def parse_number(s: str):
+    if s is None:
+        return None
+    cleaned = re.sub(r"[,\s円千円百万円兆円]", "", str(s))
+    if cleaned in ("", "-", "－", "―", "…"):
+        return None
+    cleaned = cleaned.replace("△", "-").replace("▲", "-")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def classify_org_type(org_name: str) -> str:
+    for k, v in ORG_HINTS.items():
+        if k in org_name:
+            return v
+    if any(t in org_name for t in ("本省", "本府", "大臣官房", "局")):
+        return "内部部局"
+    if org_name.endswith("庁"):
+        return "外局"
+    return "その他"
+
+
+def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
+    text = decode_bytes(raw)
+    reader = csv.DictReader(io.StringIO(text))
+    records = []
+    if not reader.fieldnames:
+        return records
+
+    def pick(row, *candidates, exclude=()):
+        for c in candidates:
+            for k in row.keys():
+                if k and c in k and not any(ex in k for ex in exclude):
+                    return (row.get(k) or "").strip()
+        return ""
+
+    for row in reader:
+        agency = pick(row, "所管", "主管")
+        org = pick(row, "組織", "部局")
+        kou = pick(row, "項")
+        moku = pick(row, "目")
+        amt_raw = pick(row, "本年度", "要求額", "予算額", "金額", "令和", exclude=("前年度",))
+        prev_raw = pick(row, "前年度")
+        amt = parse_number(amt_raw)
+        if not (agency or org or kou or moku):
+            continue
+        records.append({
+            "agency": agency,
+            "org": org,
+            "org_type": classify_org_type(org),
+            "kou": kou,
+            "moku": moku,
+            "amount_thousand_yen": amt,
+            "prev_amount_thousand_yen": parse_number(prev_raw),
+            "amount_raw": amt_raw,
+            "source": source_label,
+        })
+    return records
+
+
+def find_csv_links_in_html(html_bytes: bytes, base_url: str = "https://www.bb.mof.go.jp/archive/") -> list[str]:
+    html = decode_bytes(html_bytes)
+    links = re.findall(r'href=["\']([^"\']*\.csv[^"\']*)["\']', html, flags=re.I)
+    return sorted(set(urllib.parse.urljoin(base_url, ln) for ln in links))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--input", help="Local kamoku CSV file path")
+    ap.add_argument("--from-html", help="Saved bb.mof.go.jp archive HTML to discover & download CSV links")
+    ap.add_argument("--out-dir", default="kamoku_out")
+    args = ap.parse_args()
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    all_records = []
+
+    if args.input:
+        p = Path(args.input)
+        all_records.extend(parse_csv_bytes(p.read_bytes(), str(p)))
+
+    if args.from_html:
+        html_path = Path(args.from_html)
+        if html_path.exists():
+            urls = find_csv_links_in_html(html_path.read_bytes())
+            print(f"Found {len(urls)} CSV links in {html_path}")
+            for url in urls[:20]:
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": "mof-data-search-parser/1.0"})
+                    with urllib.request.urlopen(req, timeout=30) as resp:
+                        raw = resp.read()
+                    recs = parse_csv_bytes(raw, url)
+                    all_records.extend(recs)
+                    print(f"  Parsed {len(recs)} rows from {url}")
+                except Exception as e:
+                    print(f"  WARN: skipped {url}: {e}")
+
+    out_json = out_dir / "kamoku_breakdown.json"
+    out_tsv = out_dir / "kamoku_breakdown.tsv"
+    out_json.write_text(json.dumps(all_records, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    fieldnames = [
+        "agency", "org", "org_type", "kou", "moku",
+        "amount_thousand_yen", "prev_amount_thousand_yen", "amount_raw", "source",
+    ]
+    with out_tsv.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
+        w.writeheader()
+        w.writerows(all_records)
+
+    print(f"Wrote {len(all_records)} structured records -> {out_tsv} / {out_json}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
