@@ -32847,8 +32847,36 @@ function applyI18n() {
     .map(id => document.getElementById(id)).filter(Boolean);
 
   let kmData = null;
+  let kmFts = null;
   let kmFiltered = [];
   let kmLoading = false;
+
+  function toBigrams(text) {
+    const s = String(text || "").toLowerCase().replace(/\s+/g, "");
+    if (!s) return [];
+    if (s.length === 1) return [s];
+    const out = [];
+    for (let i = 0; i < s.length - 1; i++) out.push(s.slice(i, i + 2));
+    return [...new Set(out)];
+  }
+
+  function ftsMatchIds(query) {
+    if (!kmFts || !kmFts.index || !kmFts.doc_count) return null;
+    const tokens = String(query || "").trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return null;
+    let allowed = null;
+    for (const tok of tokens) {
+      const bgs = toBigrams(tok);
+      for (const bg of bgs) {
+        const hits = kmFts.index[bg];
+        if (!hits) return new Set();
+        const hitSet = new Set(hits);
+        allowed = allowed === null ? hitSet : new Set([...allowed].filter(id => hitSet.has(id)));
+        if (allowed.size === 0) return allowed;
+      }
+    }
+    return allowed;
+  }
 
   const elAgency = document.getElementById("km-agency");
   const elOrgType = document.getElementById("km-org-type");
@@ -32892,13 +32920,18 @@ function applyI18n() {
     const ag = elAgency.value;
     const ot = elOrgType.value;
     const org = elOrg.value;
-    const q = (elQ.value || "").trim().toLowerCase();
+    const qRaw = (elQ.value || "").trim();
+    const q = qRaw.toLowerCase();
+    const ftsIds = (qRaw.length >= 2) ? ftsMatchIds(qRaw) : null;
 
-    kmFiltered = kmData.filter(r => {
+    kmFiltered = kmData.filter((r, idx) => {
       if (ag && r.agency !== ag) return false;
       if (ot && r.org_type !== ot) return false;
       if (org && r.org !== org) return false;
-      if (q && !(`${r.agency} ${r.org} ${r.kou} ${r.moku}`.toLowerCase().includes(q))) return false;
+      if (q) {
+        if (ftsIds !== null && !ftsIds.has(idx)) return false;
+        if (!(`${r.agency} ${r.org} ${r.kou} ${r.moku}`.toLowerCase().includes(q))) return false;
+      }
       return true;
     });
 
@@ -32930,17 +32963,26 @@ function applyI18n() {
     kmLoading = true;
     elStatus.textContent = "科目別データ（kamoku_breakdown.json）を読み込み中…";
     try {
-      const resp = await fetch("./kamoku_breakdown.json", { cache: "no-store" });
+      const [resp, ftsResp] = await Promise.all([
+        fetch("./kamoku_breakdown.json", { cache: "no-store" }),
+        fetch("./kamoku_fts_index.json", { cache: "no-store" }).catch(() => null),
+      ]);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
       if (!Array.isArray(json)) throw new Error("JSON配列ではありません");
       kmData = json;
+      if (ftsResp && ftsResp.ok) {
+        try { kmFts = await ftsResp.json(); } catch (_) { kmFts = null; }
+      }
       const agencies = [...new Set(kmData.map(r => r.agency).filter(Boolean))].sort();
       fillSelect(elAgency, agencies);
       syncOrgOptions();
+      const ftsInfo = (kmFts && kmFts.term_count)
+        ? ` / 全文検索インデックス有効（${kmFts.term_count.toLocaleString("ja-JP")}語）`
+        : "";
       elStatus.textContent = kmData.length
-        ? `読み込み完了：${kmData.length.toLocaleString("ja-JP")} 件（所管 ${agencies.length} 区分）`
-        : "kamoku_breakdown.json は空です（bb.mof.go.jp のCSVリンクが取得でき次第自動反映されます）。";
+        ? `読み込み完了：${kmData.length.toLocaleString("ja-JP")} 件（所管 ${agencies.length} 区分）${ftsInfo}`
+        : "kamoku_breakdown.json は空です（bb.mof.go.jp のZIP/CSVを再取得してください）。";
       renderKamoku();
     } catch (err) {
       kmData = [];
