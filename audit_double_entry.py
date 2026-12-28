@@ -95,7 +95,7 @@ def main() -> int:
 
             # Check 5: Sign inversion on inherently non-negative lines
             if v < 0 and any(h in f"{s} {kw}" for h in NON_NEGATIVE_HINTS):
-                if not any(ok in f"{s} {kw}" for ok in ("差額", "収支", "増減", "純計差", "繰越", "赤字", "純資産", "還付", "控除", "調整", "相殺", "振替", "欠損")):
+                if not any(ok in f"{s} {kw}" for ok in ("差額", "収支", "増減", "伸額", "伸び", "伸率", "前年度比", "対前年", "純計差", "繰越", "赤字", "純資産", "還付", "控除", "調整", "相殺", "振替", "欠損")):
                     findings.append({
                         "severity": "HIGH",
                         "check": "SIGN_INVERSION",
