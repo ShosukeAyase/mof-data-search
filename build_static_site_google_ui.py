@@ -3054,8 +3054,8 @@ function applyI18n() {
       return;
     }
 
-    const padL = Math.min(230, Math.max(130, W * 0.26));
-    const padR = 76;
+    const padL = Math.min(280, Math.max(150, W * 0.30));
+    const padR = 122;
     const padT = 18;
     const padB = 34;
     const plotW = Math.max(80, W - padL - padR);
@@ -3088,7 +3088,7 @@ function applyI18n() {
     top.forEach((r, idx) => {
       const yMid = padT + rowH * (idx + 0.5);
       const rawLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
-      const label = rawLabel.length > 22 ? rawLabel.slice(0, 21) + "…" : rawLabel;
+      const label = rawLabel.length > 28 ? rawLabel.slice(0, 27) + "…" : rawLabel;
 
       ctx.fillStyle = txtColor;
       ctx.textAlign = "right";
