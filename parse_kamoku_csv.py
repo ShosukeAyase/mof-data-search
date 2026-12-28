@@ -15,6 +15,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ORG_HINTS = {
@@ -113,10 +114,29 @@ def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
     return records
 
 
-def find_csv_links_in_html(html_bytes: bytes, base_url: str = "https://www.bb.mof.go.jp/archive/") -> list[str]:
+def find_data_links_in_html(html_bytes: bytes, base_url: str = "https://www.bb.mof.go.jp/archive/") -> list[str]:
     html = decode_bytes(html_bytes)
-    links = re.findall(r'href=["\']([^"\']*\.csv[^"\']*)["\']', html, flags=re.I)
+    links = re.findall(r'href=["\']([^"\']*\.(?:csv|zip)[^"\']*)["\']', html, flags=re.I)
     return sorted(set(urllib.parse.urljoin(base_url, ln) for ln in links))
+
+
+def parse_zip_bytes(raw: bytes, source_label: str) -> list[dict]:
+    records = []
+    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+        for info in zf.infolist():
+            if info.is_dir():
+                continue
+            fname = info.filename
+            try:
+                if not (info.flag_bits & 0x800):
+                    fname = fname.encode("cp437").decode("cp932", errors="replace")
+            except Exception:
+                pass
+            if fname.lower().endswith(".csv"):
+                member_raw = zf.read(info)
+                recs = parse_csv_bytes(member_raw, f"{source_label}::{fname}")
+                records.extend(recs)
+    return records
 
 
 def main() -> int:
@@ -132,19 +152,26 @@ def main() -> int:
 
     if args.input:
         p = Path(args.input)
-        all_records.extend(parse_csv_bytes(p.read_bytes(), str(p)))
+        raw = p.read_bytes()
+        if p.suffix.lower() == ".zip" or raw[:2] == b"PK":
+            all_records.extend(parse_zip_bytes(raw, str(p)))
+        else:
+            all_records.extend(parse_csv_bytes(raw, str(p)))
 
     if args.from_html:
         html_path = Path(args.from_html)
         if html_path.exists():
-            urls = find_csv_links_in_html(html_path.read_bytes())
-            print(f"Found {len(urls)} CSV links in {html_path}")
-            for url in urls[:20]:
+            urls = find_data_links_in_html(html_path.read_bytes())
+            print(f"Found {len(urls)} CSV/ZIP links in {html_path}")
+            for url in urls[:40]:
                 try:
                     req = urllib.request.Request(url, headers={"User-Agent": "mof-data-search-parser/1.0"})
-                    with urllib.request.urlopen(req, timeout=30) as resp:
+                    with urllib.request.urlopen(req, timeout=45) as resp:
                         raw = resp.read()
-                    recs = parse_csv_bytes(raw, url)
+                    if url.lower().split("?")[0].endswith(".zip") or raw[:2] == b"PK":
+                        recs = parse_zip_bytes(raw, url)
+                    else:
+                        recs = parse_csv_bytes(raw, url)
                     all_records.extend(recs)
                     print(f"  Parsed {len(recs)} rows from {url}")
                 except Exception as e:
