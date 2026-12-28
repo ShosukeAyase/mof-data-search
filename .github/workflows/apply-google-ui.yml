@@ -21,7 +21,7 @@ jobs:
       - name: Generate and run Google UI build script
         run: |
           python3 apply_google_ui.py
-          python3 build_static_site_google_ui.py
+          python3 build_static_site_google_ui.py --out docs
       - name: Commit and push updated site
         run: |
           rm -f extract_merged.tsv mof_pdf_metadata.tsv mof_sheet_metadata.tsv
