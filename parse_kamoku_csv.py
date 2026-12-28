@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""Parse MOF bb.mof.go.jp '歳出予定経費要求書（科目別内訳）CSV版' into structured, deduplicated hierarchy.
+"""Parse MOF bb.mof.go.jp budget/settlement CSVs ('科目別内訳') using verified column specifications.
 
-Key fixes for inflated totals & missing Japanese labels:
-  1. Deduplicates identical ZIPs across directories (e.g. 2025/csv/DL202511001.zip vs 2025_teishutsu/csv/DL202511001.zip).
-  2. Detects monetary unit from CSV preamble/headers (円 / 千円 / 百万円 / 億円) and normalizes all amounts to 千円.
-  3. Separates table granularity (a.csv = 所管集計 / b.csv = 組織・項・目明細) and flags summary rows (is_summary).
-  4. Extracts Japanese names for kou / moku / detail (excluding bare code columns like 番号/コード/CD).
+Verified facts (bb.mof.go.jp FY2020-FY2026):
+  - Encoding: UTF-8 without BOM (fallback to cp932/shift_jis for older years)
+  - Files inside ZIP: *a.csv = 歳入 (revenue), *b.csv = 歳出 (expenditure)
+  - Expenditure (*b.csv) columns:
+      所管, 組織, 項コード, 主要経費別分類コード, 目的別分類コード,
+      財政法公債金対象非対象別分類コード, 経済性質別分類コード, 使途別分類コード,
+      目番号, 項名, 目名, <monetary columns...>
+  - FY2025 has both /server/2025_teishutsu/ (提出版) and /server/2025/ (成立版); prefer 成立版.
+  - Budget CSVs (DL*11001 / *21001) are in 千円; Settlement CSVs (DL*77001 / *78001) are in 円.
+  - Supplementary budget CSVs use: 成立予算額 / 補正要求追加額 / 補正要求修正減少額 / 補正要求差引額 / 改令和N年度予算額.
 
 Usage:
-    python3 parse_kamoku_csv.py --input path/to/kamoku.csv --out-dir kamoku_out
-    python3 parse_kamoku_csv.py --input-dir kamoku_raw --from-merged extract_merged.tsv --out-dir kamoku_out
+    python3 parse_kamoku_csv.py --input-dir kamoku_raw --inspect --out-dir kamoku_out
+    python3 parse_kamoku_csv.py --direct-url https://www.bb.mof.go.jp/server/2025/csv/DL202511001.zip --out-dir kamoku_out
 """
 import argparse
 import csv
 import io
 import json
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 import zipfile
@@ -53,8 +59,12 @@ UNIT_FACTORS_TO_THOUSAND_YEN = {
 }
 
 
+def norm_col(name: str) -> str:
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", name or ""))
+
+
 def decode_bytes(raw: bytes) -> str:
-    for enc in ("utf-8-sig", "cp932", "shift_jis", "utf-8"):
+    for enc in ("utf-8-sig", "utf-8", "cp932", "shift_jis"):
         try:
             return raw.decode(enc)
         except UnicodeDecodeError:
@@ -65,7 +75,8 @@ def decode_bytes(raw: bytes) -> str:
 def parse_number(s: str):
     if s is None:
         return None
-    cleaned = re.sub(r"[,\s円千円百万円兆円]", "", str(s))
+    cleaned = unicodedata.normalize("NFKC", str(s))
+    cleaned = re.sub(r"[,\s円千円百万円兆円]", "", cleaned)
     if cleaned in ("", "-", "－", "―", "…"):
         return None
     cleaned = cleaned.replace("△", "-").replace("▲", "-")
@@ -86,51 +97,36 @@ def classify_org_type(org_name: str) -> str:
     return "その他"
 
 
-def detect_unit_factor(preamble: str, header_line: str) -> tuple[float, str]:
-    """Detect currency unit from CSV preamble/header and return multiplier to convert to 千円."""
-    blob = f"{preamble}\n{header_line}"
-    # Check explicit "単位：..." first
-    m = re.search(r"単位\s*[:：]?\s*(億円|百万円|千円|円)", blob)
-    if m:
-        unit = m.group(1)
-        return UNIT_FACTORS_TO_THOUSAND_YEN[unit], unit
-    # Check parenthesized unit in headers
-    for unit in ("億円", "百万円", "千円"):
-        if f"（{unit}）" in blob or f"({unit})" in blob:
-            return UNIT_FACTORS_TO_THOUSAND_YEN[unit], unit
-    if "（円）" in blob or "(円)" in blob:
-        return UNIT_FACTORS_TO_THOUSAND_YEN["円"], "円"
-    return 1.0, "千円"
-
-
 def detect_table_meta(source_label: str) -> tuple[str, str]:
-    """Return (source_file_id, table_level: 'summary'|'detail'|'other')."""
+    """Return (source_file_id, entry_type: 'revenue'|'expenditure'|'other')."""
     member = source_label.split("::")[-1]
     base = Path(member.replace("\\", "/")).name
     low = base.lower()
     if re.search(r"a\.csv$", low):
-        return base, "summary"
+        return base, "revenue"
     if re.search(r"b\.csv$", low):
-        return base, "detail"
+        return base, "expenditure"
     return base, "other"
 
 
-def is_summary_row(agency: str, org: str, kou: str, moku: str, detail: str, table_level: str) -> bool:
-    if table_level == "summary":
-        return True
-    if not org:
-        return True
-    joined = " ".join((agency, org, kou, moku, detail))
-    if any(k in joined for k in ("、", "及び")) and len(agency) > 18:
-        return True
-    for label in (org, kou, moku, detail):
-        s = (label or "").strip()
-        if s in ("計", "合計", "小計", "総計"):
-            return True
-    return False
+def detect_unit_factor(preamble: str, header_line: str, source_file: str) -> tuple[float, str]:
+    blob = unicodedata.normalize("NFKC", f"{preamble}\n{header_line}")
+    m = re.search(r"単位\s*[:：]?\s*(億円|百万円|千円|円)", blob)
+    if m:
+        unit = m.group(1)
+        return UNIT_FACTORS_TO_THOUSAND_YEN[unit], unit
+    for unit in ("億円", "百万円", "千円"):
+        if f"({unit})" in blob:
+            return UNIT_FACTORS_TO_THOUSAND_YEN[unit], unit
+    if "(円)" in blob:
+        return UNIT_FACTORS_TO_THOUSAND_YEN["円"], "円"
+    # Verified: settlement CSVs (77xxx / 78xxx) are in raw yen
+    if re.search(r"(?:77|78)\d{3}[ab]?\.csv$", source_file.lower()):
+        return 0.001, "円(決算標準→千円換算)"
+    return 1.0, "千円"
 
 
-def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
+def parse_csv_bytes(raw: bytes, source_label: str, inspect: bool = False) -> list[dict]:
     text = decode_bytes(raw)
     lines = text.splitlines()
     if not lines:
@@ -140,52 +136,69 @@ def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
         if any(k in ln for k in ("所管", "主管")) and any(k in ln for k in ("組織", "部局", "項", "目")):
             header_idx = i
             break
+
     preamble = "\n".join(lines[:header_idx])
     header_line = lines[header_idx]
-    unit_factor, unit_name = detect_unit_factor(preamble, header_line)
-    source_file, table_level = detect_table_meta(source_label)
-
-    # Heuristic fallback for MOF 77001/78001 CSVs that often store raw yen without explicit header marker
-    if unit_name == "千円" and re.search(r"(?:77|78)\d{3}[ab]?\.csv$", source_file.lower()):
-        unit_factor = 0.001
-        unit_name = "円(推定→千円換算)"
+    source_file, entry_type = detect_table_meta(source_label)
+    unit_factor, unit_name = detect_unit_factor(preamble, header_line, source_file)
 
     reader = csv.DictReader(io.StringIO("\n".join(lines[header_idx:])))
-    records = []
     if not reader.fieldnames:
-        return records
+        return []
 
-    def pick(row, *candidates, exclude=()):
-        for c in candidates:
-            for k in row.keys():
-                if k and c in k and not any(ex in k for ex in exclude):
-                    return (row.get(k) or "").strip()
+    norm_map = {norm_col(k): k for k in reader.fieldnames if k}
+    if inspect:
+        print(f"INSPECT [{source_label}] header_idx={header_idx} type={entry_type} unit={unit_name} cols={reader.fieldnames}")
+
+    def pick_exact(row: dict, *exact_names: str) -> str:
+        for name in exact_names:
+            orig_k = norm_map.get(norm_col(name))
+            if orig_k is not None:
+                val = (row.get(orig_k) or "").strip()
+                if val != "":
+                    return val
         return ""
 
-    CODE_EX = ("番号", "コード", "CD", "cd", "Code", "code", "Ｎｏ", "No", "NO")
-    for row in reader:
-        agency = pick(row, "所管名", "所管", "主管", exclude=CODE_EX)
-        org = pick(row, "組織名", "組織", "部局名", "部局", exclude=CODE_EX)
-        kou_code = pick(row, "項番号", "項コード", "項CD")
-        kou = pick(row, "項名", "事項名", "事項", "項", exclude=CODE_EX)
-        moku_code = pick(row, "目番号", "目コード", "目CD")
-        moku = pick(row, "目名", "目", exclude=CODE_EX + ("細分", "目の細分", "種別"))
-        detail = pick(
-            row,
-            "目の細分名", "目の細分", "細分名", "細分", "事業名", "経費名", "摘要", "説明", "名称",
-            exclude=CODE_EX,
-        )
-        if kou_code and kou == kou_code:
-            kou = ""
-        if moku_code and moku == moku_code:
-            moku = ""
+    def pick_substr(row: dict, *candidates: str, exclude: tuple[str, ...] = ()) -> str:
+        for c in candidates:
+            cn = norm_col(c)
+            for nk, orig_k in norm_map.items():
+                if cn in nk and not any(norm_col(ex) in nk for ex in exclude):
+                    val = (row.get(orig_k) or "").strip()
+                    if val != "":
+                        return val
+        return ""
 
-        amt_raw = pick(
-            row,
-            "本年度要求額", "本年度予算額", "要求額", "本年度", "予算額", "金額", "令和",
-            exclude=("前年度", "差引", "増減", "比較", "比率"),
+    CODE_EX = ("番号", "コード", "CD", "cd", "Code", "code", "No", "NO", "分類")
+    MONEY_EX = ("前年度", "差引", "増△減", "増減", "比較", "比率", "追加", "修正減少")
+    records = []
+
+    for ri, row in enumerate(reader):
+        if inspect and ri < 2:
+            print(f"  SAMPLE[{ri}]: {dict(row)}")
+
+        agency = pick_exact(row, "所管", "所管名", "主管", "主管名") or pick_substr(row, "所管", "主管", exclude=CODE_EX)
+        org = pick_exact(row, "組織", "組織名", "部局", "部局名") or pick_substr(row, "組織", "部局", exclude=CODE_EX)
+
+        kou_code = pick_exact(row, "項コード", "項番号", "項CD") or pick_substr(row, "項コード", "項番号", "項CD")
+        kou_name = pick_exact(row, "項名", "事項名") or pick_substr(row, "項名", "事項名", exclude=CODE_EX)
+
+        moku_code = pick_exact(row, "目番号", "目コード", "目CD") or pick_substr(row, "目番号", "目コード", "目CD")
+        moku_name = pick_exact(row, "目名") or pick_substr(row, "目名", exclude=CODE_EX + ("細分", "目の細分"))
+
+        detail = (
+            pick_exact(row, "目の細分名", "目の細分", "細分名", "事業名", "経費名", "摘要", "備考")
+            or pick_substr(row, "目の細分", "細分", "事業名", "経費名", "摘要", "備考", exclude=CODE_EX)
         )
-        prev_raw = pick(row, "前年度予算額", "前年度", exclude=("差引", "増減", "比較", "比率"))
+
+        # Current-year monetary amount: handle 改令和N年度予算額 / 要求額 / 支出済歳出額 / 歳出予算額 / 収納済歳入額
+        amt_raw = (
+            pick_substr(row, "改令和", "改平成", "改予算額", exclude=MONEY_EX)
+            or pick_substr(row, "支出済歳出額", "収納済歳入額", exclude=MONEY_EX)
+            or pick_substr(row, "本年度要求額", "本年度予算額", "要求額", "歳出予算額", "歳入予算額", "予算額", exclude=MONEY_EX)
+        )
+        prev_raw = pick_substr(row, "前年度予算額", "前年度", exclude=("差引", "増△減", "増減", "比較", "比率"))
+
         amt_num = parse_number(amt_raw)
         prev_num = parse_number(prev_raw)
         if amt_num is not None:
@@ -193,12 +206,21 @@ def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
         if prev_num is not None:
             prev_num = round(prev_num * unit_factor, 1)
 
-        if not (agency or org or kou or moku or detail):
+        if not (agency or org or kou_name or kou_code or moku_name or moku_code or detail):
             continue
 
-        kou_label = f"{kou_code} {kou}".strip() if (kou_code and kou) else (kou or kou_code)
-        moku_label = f"{moku_code} {moku}".strip() if (moku_code and moku) else (moku or moku_code)
-        summary_flag = is_summary_row(agency, org, kou_label, moku_label, detail, table_level)
+        kou_label = f"{kou_code} {kou_name}".strip() if (kou_code and kou_name) else (kou_name or kou_code)
+        moku_label = f"{moku_code} {moku_name}".strip() if (moku_code and moku_name) else (moku_name or moku_code)
+
+        # Revenue (*a.csv) or blank-org / multi-agency / total rows marked as summary so expenditure totals stay clean
+        is_summary = (
+            entry_type == "revenue"
+            or not org
+            or (len(agency) > 18 and ("、" in agency or "及び" in agency))
+            or org in ("計", "合計", "小計", "総計")
+            or kou_name in ("計", "合計", "小計", "総計")
+            or moku_name in ("計", "合計", "小計", "総計")
+        )
 
         records.append({
             "agency": agency,
@@ -212,15 +234,15 @@ def parse_csv_bytes(raw: bytes, source_label: str) -> list[dict]:
             "amount_raw": amt_raw,
             "unit_detected": unit_name,
             "source_file": source_file,
-            "table_level": table_level,
-            "is_summary": summary_flag,
+            "table_level": entry_type,
+            "is_summary": is_summary,
             "source": source_label,
         })
     return records
 
 
 def deduplicate_urls(urls: list[str]) -> list[str]:
-    """Deduplicate ZIP/CSV URLs by basename, preferring non-'_teishutsu' canonical URLs."""
+    """Deduplicate ZIP/CSV URLs by basename, preferring canonical path over '_teishutsu'."""
     by_base: dict[str, str] = {}
     for u in sorted(urls):
         base = Path(urllib.parse.urlparse(u).path).name.lower()
@@ -228,14 +250,12 @@ def deduplicate_urls(urls: list[str]) -> list[str]:
             by_base[base] = u
         else:
             prev = by_base[base]
-            # Prefer canonical path without '_teishutsu'
             if "_teishutsu" in prev.lower() and "_teishutsu" not in u.lower():
                 by_base[base] = u
     return sorted(by_base.values())
 
 
 def deduplicate_records(records: list[dict]) -> tuple[list[dict], int]:
-    """Remove exact duplicate rows across directories/re-runs."""
     seen = set()
     out = []
     dropped = 0
@@ -264,7 +284,7 @@ def find_data_links_in_html(html_bytes: bytes, base_url: str = "https://www.bb.m
     return deduplicate_urls(list({urllib.parse.urljoin(base_url, ln) for ln in links}))
 
 
-def parse_zip_bytes(raw: bytes, source_label: str, seen_members: set[str] | None = None) -> list[dict]:
+def parse_zip_bytes(raw: bytes, source_label: str, seen_members: set[str] | None = None, inspect: bool = False) -> list[dict]:
     records = []
     with zipfile.ZipFile(io.BytesIO(raw)) as zf:
         for info in zf.infolist():
@@ -284,53 +304,7 @@ def parse_zip_bytes(raw: bytes, source_label: str, seen_members: set[str] | None
                         continue
                     seen_members.add(member_base)
                 member_raw = zf.read(info)
-                recs = parse_csv_bytes(member_raw, f"{source_label}::{fname}")
-                records.extend(recs)
-    return records
-
-
-def parse_merged_tsv(path: Path) -> list[dict]:
-    """Fallback builder from the repository's own extract_merged.tsv."""
-    records = []
-    with path.open("r", encoding="utf-8", errors="replace") as f:
-        reader = csv.DictReader(f, delimiter="\t")
-        for row in reader:
-            s = (row.get("series") or row.get("s") or "").strip()
-            rev = (row.get("revision") or row.get("r") or "").strip()
-            kw = (row.get("keyword") or row.get("k") or "").strip()
-            y = (row.get("fiscal_year") or row.get("year") or row.get("y") or "").strip()
-            v_raw = (row.get("value_yen") or row.get("v") or "").strip()
-            amt_raw = (row.get("amount_raw") or row.get("raw") or "").strip()
-            title = (row.get("title") or row.get("t") or "").strip()
-            url = (row.get("source_url") or row.get("u") or "").strip()
-            if not s:
-                continue
-            v = parse_number(v_raw)
-            v_thousand = round(v / 1000.0, 1) if v is not None else None
-            agency = s
-            org = rev or s
-            if "：" in kw:
-                parts = kw.split("：", 1)
-                org = parts[0].strip()
-                moku = parts[1].strip()
-            else:
-                moku = kw
-            records.append({
-                "agency": agency,
-                "org": org,
-                "org_type": classify_org_type(f"{agency} {org} {moku}"),
-                "kou": f"{y}年度" if y else rev,
-                "moku": moku,
-                "detail": "",
-                "amount_thousand_yen": v_thousand,
-                "prev_amount_thousand_yen": None,
-                "amount_raw": amt_raw,
-                "unit_detected": "円→千円換算",
-                "source_file": "extract_merged.tsv",
-                "table_level": "detail",
-                "is_summary": False,
-                "source": url or title or str(path),
-            })
+                records.extend(parse_csv_bytes(member_raw, f"{source_label}::{fname}", inspect=inspect))
     return records
 
 
@@ -339,9 +313,10 @@ def main() -> int:
     ap.add_argument("--input", help="Local kamoku CSV or ZIP file path")
     ap.add_argument("--from-html", help="Saved bb.mof.go.jp archive HTML to discover & download CSV/ZIP links")
     ap.add_argument("--url", help="bb.mof.go.jp archive URL to fetch directly")
+    ap.add_argument("--direct-url", help="Direct ZIP/CSV URL to fetch (e.g. https://www.bb.mof.go.jp/server/2025/csv/DL202511001.zip)")
     ap.add_argument("--input-dir", help="Directory containing local kamoku .zip/.csv files")
-    ap.add_argument("--from-merged", help="Fallback: build searchable records from extract_merged.tsv")
     ap.add_argument("--reclean-json", help="Re-clean, deduplicate & normalize units on an existing kamoku_breakdown.json")
+    ap.add_argument("--inspect", action="store_true", help="Print detected CSV headers and sample rows")
     ap.add_argument("--out-dir", default="kamoku_out")
     args = ap.parse_args()
 
@@ -350,27 +325,38 @@ def main() -> int:
     all_records = []
     seen_members: set[str] = set()
 
+    if args.direct_url:
+        try:
+            req = urllib.request.Request(args.direct_url, headers={"User-Agent": "Mozilla/5.0 mof-data-search-parser/1.0"})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                raw = resp.read()
+            if args.direct_url.lower().split("?")[0].endswith(".zip") or raw[:2] == b"PK":
+                recs = parse_zip_bytes(raw, args.direct_url, seen_members=seen_members, inspect=args.inspect)
+            else:
+                recs = parse_csv_bytes(raw, args.direct_url, inspect=args.inspect)
+            all_records.extend(recs)
+            print(f"Direct URL parsed {len(recs):,} rows from {args.direct_url}")
+        except Exception as e:
+            print(f"WARN: failed direct URL {args.direct_url}: {e}")
+
     if args.input:
         p = Path(args.input)
         raw = p.read_bytes()
         if p.suffix.lower() == ".zip" or raw[:2] == b"PK":
-            all_records.extend(parse_zip_bytes(raw, str(p), seen_members=seen_members))
+            all_records.extend(parse_zip_bytes(raw, str(p), seen_members=seen_members, inspect=args.inspect))
         else:
-            all_records.extend(parse_csv_bytes(raw, str(p)))
+            all_records.extend(parse_csv_bytes(raw, str(p), inspect=args.inspect))
 
     html_sources = []
     if args.from_html:
         html_path = Path(args.from_html)
         if html_path.exists():
             html_sources.append((str(html_path), html_path.read_bytes(), "https://www.bb.mof.go.jp/archive/"))
-        else:
-            print(f"WARN: --from-html file not found: {html_path}")
     if args.url:
         try:
             req = urllib.request.Request(args.url, headers={"User-Agent": "Mozilla/5.0 mof-data-search-parser/1.0"})
             with urllib.request.urlopen(req, timeout=45) as resp:
                 html_sources.append((args.url, resp.read(), args.url))
-            print(f"Fetched archive HTML from {args.url}")
         except Exception as e:
             print(f"WARN: failed to fetch archive HTML {args.url}: {e}")
 
@@ -383,11 +369,10 @@ def main() -> int:
                 with urllib.request.urlopen(req, timeout=45) as resp:
                     raw = resp.read()
                 if url.lower().split("?")[0].endswith(".zip") or raw[:2] == b"PK":
-                    recs = parse_zip_bytes(raw, url, seen_members=seen_members)
+                    recs = parse_zip_bytes(raw, url, seen_members=seen_members, inspect=args.inspect)
                 else:
-                    recs = parse_csv_bytes(raw, url)
+                    recs = parse_csv_bytes(raw, url, inspect=args.inspect)
                 all_records.extend(recs)
-                print(f"  Parsed {len(recs)} rows from {url}")
             except Exception as e:
                 print(f"  WARN: skipped {url}: {e}")
 
@@ -398,9 +383,9 @@ def main() -> int:
                 if fp.suffix.lower() in (".zip", ".csv"):
                     raw = fp.read_bytes()
                     if fp.suffix.lower() == ".zip" or raw[:2] == b"PK":
-                        all_records.extend(parse_zip_bytes(raw, str(fp), seen_members=seen_members))
+                        all_records.extend(parse_zip_bytes(raw, str(fp), seen_members=seen_members, inspect=args.inspect))
                     else:
-                        all_records.extend(parse_csv_bytes(raw, str(fp)))
+                        all_records.extend(parse_csv_bytes(raw, str(fp), inspect=args.inspect))
 
     if not all_records and args.reclean_json:
         rj = Path(args.reclean_json)
@@ -409,7 +394,7 @@ def main() -> int:
             if isinstance(raw_docs, list):
                 for r in raw_docs:
                     src = str(r.get("source") or "")
-                    sf, tl = detect_table_meta(src)
+                    sf, entry_type = detect_table_meta(src)
                     if r.get("source_file"):
                         sf = str(r["source_file"])
                     amt = r.get("amount_thousand_yen")
@@ -420,35 +405,26 @@ def main() -> int:
                             amt = round(amt * 0.001, 1)
                         if isinstance(prev, (int, float)):
                             prev = round(prev * 0.001, 1)
-                        unit_det = "円(推定→千円換算)"
+                        unit_det = "円(決算標準→千円換算)"
                     ag = str(r.get("agency") or "")
                     org = str(r.get("org") or "")
-                    kou = str(r.get("kou") or "")
-                    moku = str(r.get("moku") or "")
-                    detail = str(r.get("detail") or "")
+                    is_sum = bool(r.get("is_summary")) if "is_summary" in r else (entry_type == "revenue" or not org)
                     all_records.append({
                         "agency": ag,
                         "org": org,
                         "org_type": r.get("org_type") or classify_org_type(org),
-                        "kou": kou,
-                        "moku": moku,
-                        "detail": detail,
+                        "kou": str(r.get("kou") or ""),
+                        "moku": str(r.get("moku") or ""),
+                        "detail": str(r.get("detail") or ""),
                         "amount_thousand_yen": amt,
                         "prev_amount_thousand_yen": prev,
                         "amount_raw": r.get("amount_raw") or "",
                         "unit_detected": unit_det or "千円",
                         "source_file": sf,
-                        "table_level": r.get("table_level") or tl,
-                        "is_summary": bool(r.get("is_summary")) if "is_summary" in r else is_summary_row(ag, org, kou, moku, detail, tl),
+                        "table_level": r.get("table_level") or entry_type,
+                        "is_summary": is_sum,
                         "source": src,
                     })
-                print(f"Re-cleaned {len(all_records):,} rows from {rj}")
-
-    if not all_records and args.from_merged:
-        mp = Path(args.from_merged)
-        if mp.exists():
-            all_records.extend(parse_merged_tsv(mp))
-            print(f"Fallback: loaded {len(all_records)} records from {mp}")
 
     all_records, dropped = deduplicate_records(all_records)
     if dropped:
