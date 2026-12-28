@@ -620,7 +620,7 @@ def main() -> int:
 
     # Replace <body>... up to the first <script>
     new_text, n_body = re.subn(
-        r"<body>.*?(?=<script)",
+        r"<body>.*?(?=<script\b)",
         lambda _: GOOGLE_BODY + "\n",
         new_text,
         count=1,
