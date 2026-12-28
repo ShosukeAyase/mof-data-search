@@ -71,9 +71,28 @@ jobs:
         if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p kamoku_raw kamoku_out
+          if [ -z "$(find kamoku_raw -maxdepth 1 -type f \( -iname '*.zip' -o -iname '*.csv' \) 2>/dev/null)" ]; then
+            echo "Trying direct fetch of https://www.bb.mof.go.jp/server/2025/csv/DL202511001.zip ..."
+            python3 - << 'PY'
+          import urllib.request
+          from pathlib import Path
+          url = "https://www.bb.mof.go.jp/server/2025/csv/DL202511001.zip"
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mof-data-search-sync/1.0"})
+              with urllib.request.urlopen(req, timeout=45) as resp:
+                  data = resp.read()
+              if data[:2] == b"PK":
+                  Path("kamoku_raw/DL202511001.zip").write_bytes(data)
+                  print(f"Downloaded DL202511001.zip ({len(data):,} bytes)")
+              else:
+                  print(f"WARN: unexpected non-ZIP response ({len(data)} bytes)")
+          except Exception as e:
+              print(f"WARN: direct fetch failed: {e}")
+          PY
+          fi
           if [ -n "$(find kamoku_raw -maxdepth 1 -type f \( -iname '*.zip' -o -iname '*.csv' \) 2>/dev/null)" ]; then
             echo "Parsing ZIP/CSV files from kamoku_raw/ ..."
-            python3 parse_kamoku_csv.py --input-dir kamoku_raw --out-dir kamoku_out
+            python3 parse_kamoku_csv.py --input-dir kamoku_raw --inspect --out-dir kamoku_out
           elif [ -s docs/kamoku_breakdown.json ] && [ "$(wc -c < docs/kamoku_breakdown.json)" -lt 52428800 ]; then
             echo "Re-cleaning existing docs/kamoku_breakdown.json (dedupe + unit normalize + compact JSON)..."
             python3 parse_kamoku_csv.py --reclean-json docs/kamoku_breakdown.json --out-dir kamoku_out
@@ -95,6 +114,11 @@ jobs:
             --series extract_merged.tsv \
             --out-csv reports/double_entry_audit_findings.csv \
             --out-md reports/double_entry_audit_report.md
+
+      - name: Build main search tab FTS index (docs/search/)
+        if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 build_search_index.py             --pdf-meta mof_pdf_metadata.tsv             --sheet-meta mof_sheet_metadata.tsv             --series extract_merged.tsv             --kamoku docs/kamoku_breakdown.json             --out docs/search
 
       - name: Rebuild Google-style UI static site
         if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
