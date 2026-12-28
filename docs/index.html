@@ -32973,14 +32973,14 @@ function applyI18n() {
 
   document.getElementById("km-csv").addEventListener("click", () => {
     if (!kmFiltered.length) return;
-    const header = "所管,組織,種別,項,目,本年度額(千円),前年度額(千円),出典
-";
+    const NL = String.fromCharCode(10);
+    const BOM = String.fromCharCode(0xFEFF);
+    const header = "所管,組織,種別,項,目,本年度額(千円),前年度額(千円),出典" + NL;
     const rows = kmFiltered.map(r => [
       r.agency, r.org, r.org_type, r.kou, r.moku,
       r.amount_thousand_yen ?? "", r.prev_amount_thousand_yen ?? "", r.source ?? ""
-    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
-");
-    const blob = new Blob(["﻿" + header + rows], { type: "text/csv;charset=utf-8;" });
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join(NL);
+    const blob = new Blob([BOM + header + rows], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
