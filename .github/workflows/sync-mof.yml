@@ -70,10 +70,20 @@ jobs:
       - name: Download & parse latest kamoku CSVs from bb.mof.go.jp (if available)
         if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
-          mkdir -p kamoku_raw
-          python3 parse_kamoku_csv.py --input-dir kamoku_raw --from-merged extract_merged.tsv --out-dir kamoku_out || true
-          cp -f kamoku_out/kamoku_breakdown.json docs/kamoku_breakdown.json || true
-          python3 build_kamoku_fts.py --input docs/kamoku_breakdown.json --out docs/kamoku_fts_index.json || true
+          mkdir -p kamoku_raw kamoku_out
+          if [ -n "$(find kamoku_raw -maxdepth 1 -type f \( -iname '*.zip' -o -iname '*.csv' \) 2>/dev/null)" ]; then
+            echo "Parsing ZIP/CSV files from kamoku_raw/ ..."
+            python3 parse_kamoku_csv.py --input-dir kamoku_raw --out-dir kamoku_out
+          elif [ -s docs/kamoku_breakdown.json ] && [ "$(wc -c < docs/kamoku_breakdown.json)" -lt 52428800 ]; then
+            echo "Re-cleaning existing docs/kamoku_breakdown.json (dedupe + unit normalize + compact JSON)..."
+            python3 parse_kamoku_csv.py --reclean-json docs/kamoku_breakdown.json --out-dir kamoku_out
+          else
+            echo "WARN: No kamoku_raw files and docs/kamoku_breakdown.json missing or >50MB; skipping kamoku rebuild."
+          fi
+          if [ -s kamoku_out/kamoku_breakdown.json ] && [ "$(wc -c < kamoku_out/kamoku_breakdown.json)" -lt 52428800 ]; then
+            cp -f kamoku_out/kamoku_breakdown.json docs/kamoku_breakdown.json
+            python3 build_kamoku_fts.py --input docs/kamoku_breakdown.json --out docs/kamoku_fts_index.json
+          fi
 
       - name: Run missing-year gap audit
         run: |
@@ -103,6 +113,11 @@ jobs:
           rm -f extract_merged.tsv mof_pdf_metadata.tsv mof_sheet_metadata.tsv sync_state/*.raw
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Guard against GitHub's 100MB file limit (warn/skip >50MB files)
+          find docs kamoku_out reports -type f -size +50M -print | while read -r big; do
+            echo "ERROR: refusing to commit file >50MB: $big"
+            exit 1
+          done
           git add sync_state/hashes.json reports/ docs/ kamoku_out/ build_static_site_google_ui.py || true
           git diff --cached --quiet || git commit -m "chore: auto-sync MOF sources and update audit reports"
           git pull --rebase --autostash origin main
