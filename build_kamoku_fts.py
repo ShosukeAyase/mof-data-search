@@ -76,7 +76,7 @@ def main() -> int:
         },
         "index": dict(sorted(inv.items())),
     }
-    out.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Built kamoku FTS index: {len(docs):,} docs, {len(inv):,} bigrams -> {out}")
     return 0
 
