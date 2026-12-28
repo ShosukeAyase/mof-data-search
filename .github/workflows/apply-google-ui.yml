@@ -1,0 +1,26 @@
+name: Build Google-style UI
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate and run Google UI build script
+        run: |
+          python3 apply_google_ui.py
+          python3 build_static_site_google_ui.py
+      - name: Commit and push updated site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build_static_site_google_ui.py docs/
+          git diff --cached --quiet || git commit -m "Apply Google-style UI redesign"
+          git push
