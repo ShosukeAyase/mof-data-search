@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "docs": 50439,
+ "total_chars": 895502270,
+ "terms": 1255084,
+ "postings": 73908944,
+ "shards": 4096,
+ "hosts": [
+  "lfb.mof.go.jp",
+  "www.bb.mof.go.jp",
+  "www.kokuyuzaisan.mof.go.jp",
+  "www.mof.go.jp"
+ ],
+ "avg_doc_len": 17754.163841471876,
+ "has_text": false,
+ "meta_per_shard": 128,
+ "sizes": {
+  "terms-*.bin.gz": 78617665,
+  "docs-*.json.gz": 1368454,
+  "text-*.bin": 0,
+  "docarrays.bin.gz": 86994
+ },
+ "built": "2026-12-30"
+}
