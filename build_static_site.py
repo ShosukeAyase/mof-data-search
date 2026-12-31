@@ -31,7 +31,7 @@ import argparse, base64, csv, gzip, json, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-AS_OF = "2026-12-27"
+AS_OF = "2027-01-01"
 
 # 大分類 (exactly one per series). Order is the pulldown order.
 CATEGORIES = ["一般会計", "特別会計", "政府関係機関", "純計・全体", "国有財産",
@@ -152,7 +152,7 @@ button{margin-left:.5em} .hit{margin:.4em 0} .meta{color:#555;font-size:.85em}
 .controls .field{display:flex;flex-direction:column;gap:.15em}
 .controls .field span{font-size:.85em;color:#345;font-weight:bold}
 select{max-width:22em;padding:.25em}
-#min-ministry,#min-series{max-width:38em}
+#min-ministry,#min-bureau,#min-series{max-width:38em}
 .readout{min-height:1.5em;font-size:.95em}
 .badge{display:inline-block;padding:.05em .55em;border-radius:1em;font-size:.78em;margin-left:.45em;vertical-align:middle}
 .badge-cat{background:#dce8f5;color:#145}
@@ -213,7 +213,8 @@ canvas{direction:ltr}
 
 <section id="panel-min" class="panel">
 <div class="controls">
-<div class="field"><span data-i18n="ministry_label">省庁・所管（現行／旧／その他）</span><select id="min-ministry"></select></div>
+<div class="field"><span data-i18n="ministry_label">省庁・所管（現行／旧／その他／連結消去）</span><select id="min-ministry"></select></div>
+<div class="field"><span data-i18n="bureau_label">部局・外局</span><select id="min-bureau"></select></div>
 <div class="field"><span data-i18n="breakdown_label">内訳項目（資料・区分別）</span><select id="min-series"></select></div>
 <div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="min-y0"></div>
 <div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="min-y1"></div>
@@ -802,26 +803,33 @@ function secondaryAxisDomain(ax, values) {
 }
 
 /* ---------- 省庁別 grouping (pure data; DOM fill below) ---------- */
-const AGGREGATES = new Set(["合計", "小計", "うち一般歳出",
-  "うち地方交付税交付金等", "国債費", "その他の事項経費"]);
+// Cascade: 省庁 -> 部局・外局 -> 内訳項目（資料・区分別）. Every item
+// belongs to exactly one (ministry, bureau) pair; items whose keyword
+// carries no bureau/agency segment go under 本省/全体, so the bureau
+// counts of a ministry always sum to its item count (no data loss).
+const AGGREGATES = new Set(["合計", "小計", "総合計", "うち一般歳出",
+  "うち地方交付税交付金等", "国債費", "その他の事項経費", "予備費",
+  "経済危機対応・地域活性化予備費", "所管"]);
 const NON_MINISTRY = new Set(["決算見込", "合計", "小計"]);
-const ministryOf = p => {
-  if (p.k.startsWith("その他の事項経費:") || p.k.startsWith("その他の事項経費：")) {
-    const m = p.k.split(/[:：]/)[1];
-    return (m && !NON_MINISTRY.has(m) && !/^[0-9０-９]+$/.test(m)) ? m : null;
-  }
-  if (p.s.includes("省庁別") || p.s.includes("所管別")) {
-    const top = p.k.split(/[:：]/)[0];
-    return (top && !AGGREGATES.has(top) && !NON_MINISTRY.has(top)) ? top : null;
-  }
-  return null;
-};
-// Group definitions. 現行省庁 = ministries/agencies existing now (incl.
-// 防災庁・警察庁 as current 庁）; 旧省庁 = abolished/renamed ministries
-// kept under their original names; その他機関 = Diet/courts/Board of
-// Audit and other 所管 labels that are not ministries. Any ministry name
-// not listed here (future data) falls into その他機関, so every ministry
-// in the data appears exactly once.
+// Source-notation variants of one 所管 are unified under one entry;
+// the original notation stays in the item label (labelBase).
+// 内閣本府等 (概算要求系 2022-) and 内閣・内閣本府等 (同 2011-2021)
+// are the same 内閣所管 as 内閣 in the budget/財務書類 series.
+const MINISTRY_ALIASES = {"内閣本府等": "内閣", "内閣・内閣本府等": "内閣"};
+const canonMinistry = m => MINISTRY_ALIASES[m] || m;
+const BUREAU_MAIN = "本省/全体";
+const BUREAU_ALL = "__all__";
+// Group definitions. 現行省庁 = ministries/agencies existing now
+// (防災庁: established 2026-11-02, FY2026 当初予算 24億1457万3千円 in
+// the 所管別総額 data, FY2027 概算要求 present -> current; 警察庁
+// likewise). 旧省庁 = abolished/renamed ministries kept under their
+// original names. その他機関 = Diet/courts/Board of Audit and other
+// 所管 labels that are not ministries. 連結消去 = 相殺消去等, the
+// consolidation-elimination column of 国の財務書類: not a ministry,
+// kept reachable in its own clearly-labelled group instead of being
+// mixed into その他機関. Any ministry name not listed here (future
+// data) falls into その他機関, so every ministry in the data appears
+// exactly once.
 const MINISTRY_GROUPS = [
   ["現行省庁", ["内閣府", "デジタル庁", "復興庁", "こども家庭庁", "総務省",
     "法務省", "外務省", "財務省", "文部科学省", "厚生労働省", "農林水産省",
@@ -832,8 +840,144 @@ const MINISTRY_GROUPS = [
     "法務府", "総理府", "総理庁", "経済安定本部", "大東亜省", "拓務省",
     "軍需省", "陸軍省", "海軍省", "第一復員省", "第二復員省"]],
   ["その他機関", ["国会", "衆議院", "参議院", "裁判所", "最高裁判所",
-    "会計検査院", "内閣", "内閣本府等", "皇室費"]],
+    "会計検査院", "内閣", "皇室費"]],
+  ["連結消去", ["相殺消去等"]],
 ];
+const KNOWN_MINISTRIES = new Set([
+  ...MINISTRY_GROUPS.flatMap(([, names]) => names),
+  ...Object.keys(MINISTRY_ALIASES)]);
+// 内部部局・外局 (and data-derived org units: 地方支分部局・施設等機関
+// etc. as they appear as keyword segments in 第9表 / 月報881号）.
+// Known organisation names are listed even where the current data has
+// no item carrying that segment (e.g. 財務省 主計局）: they classify
+// future data, and only bureaus with items appear in the pulldown.
+// A segment ending 本省/本府 （財務本省・内閣本府 etc.) is 本省/全体.
+const BUREAUS = {
+  "内閣": ["内閣官房", "内閣法制局", "人事院", "国家安全保障局"],
+  "内閣府": ["大臣官房", "政策統括官", "男女共同参画局", "沖縄振興局",
+    "宮内庁", "公正取引委員会", "国家公安委員会", "警察庁",
+    "個人情報保護委員会", "カジノ管理委員会", "金融庁", "消費者庁",
+    "こども家庭庁", "日本学術会議", "沖縄総合事務局"],
+  "デジタル庁": ["大臣官房"],
+  "復興庁": ["大臣官房"],
+  "こども家庭庁": ["長官官房"],
+  "防災庁": ["大臣官房"],
+  "警察庁": ["長官官房"],
+  "総務省": ["大臣官房", "行政管理局", "行政評価局", "自治行政局",
+    "自治財政局", "自治税務局", "国際戦略局", "情報流通行政局",
+    "総合通信基盤局", "統計局", "消防庁", "総合通信局"],
+  "法務省": ["大臣官房", "民事局", "刑事局", "矯正局", "保護局",
+    "人権擁護局", "訟務局", "公安調査庁", "出入国在留管理庁",
+    "入国者収容所・出入国在留管理庁", "検察庁", "法務局", "矯正官署",
+    "更生保護官署", "地方入国管理官署"],
+  "外務省": ["大臣官房", "総合外交政策局", "アジア大洋州局", "北米局",
+    "中南米局", "欧州局", "中東アフリカ局", "経済局", "国際協力局",
+    "国際法局", "領事局", "在外公館"],
+  "財務省": ["大臣官房", "主計局", "主税局", "関税局", "理財局",
+    "国際局", "国税庁", "財務局", "税関"],
+  "文部科学省": ["大臣官房", "総合教育政策局", "初等中等教育局",
+    "高等教育局", "科学技術・学術政策局", "研究振興局", "研究開発局",
+    "国際統括官", "文化庁", "スポーツ庁", "文部科学省施設等機関"],
+  "厚生労働省": ["大臣官房", "医政局", "健康・生活衛生局", "医薬局",
+    "労働基準局", "職業安定局", "雇用環境・均等局", "社会・援護局",
+    "老健局", "保険局", "年金局", "人材開発統括官", "政策統括官",
+    "中央労働委員会", "地方厚生局", "都道府県労働局", "検疫所",
+    "国立更生援護機関", "更生援護機関", "国立ハンセン病療養所",
+    "厚生労働本省試験研究機関", "厚生労働省試験研究機関"],
+  "農林水産省": ["大臣官房", "消費・安全局", "輸出・国際局", "農産局",
+    "畜産局", "経営局", "農村振興局", "農林水産技術会議", "林野庁",
+    "水産庁", "地方農政局", "北海道開発局", "農林水産省地方官署",
+    "農林水産省検査指導機関", "農林水産研修所"],
+  "経済産業省": ["大臣官房", "経済産業政策局", "通商政策局",
+    "貿易経済協力局", "産業技術環境局", "製造産業局",
+    "商務情報政策局", "資源エネルギー庁", "特許庁", "中小企業庁",
+    "経済産業局"],
+  "国土交通省": ["大臣官房", "総合政策局", "国土政策局",
+    "不動産・建設経済局", "都市局", "水管理・国土保全局", "道路局",
+    "住宅局", "鉄道局", "物流・自動車局", "海事局", "港湾局",
+    "航空局", "北海道局", "政策統括官", "国際統括官", "観光庁",
+    "気象庁", "運輸安全委員会", "海上保安庁", "地方整備局",
+    "北海道開発局", "国土交通省地方官署", "国土交通省施設等機関",
+    "特別の機関", "航空官署"],
+  "環境省": ["大臣官房", "総合環境政策統括官", "地球環境局",
+    "水・大気環境局", "自然環境局", "環境再生・資源循環局",
+    "原子力規制委員会", "地方環境事務所"],
+  "防衛省": ["大臣官房", "防衛政策局", "整備計画局", "人事教育局",
+    "地方協力局", "防衛装備庁", "統合幕僚監部", "陸上幕僚監部",
+    "海上幕僚監部", "航空幕僚監部"],
+  "国会": ["衆議院", "参議院", "国立国会図書館"],
+  "最高裁判所": ["高等裁判所", "地方裁判所", "家庭裁判所"],
+};
+// Bureau for a candidate segment under ministry m (already canon).
+const bureauOf = (m, cand) => {
+  if (!cand || /本省$|本府$/.test(cand)) return BUREAU_MAIN;
+  return (BUREAUS[m] || []).includes(cand) ? cand : BUREAU_MAIN;
+};
+// Returns {m: ministry, bureau, labelBase, rank} or null.
+// Keyword layouts:
+//  - 省庁別/所管別 series: 省庁[:内訳...] (内訳 head may be a bureau)
+//  - 国の財務書類（…・所管別）: 表名:科目:省庁 (ministry is LAST segment;
+//    taking the first segment put 貸借対照表 etc. in the ministry list)
+//  - フルコスト合計（事業別）: 省庁:事業名
+//  - その他の事項経費:省庁 inside 主要経費別 series
+//  - 国有財産現在額（月報881号）: 省庁[:部局]:資産区分... or
+//    （1）一般会計/（2）特別会計:省庁:表題:... (ministry mid-keyword;
+//    dedicated parse, known ministries only)
+//  - 特別会計項別歳入歳出決算（財政統計第9表）:
+//    会計:歳出:省庁[:部局[:費目]] (bureau-level 項別決算； a 4th segment
+//    that is not a known bureau is a 費目, e.g. 復興庁's 事業費）
+const ministryParts = p => {
+  const seg = p.k.split(/[:：]/);
+  if (seg[0] === "その他の事項経費") {
+    const raw = seg[1];
+    if (!raw || NON_MINISTRY.has(raw) || /^[0-9０-９]+$/.test(raw))
+      return null;
+    const m = canonMinistry(raw);
+    return {m, bureau: BUREAU_MAIN, rank: 1,
+            labelBase: m === raw ? "その他の事項経費"
+                                 : `その他の事項経費（原表記：${raw}）`};
+  }
+  if (p.s.startsWith("国の財務書類") && p.s.includes("所管別")) {
+    const raw = seg[seg.length - 1];
+    if (!raw || raw === "check" || AGGREGATES.has(raw) ||
+        raw.startsWith("うち")) return null;
+    const m = canonMinistry(raw);
+    const base = seg.slice(0, -1).join(":");
+    return {m, bureau: BUREAU_MAIN, rank: 2,
+            labelBase: m === raw ? base : `${base}（原表記：${raw}）`};
+  }
+  if (p.s === "国有財産現在額（月報881号）") {
+    const i = KNOWN_MINISTRIES.has(seg[0]) ? 0
+            : KNOWN_MINISTRIES.has(seg[1]) ? 1 : -1;
+    if (i < 0) return null;
+    const raw = seg[i], m = canonMinistry(raw);
+    const rest = seg.filter((_, j) => j !== i);
+    return {m, rank: 2,
+            bureau: i === 0 ? bureauOf(m, seg[1]) : BUREAU_MAIN,
+            labelBase: (m === raw ? "" : `${raw}:`) + rest.join(":")};
+  }
+  if (p.s === "特別会計項別歳入歳出決算（財政統計第9表）" &&
+      seg[1] === "歳出" && KNOWN_MINISTRIES.has(seg[2])) {
+    const raw = seg[2], m = canonMinistry(raw);
+    const bureau = bureauOf(m, seg[3]);
+    const tail = seg.slice(3);
+    return {m, bureau, rank: seg.length === 3 ? 1 : 2,
+            labelBase: [seg[0], seg[1],
+                        ...(tail.length ? tail : ["合計"])].join(":")};
+  }
+  if (p.s.includes("省庁別") || p.s.includes("所管別") ||
+      p.s === "フルコスト合計（事業別）") {
+    const raw = seg[0];
+    if (!raw || AGGREGATES.has(raw) || NON_MINISTRY.has(raw) ||
+        raw.startsWith("うち")) return null;
+    const m = canonMinistry(raw);
+    const sub = seg.slice(1).join(":");
+    return {m, bureau: bureauOf(m, seg[1]), rank: sub ? 2 : 0,
+            labelBase: sub ? (m === raw ? sub : `${raw}:${sub}`) : raw};
+  }
+  return null;
+};
+const ministryOf = p => { const r = ministryParts(p); return r ? r.m : null; };
 const yearOf = p => p.y >= 100000 ? Math.floor(p.y / 100) : p.y;
 let ministries = new Map();
 function ministryOption(m) {
@@ -841,6 +985,56 @@ function ministryOption(m) {
   const y0 = Math.min(...entries.map(e => e.y0));
   const y1 = Math.max(...entries.map(e => e.y1));
   return [m, `${ministryLabel(m)}（${t("items_n",{n:entries.length})}・${t("fiscal_years",{range:`${y0}–${y1}`})}）`];
+}
+// Bureau breakdown of one ministry: [[bureau, itemCount, y0, y1], ...]
+// with 本省/全体 first, then bureaus by item count (ja order on ties).
+// Counts sum to the ministry's item count by construction.
+function ministryBureaus(m) {
+  const by = new Map();
+  for (const e of (ministries.get(m) || new Map()).values()) {
+    if (!by.has(e.bureau)) by.set(e.bureau, {n: 0, y0: e.y0, y1: e.y1});
+    const b = by.get(e.bureau);
+    b.n++; b.y0 = Math.min(b.y0, e.y0); b.y1 = Math.max(b.y1, e.y1);
+  }
+  return [...by.entries()]
+    .map(([bureau, b]) => [bureau, b.n, b.y0, b.y1])
+    .sort((a, b) => (a[0] === BUREAU_MAIN ? -1 : b[0] === BUREAU_MAIN ? 1
+                     : b[1] - a[1] || a[0].localeCompare(b[0], "ja")));
+}
+// Items of a ministry under one bureau (BUREAU_ALL = every bureau).
+function ministryItems(m, bureau) {
+  const items = [...(ministries.get(m) || new Map()).values()];
+  return bureau === BUREAU_ALL ? items
+    : items.filter(e => e.bureau === bureau);
+}
+/* ---------- shared chart specification (both tabs) ---------- */
+// One pure function turns (points, series, revision, keyword, view,
+// year range) into everything the chart draws: shown points, stacked
+// components, resolved chart type and overlay series/axes. Both tabs
+// call it through renderPanel with the SAME shared view state and
+// mirrored year inputs, so an identical data selection renders an
+// identical chart in 資料別 and 省庁別 (previously each panel kept its
+// own chart-type/overlay/year state, so the same selection could show
+// e.g. stacked in one tab and line, or a different year span, in the
+// other).
+function chartSpec(pts, s, r, kw, view, y0, y1) {
+  const shown = pts.filter(p =>
+    (y0 === null || y0 === undefined || isNaN(y0) || p.y >= y0) &&
+    (y1 === null || y1 === undefined || isNaN(y1) || p.y <= y1));
+  const rawComps = (s && r !== undefined && kw)
+    ? componentsFor(s, r, kw) : null;
+  const comps = rawComps
+    ? rawComps.map(c => ({label: c.label, keyword: c.keyword,
+        pts: c.pts.filter(p =>
+          (y0 === null || y0 === undefined || isNaN(y0) || p.y >= y0) &&
+          (y1 === null || y1 === undefined || isNaN(y1) || p.y <= y1))}))
+        .filter(c => c.pts.length)
+    : null;
+  const components = comps && comps.length >= 2 ? comps : null;
+  const resolved = resolveChartType(view.type, shown, components);
+  return {pts: shown, components, resolvedType: resolved.type,
+          stackedFallback: resolved.fallback,
+          secondary: secondarySeries(shown, view)};
 }
 // Rebuild all point indexes from whatever shards are loaded so far.
 function rebuildIndex() {
@@ -863,18 +1057,18 @@ function rebuildIndex() {
   }
   ministries = new Map();
   for (const [key, pts] of indicators) {
-    const m = ministryOf(pts[0]);
-    if (!m) continue;
+    const part = ministryParts(pts[0]);
+    if (!part) continue;
+    const m = part.m;
     if (!ministries.has(m)) ministries.set(m, new Map());
     const p0 = pts[0];
-    const sub = p0.k.split(/[:：]/).slice(1).join(":");
-    const isOther = p0.k.startsWith("その他の事項経費");
-    const labelBase = isOther ? "その他の事項経費" : sub ? sub : m;
+    const labelBase = part.labelBase;
     const label = `${labelBase}（${rangeLabel(pts)}）`;
     ministries.get(m).set(key, {
       key, s: p0.s, r: p0.r, k: p0.k, label, labelBase,
+      bureau: part.bureau || BUREAU_MAIN,
       range: [pts[0].y, pts[pts.length - 1].y, pts.length],
-      rank: isOther ? 1 : sub ? 2 : 0,
+      rank: part.rank,
       y0: Math.min(...pts.map(yearOf)), y1: Math.max(...pts.map(yearOf)),
     });
   }
@@ -1417,33 +1611,43 @@ function refNoteText(pts, view) {
     parts.push(t("note_reference"));
   return parts.join("／");
 }
-function panelView(prefix) {
-  return {
-    type: $(prefix + "-type").value || "auto",
-    ratioNom: $(prefix + "-ratio-nom").checked,
-    ratioReal: $(prefix + "-ratio-real").checked,
-    gdpNom: $(prefix + "-gdp-nom").checked,
-    gdpReal: $(prefix + "-gdp-real").checked,
-    gdpGrowth: $(prefix + "-gdp-growth").checked,
-    minWage: $(prefix + "-minwage").checked,
-    median: $(prefix + "-median").checked,
-  };
+// Chart view state (type + overlays) is SHARED by both tabs and the
+// year inputs are mirrored, so the same data selection renders the
+// identical chart in 資料別 and 省庁別. (Root cause of the former
+// divergence: each panel kept independent type/overlay/year state.)
+const sharedView = {type: "auto", ratioNom: false, ratioReal: false,
+  gdpNom: false, gdpReal: false, gdpGrowth: false, minWage: false,
+  median: false};
+const VIEW_CONTROLS = [["-type", "type", "value"],
+  ["-ratio-nom", "ratioNom", "checked"],
+  ["-ratio-real", "ratioReal", "checked"],
+  ["-gdp-nom", "gdpNom", "checked"],
+  ["-gdp-real", "gdpReal", "checked"],
+  ["-gdp-growth", "gdpGrowth", "checked"],
+  ["-minwage", "minWage", "checked"],
+  ["-median", "median", "checked"]];
+function readViewControls(prefix) {
+  for (const [id, key, prop] of VIEW_CONTROLS)
+    sharedView[key] = $(prefix + id)[prop] || (prop === "value" ? "auto" : false);
 }
+function syncViewControls() {
+  for (const prefix of ["doc", "min"])
+    for (const [id, key, prop] of VIEW_CONTROLS)
+      $(prefix + id)[prop] = sharedView[key];
+}
+function panelView(prefix) { return {...sharedView}; }
 // Shared render for both chart panels. Returns the resolved view (for CSV).
+// pts here is already year-filtered by the caller with the mirrored
+// year inputs; chartSpec re-applies the same range to components.
 function renderPanel(prefix, chart, pts, s, r, kw) {
   const view = panelView(prefix);
-  const rawComps = (s && r !== undefined && kw)
-    ? componentsFor(s, r, kw) : null;
-  const comps = rawComps
-    ? rawComps.map(c => ({label: c.label, keyword: c.keyword,
-        pts: yearFilter(c.pts, prefix + "-y0", prefix + "-y1")}))
-        .filter(c => c.pts.length)
-    : null;
-  view.components = comps && comps.length >= 2 ? comps : null;
-  const resolved = resolveChartType(view.type, pts, view.components);
-  view.resolvedType = resolved.type;
-  view.stackedFallback = resolved.fallback;
-  const sec = secondarySeries(pts, view);
+  const y0 = parseInt($(prefix + "-y0").value);
+  const y1 = parseInt($(prefix + "-y1").value);
+  const spec = chartSpec(pts, s, r, kw, view, y0, y1);
+  view.components = spec.components;
+  view.resolvedType = spec.resolvedType;
+  view.stackedFallback = spec.stackedFallback;
+  const sec = spec.secondary;
   view.secondaryAxes = sec.axes;
   view.seriesName = s || "";
   view.keyword = kw || "";
@@ -1457,10 +1661,10 @@ function renderPanel(prefix, chart, pts, s, r, kw) {
   return view;
 }
 function wirePanelControls(prefix, render) {
-  for (const id of ["-type", "-ratio-nom", "-ratio-real", "-gdp-nom",
-                    "-gdp-real", "-gdp-growth",
-                    "-minwage", "-median"])
-    $(prefix + id).onchange = render;
+  for (const [id] of VIEW_CONTROLS)
+    $(prefix + id).onchange = () => {
+      readViewControls(prefix); syncViewControls(); render();
+    };
 }
 
 function fillSelect(sel, entries) {  // entries: [value, label]
@@ -1498,7 +1702,16 @@ function yearFilter(pts, y0id, y1id) {
   return pts.filter(p => (isNaN(y0) || p.y >= y0) && (isNaN(y1) || p.y <= y1));
 }
 function syncYearInputs(pts, y0id, y1id) {
-  if (pts.length) { $(y0id).value = pts[0].y; $(y1id).value = pts[pts.length - 1].y; }
+  if (!pts.length) return;
+  // Mirror to the other tab so both panels always share the year span.
+  for (const prefix of ["doc", "min"]) {
+    $(prefix + "-y0").value = pts[0].y;
+    $(prefix + "-y1").value = pts[pts.length - 1].y;
+  }
+}
+function mirrorYear(id) {
+  const other = (id.startsWith("doc-") ? "min-" : "doc-") + id.slice(4);
+  $(other).value = $(id).value;
 }
 
 /* ---------- 資料別 tab: 大分類 -> 系列 -> 区分 -> 会計 -> 項目 -> 地域・国 ---------- */
@@ -1683,7 +1896,8 @@ $("doc-keyword").onchange = docSyncRegions;
 $("doc-region").onchange = () => {
   syncYearInputs(docPoints(), "doc-y0", "doc-y1"); docRender();
 };
-$("doc-y0").onchange = docRender; $("doc-y1").onchange = docRender;
+$("doc-y0").onchange = () => { mirrorYear("doc-y0"); docRender(); };
+$("doc-y1").onchange = () => { mirrorYear("doc-y1"); docRender(); };
 $("doc-csv").onclick = () =>
   downloadCsv(yearFilter(docPoints(), "doc-y0", "doc-y1"), docView);
 // default: 長期債務残高 (in its category) if present
@@ -1695,24 +1909,27 @@ if (seriesNames.includes("長期債務残高")) {
 }
 
 /* ---------- 省庁別 tab ---------- */
-// Ministry breakdown, two grouped pulldowns (no mega-pulldown):
-//   1) ministry, grouped 現行省庁 / 旧省庁 / その他機関, each option
-//      showing its item count and year range;
-//   2) breakdown item within the ministry, grouped by 資料（series) /
-//      区分（revision) via <optgroup>.
-// Ministry keywords come from 省庁別/所管別 series and from
-// その他の事項経費:<省庁> inside 主要経費別 series. Hierarchical keywords
-// such as 財務省:02職員基本給 belong to their top-level ministry
-// （財務省） and stay selectable as breakdown items; aggregate rows
-// （合計:… etc.) and non-ministry suffixes （決算見込, bare numbers from
-// extraction artefacts) are not ministries and are left to the 資料別 tab.
+// Ministry cascade, three grouped pulldowns (no mega-pulldown):
+//   1) ministry, grouped 現行省庁 / 旧省庁 / その他機関 / 連結消去
+//      （相殺消去等）, each option showing item count and year range;
+//   2) 部局・外局 within the ministry （すべて / 本省/全体 / each bureau
+//      or agency with items, counts shown; counts sum to the ministry
+//      total, so no item is lost by the extra level);
+//   3) breakdown item, grouped by 資料（series) / 区分（revision).
+// Ministry keywords come from 省庁別/所管別 series, その他の事項経費:<省庁>
+// inside 主要経費別 series, 国の財務書類（…・所管別） last segment,
+// 国有財産現在額（月報881号） mid-keyword ministry, and 第9表
+// 会計:歳出:省庁:部局. Aggregate rows （合計:… etc.) and non-ministry
+// suffixes （決算見込, bare numbers) are left to the 資料別 tab.
 const minChart = makeChart("min-chart", "min-readout");
 function fillMinistryGroups() {
   if (!ministries.size) return;  // lazy: filled after all shards load
   const seen = new Set();
   const groups = [];
   const groupKeys = {"現行省庁":"group_current","旧省庁":"group_former",
-                     "その他機関":"group_other"};
+                     "その他機関":"group_other",
+                     "連結消去":"group_elimination"};
+  const listed = new Set(MINISTRY_GROUPS.flatMap(([, names]) => names));
   for (const [glabel, names] of MINISTRY_GROUPS) {
     const entries = [];
     for (const m of names)
@@ -1722,7 +1939,9 @@ function fillMinistryGroups() {
     if (glabel === "その他機関")
       for (const m of [...ministries.keys()]
              .sort((a, b) => a.localeCompare(b, "ja")))
-        if (!seen.has(m)) { seen.add(m); entries.push(ministryOption(m)); }
+        if (!seen.has(m) && !listed.has(m)) {
+          seen.add(m); entries.push(ministryOption(m));
+        }
     if (entries.length)
       groups.push({label: t(groupKeys[glabel] || glabel), entries});
   }
@@ -1735,7 +1954,7 @@ async function ensureMinistry() {
   fillMinistryGroups();
   if (ministries.has("財務省")) $("min-ministry").value = "財務省";
   ministryReady = true;
-  minSyncSeries();
+  minSyncBureaus();
 }
 
 function minPoints() {
@@ -1748,11 +1967,26 @@ function minRender() {
   minView = renderPanel("min", minChart, pts, p0.s, p0.r, p0.k);
 }
 wirePanelControls("min", minRender);
+function minSyncBureaus() {
+  if (!ministryReady) return;
+  const m = $("min-ministry").value;
+  const bureaus = ministryBureaus(m);
+  const total = bureaus.reduce((a, [, n]) => a + n, 0);
+  const entries = [[BUREAU_ALL,
+    `${t("bureau_all")}（${t("items_n", {n: total})}）`]];
+  for (const [bureau, n, y0, y1] of bureaus)
+    entries.push([bureau,
+      `${bureau === BUREAU_MAIN ? t("bureau_main") : trLabel(bureau)}` +
+      `（${t("items_n", {n})}・${t("fiscal_years", {range: `${y0}–${y1}`})}）`]);
+  fillSelect($("min-bureau"), entries);
+  minSyncSeries();
+}
 function minSyncSeries() {
   if (!ministryReady) return;
-  const items = ministries.get($("min-ministry").value) || new Map();
+  const items = ministryItems($("min-ministry").value,
+                              $("min-bureau").value || BUREAU_ALL);
   const byGroup = new Map();  // "資料 / 区分" -> entries
-  for (const e of items.values()) {
+  for (const e of items) {
     const g = `${trLabel(e.s)} / ${trLabel(e.r)}`;
     if (!byGroup.has(g)) byGroup.set(g, []);
     byGroup.get(g).push(e);
@@ -1767,11 +2001,13 @@ function minSyncSeries() {
   syncYearInputs(minPoints(), "min-y0", "min-y1");
   minRender();
 }
-$("min-ministry").onchange = minSyncSeries;
+$("min-ministry").onchange = minSyncBureaus;
+$("min-bureau").onchange = minSyncSeries;
 $("min-series").onchange = () => {
   syncYearInputs(minPoints(), "min-y0", "min-y1"); minRender();
 };
-$("min-y0").onchange = minRender; $("min-y1").onchange = minRender;
+$("min-y0").onchange = () => { mirrorYear("min-y0"); minRender(); };
+$("min-y1").onchange = () => { mirrorYear("min-y1"); minRender(); };
 $("min-csv").onclick = () =>
   downloadCsv(yearFilter(minPoints(), "min-y0", "min-y1"), minView);
 
@@ -2233,7 +2469,7 @@ function applyI18n() {
   docSyncSeries();
   if (cat) { $("doc-category").value = cat; docSyncSeries(); }
   fillMinistryGroups();
-  minSyncSeries();
+  minSyncBureaus();
   refreshHostOptions(); refreshSearchStatus();
 }
 {
@@ -2266,8 +2502,15 @@ README = """# 財務省データ検索（静的サイト）
 
 系列推移グラフ（資料別タブ：大分類→系列→区分→会計（特別会計別の
 系列のみ）→項目→地域・国（地域別の系列のみ）の段階選択／省庁別タブ：
-省庁（現行省庁／旧省庁／その他機関に分類し、項目数と収録年度範囲を表示）
-→内訳項目（資料・区分ごとに分類）の選択。予算・概算要求・国債発行・
+省庁（現行省庁／旧省庁／その他機関／連結消去（相殺消去等）に分類し、
+項目数と収録年度範囲を表示）→部局・外局（すべて／本省・全体／各部局・
+外局、項目数表示。部局別項目数の合計は省庁の項目数と一致）
+→内訳項目（資料・区分ごとに分類）の選択。内閣・内閣本府等／内閣本府等は
+内閣に統一し原表記を項目名に残します。国有財産現在額（月報881号）の
+中段省庁名と特別会計項別歳入歳出決算（財政統計第9表）の
+会計：歳出：省庁：部局も省庁別タブに取り込んでいます。グラフ形式・
+重ね表示・表示年度は資料別タブと共有し、同一データ選択では両タブで
+同一のグラフを表示します。予算・概算要求・国債発行・
 長期債務残高・
 国の財務書類など）と、
 財務省サイト文書の統合検索（カタログ＋全文、PDF＋スプレッドシート）を、

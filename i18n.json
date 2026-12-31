@@ -32,7 +32,7 @@
   "cat_tax": "税収・租税",
   "category": "大分類",
   "chart_note_doc": "グラフの単位は値の大きさに応じて兆円・億円・百万円・万円・円を自動で切り替えます。欠測年度は線を繋がず、ゼロ埋めもしていません（5年刻みなど観測間隔そのものが空いている系列は、その間隔で結びます）。区分（当初・補正後・実績など）の異なる値は別系列として扱います。",
-  "chart_note_min1": "省庁のプルダウンは「現行省庁」「旧省庁」「その他機関」に分け、各省庁に内訳項目の数と収録年度の範囲を表示しています。内訳項目のプルダウンは資料（系列）と区分（当初・決算など）ごとにまとめています。",
+  "chart_note_min1": "省庁のプルダウンは「現行省庁」「旧省庁」「その他機関」「連結消去（相殺消去等）」に分け、各省庁に内訳項目の数と収録年度の範囲を表示しています。次に部局・外局（すべて／本省・全体／各部局・外局）を選び、内訳項目のプルダウンは資料（系列）と区分（当初・決算など）ごとにまとめています。内閣・内閣本府等／内閣本府等は内閣に統一し原表記を項目名に残しています。グラフ形式・重ね表示・表示年度は資料別タブと共有し、同一データでは両タブ同一のグラフを表示します。",
   "chart_note_min2": "グラフの単位は値の大きさに応じて兆円・億円・百万円・万円・円を自動で切り替えます。概算要求・当初予算・決算は区分が異なるため別系列です。旧省庁名（大蔵省・厚生省・建設省など）は原典の表記のまま収録しています。欠測年度は線を繋がず、ゼロ埋めもしていません。",
   "chart_type": "グラフ形式",
   "col_gdp_growth": "実質GDP成長率（前年度比%）",
@@ -88,7 +88,7 @@
   "log_excluded": "（対象{n}点）",
   "log_note": "対数軸のため0以下の値は描画せず欠落として扱う",
   "median": "厚労省の所定内給与中位数（月額、賞与・残業除く）",
-  "ministry_label": "省庁・所管（現行／旧／その他）",
+  "ministry_label": "省庁・所管（現行／旧／その他／連結消去）",
   "minwage": "東京最低賃金",
   "mismatch": "⚠不一致",
   "net_debt_colon": "純債務：{sign}",
@@ -166,7 +166,11 @@
   "yoy_note": "（前年度比）",
   "loading_data": "データを読み込み中…",
   "load_failed": "データの読み込みに失敗しました。http(s)配信で開いてください（ローカルは python -m http.server）。",
-  "gzip_unsupported": "このブラウザはgzip展開（DecompressionStream）に対応していないため、圧縮データを読み込めません。最新のブラウザで開いてください。"
+  "gzip_unsupported": "このブラウザはgzip展開（DecompressionStream）に対応していないため、圧縮データを読み込めません。最新のブラウザで開いてください。",
+  "bureau_label": "部局・外局",
+  "bureau_all": "すべて（部局・外局を問わない）",
+  "bureau_main": "本省/全体",
+  "group_elimination": "連結消去"
  },
  "en": {
   "account": "Account",
@@ -201,7 +205,7 @@
   "cat_tax": "Tax revenue and taxation",
   "category": "Category",
   "chart_note_doc": "Chart units switch automatically between trillion yen, 100 million yen, million yen, 10 thousand yen and yen according to magnitude. Missing years are not connected or zero-filled (series observed at 5-year intervals etc. are connected at their own interval). Values on different bases (initial budget, after supplementary budget, actual, etc.) are treated as separate series.",
-  "chart_note_min1": "The ministry pulldown is grouped into current ministries, former ministries and other organs, showing the number of breakdown items and the fiscal-year range for each. The breakdown pulldown is grouped by source (series) and basis (initial budget, actual, etc.).",
+  "chart_note_min1": "The ministry pulldown is grouped into current ministries, former ministries, other organs and consolidation eliminations (相殺消去等), showing the number of breakdown items and the fiscal-year range for each. Next choose a bureau/agency (all / main ministry-overall / each bureau), then a breakdown item grouped by source (series) and basis (initial budget, actual, etc.). 内閣・内閣本府等 and 内閣本府等 are unified under 内閣 with the original notation kept in the item label. Chart type, overlays and year span are shared with the 資料別 tab, so identical data renders an identical chart in both tabs.",
   "chart_note_min2": "Chart units switch automatically by magnitude. Budget requests, initial budgets and actuals are separate series because their bases differ. Former ministry names (e.g. Ministry of Finance under its old name Okurasho, Ministry of Health and Welfare, Ministry of Construction) are kept as in the originals. Missing years are not connected or zero-filled.",
   "chart_type": "Chart type",
   "col_gdp_growth": "Real GDP growth (% year on year)",
@@ -335,7 +339,11 @@
   "yoy_note": " (year on year)",
   "loading_data": "Loading data…",
   "load_failed": "Failed to load data. Open via http(s) (locally: python -m http.server).",
-  "gzip_unsupported": "This browser does not support gzip decompression (DecompressionStream), so the compressed data cannot be loaded. Please use a current browser."
+  "gzip_unsupported": "This browser does not support gzip decompression (DecompressionStream), so the compressed data cannot be loaded. Please use a current browser.",
+  "bureau_label": "Bureau / agency",
+  "bureau_all": "All bureaus / agencies",
+  "bureau_main": "Main ministry / overall",
+  "group_elimination": "Consolidation eliminations"
  },
  "zh": {
   "account": "会计",
@@ -504,7 +512,11 @@
   "yoy_note": "（同比）",
   "loading_data": "正在加载数据…",
   "load_failed": "数据加载失败。请通过 http(s) 打开（本地可用 python -m http.server）。",
-  "gzip_unsupported": "此浏览器不支持 gzip 解压（DecompressionStream），无法加载压缩数据。请使用最新版浏览器打开。"
+  "gzip_unsupported": "此浏览器不支持 gzip 解压（DecompressionStream），无法加载压缩数据。请使用最新版浏览器打开。",
+  "bureau_label": "部局·外局",
+  "bureau_all": "全部（不限部局·外局）",
+  "bureau_main": "本部/整体",
+  "group_elimination": "合并抵销"
  },
  "es": {
   "account": "Cuenta",
@@ -673,7 +685,11 @@
   "yoy_note": " (interanual)",
   "loading_data": "Cargando datos…",
   "load_failed": "No se pudieron cargar los datos. Ábralo por http(s) (en local: python -m http.server).",
-  "gzip_unsupported": "Este navegador no admite la descompresión gzip (DecompressionStream), por lo que no se pueden cargar los datos comprimidos. Utilice un navegador actual."
+  "gzip_unsupported": "Este navegador no admite la descompresión gzip (DecompressionStream), por lo que no se pueden cargar los datos comprimidos. Utilice un navegador actual.",
+  "bureau_label": "Dirección / agencia",
+  "bureau_all": "Todas las direcciones / agencias",
+  "bureau_main": "Ministerio principal / total",
+  "group_elimination": "Eliminaciones de consolidación"
  },
  "ru": {
   "account": "Счёт",
@@ -842,7 +858,11 @@
   "yoy_note": " (год к году)",
   "loading_data": "Загрузка данных…",
   "load_failed": "Не удалось загрузить данные. Откройте через http(s) (локально: python -m http.server).",
-  "gzip_unsupported": "Этот браузер не поддерживает распаковку gzip (DecompressionStream), поэтому сжатые данные загрузить нельзя. Откройте страницу в современном браузере."
+  "gzip_unsupported": "Этот браузер не поддерживает распаковку gzip (DecompressionStream), поэтому сжатые данные загрузить нельзя. Откройте страницу в современном браузере.",
+  "bureau_label": "Бюро / агентство",
+  "bureau_all": "Все бюро / агентства",
+  "bureau_main": "Основное министерство / в целом",
+  "group_elimination": "Консолидационные исключения"
  },
  "fr": {
   "account": "Compte",
@@ -1011,7 +1031,11 @@
   "yoy_note": " (en glissement annuel)",
   "loading_data": "Chargement des données…",
   "load_failed": "Échec du chargement des données. Ouvrez via http(s) (en local : python -m http.server).",
-  "gzip_unsupported": "Ce navigateur ne prend pas en charge la décompression gzip (DecompressionStream) ; les données compressées ne peuvent pas être chargées. Utilisez un navigateur récent."
+  "gzip_unsupported": "Ce navigateur ne prend pas en charge la décompression gzip (DecompressionStream) ; les données compressées ne peuvent pas être chargées. Utilisez un navigateur récent.",
+  "bureau_label": "Direction / agence",
+  "bureau_all": "Toutes directions / agences",
+  "bureau_main": "Ministère principal / ensemble",
+  "group_elimination": "Éliminations de consolidation"
  },
  "de": {
   "account": "Konto",
@@ -1180,7 +1204,11 @@
   "yoy_note": " (gegenüber Vorjahr)",
   "loading_data": "Daten werden geladen…",
   "load_failed": "Daten konnten nicht geladen werden. Über http(s) öffnen (lokal: python -m http.server).",
-  "gzip_unsupported": "Dieser Browser unterstützt keine gzip-Dekomprimierung (DecompressionStream), daher können die komprimierten Daten nicht geladen werden. Bitte verwenden Sie einen aktuellen Browser."
+  "gzip_unsupported": "Dieser Browser unterstützt keine gzip-Dekomprimierung (DecompressionStream), daher können die komprimierten Daten nicht geladen werden. Bitte verwenden Sie einen aktuellen Browser.",
+  "bureau_label": "Abteilung / Agentur",
+  "bureau_all": "Alle Abteilungen / Agenturen",
+  "bureau_main": "Hauptministerium / gesamt",
+  "group_elimination": "Konsolidierungseliminierungen"
  },
  "it": {
   "account": "Conto",
@@ -1349,7 +1377,11 @@
   "yoy_note": " (su base annua)",
   "loading_data": "Caricamento dei dati…",
   "load_failed": "Caricamento dei dati non riuscito. Aprire tramite http(s) (in locale: python -m http.server).",
-  "gzip_unsupported": "Questo browser non supporta la decompressione gzip (DecompressionStream), quindi i dati compressi non possono essere caricati. Utilizzare un browser aggiornato."
+  "gzip_unsupported": "Questo browser non supporta la decompressione gzip (DecompressionStream), quindi i dati compressi non possono essere caricati. Utilizzare un browser aggiornato.",
+  "bureau_label": "Direzione / agenzia",
+  "bureau_all": "Tutte le direzioni / agenzie",
+  "bureau_main": "Ministero principale / totale",
+  "group_elimination": "Elisioni di consolidamento"
  },
  "id": {
   "account": "Rekening",
@@ -1518,7 +1550,11 @@
   "yoy_note": " (tahun ke tahun)",
   "loading_data": "Memuat data…",
   "load_failed": "Gagal memuat data. Buka melalui http(s) (lokal: python -m http.server).",
-  "gzip_unsupported": "Browser ini tidak mendukung dekompresi gzip (DecompressionStream), sehingga data terkompresi tidak dapat dimuat. Gunakan browser versi terbaru."
+  "gzip_unsupported": "Browser ini tidak mendukung dekompresi gzip (DecompressionStream), sehingga data terkompresi tidak dapat dimuat. Gunakan browser versi terbaru.",
+  "bureau_label": "Biro / agensi",
+  "bureau_all": "Semua biro / agensi",
+  "bureau_main": "Kementerian utama / keseluruhan",
+  "group_elimination": "Eliminasi konsolidasi"
  },
  "ar": {
   "account": "الحساب",
@@ -1687,7 +1723,11 @@
   "yoy_note": " (على أساس سنوي)",
   "loading_data": "جارٍ تحميل البيانات…",
   "load_failed": "تعذّر تحميل البيانات. افتح عبر http(s) (محليًا: python -m http.server).",
-  "gzip_unsupported": "هذا المتصفح لا يدعم فك ضغط gzip ‏(DecompressionStream)، لذلك لا يمكن تحميل البيانات المضغوطة. يرجى استخدام متصفح حديث."
+  "gzip_unsupported": "هذا المتصفح لا يدعم فك ضغط gzip ‏(DecompressionStream)، لذلك لا يمكن تحميل البيانات المضغوطة. يرجى استخدام متصفح حديث.",
+  "bureau_label": "المكتب / الوكالة",
+  "bureau_all": "كل المكاتب / الوكالات",
+  "bureau_main": "الوزارة الرئيسية / الكل",
+  "group_elimination": "استبعادات التوحيد"
  },
  "pt": {
   "account": "Conta",
@@ -1856,7 +1896,11 @@
   "yoy_note": " (ano a ano)",
   "loading_data": "Carregando dados…",
   "load_failed": "Falha ao carregar os dados. Abra via http(s) (localmente: python -m http.server).",
-  "gzip_unsupported": "Este navegador não suporta a descompressão gzip (DecompressionStream), portanto os dados compactados não podem ser carregados. Use um navegador atual."
+  "gzip_unsupported": "Este navegador não suporta a descompressão gzip (DecompressionStream), portanto os dados compactados não podem ser carregados. Use um navegador atual.",
+  "bureau_label": "Diretoria / agência",
+  "bureau_all": "Todas as diretorias / agências",
+  "bureau_main": "Ministério principal / total",
+  "group_elimination": "Eliminações de consolidação"
  },
  "hi": {
   "account": "खाता",
@@ -2025,7 +2069,11 @@
   "yoy_note": " (वर्ष-दर-वर्ष)",
   "loading_data": "डेटा लोड हो रहा है…",
   "load_failed": "डेटा लोड नहीं हो सका। http(s) से खोलें (स्थानीय रूप से: python -m http.server)।",
-  "gzip_unsupported": "यह ब्राउज़र gzip डीकंप्रेशन (DecompressionStream) का समर्थन नहीं करता, इसलिए संपीड़ित डेटा लोड नहीं हो सकता। कृपया नवीनतम ब्राउज़र का उपयोग करें।"
+  "gzip_unsupported": "यह ब्राउज़र gzip डीकंप्रेशन (DecompressionStream) का समर्थन नहीं करता, इसलिए संपीड़ित डेटा लोड नहीं हो सकता। कृपया नवीनतम ब्राउज़र का उपयोग करें।",
+  "bureau_label": "ब्यूरो / एजेंसी",
+  "bureau_all": "सभी ब्यूरो / एजेंसियाँ",
+  "bureau_main": "मुख्य मंत्रालय / समग्र",
+  "group_elimination": "समेकन उन्मूलन"
  },
  "ko": {
   "account": "회계",
@@ -2194,7 +2242,11 @@
   "yoy_note": " (전년도 대비)",
   "loading_data": "데이터를 불러오는 중…",
   "load_failed": "데이터를 불러오지 못했습니다. http(s)로 여세요(로컬: python -m http.server).",
-  "gzip_unsupported": "이 브라우저는 gzip 압축 해제(DecompressionStream)를 지원하지 않아 압축된 데이터를 불러올 수 없습니다. 최신 브라우저에서 열어 주세요."
+  "gzip_unsupported": "이 브라우저는 gzip 압축 해제(DecompressionStream)를 지원하지 않아 압축된 데이터를 불러올 수 없습니다. 최신 브라우저에서 열어 주세요.",
+  "bureau_label": "부국·외청",
+  "bureau_all": "전체(부국·외청 무관)",
+  "bureau_main": "본성/전체",
+  "group_elimination": "연결 소거"
  },
  "th": {
   "account": "บัญชี",
@@ -2363,7 +2415,11 @@
   "yoy_note": " (เทียบปีก่อน)",
   "loading_data": "กำลังโหลดข้อมูล…",
   "load_failed": "โหลดข้อมูลไม่สำเร็จ โปรดเปิดผ่าน http(s) (ในเครื่อง: python -m http.server)",
-  "gzip_unsupported": "เบราว์เซอร์นี้ไม่รองรับการคลายการบีบอัด gzip (DecompressionStream) จึงโหลดข้อมูลที่บีบอัดไม่ได้ โปรดใช้เบราว์เซอร์รุ่นล่าสุด"
+  "gzip_unsupported": "เบราว์เซอร์นี้ไม่รองรับการคลายการบีบอัด gzip (DecompressionStream) จึงโหลดข้อมูลที่บีบอัดไม่ได้ โปรดใช้เบราว์เซอร์รุ่นล่าสุด",
+  "bureau_label": "สำนัก / หน่วยงาน",
+  "bureau_all": "ทั้งหมด (ทุกสำนัก/หน่วยงาน)",
+  "bureau_main": "กระทรวงหลัก / ทั้งหมด",
+  "group_elimination": "การตัดรายการรวมงบ"
  },
  "he": {
   "account": "חשבון",
@@ -2532,6 +2588,10 @@
   "yoy_note": " (משנה לשנה)",
   "loading_data": "טוען נתונים…",
   "load_failed": "טעינת הנתונים נכשלה. פתחו דרך http(s) (מקומית: python -m http.server).",
-  "gzip_unsupported": "דפדפן זה אינו תומך בפריסת gzip ‏(DecompressionStream), ולכן לא ניתן לטעון את הנתונים הדחוסים. יש להשתמש בדפדפן עדכני."
+  "gzip_unsupported": "דפדפן זה אינו תומך בפריסת gzip ‏(DecompressionStream), ולכן לא ניתן לטעון את הנתונים הדחוסים. יש להשתמש בדפדפן עדכני.",
+  "bureau_label": "לשכה / סוכנות",
+  "bureau_all": "הכול (כל הלשכות/סוכנויות)",
+  "bureau_main": "המשרד הראשי / כולל",
+  "group_elimination": "ביטולי איחוד"
  }
 }
