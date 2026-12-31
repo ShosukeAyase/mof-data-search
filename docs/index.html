@@ -30735,20 +30735,39 @@ function secondaryAxisDomain(ax, values) {
 }
 
 /* ---------- 省庁別 grouping (pure data; DOM fill below) ---------- */
-const AGGREGATES = new Set(["合計", "小計", "うち一般歳出",
-  "うち地方交付税交付金等", "国債費", "その他の事項経費"]);
+const AGGREGATES = new Set(["合計", "小計", "総合計", "うち一般歳出",
+  "うち地方交付税交付金等", "国債費", "その他の事項経費", "予備費",
+  "経済危機対応・地域活性化予備費", "所管"]);
 const NON_MINISTRY = new Set(["決算見込", "合計", "小計"]);
-const ministryOf = p => {
-  if (p.k.startsWith("その他の事項経費:") || p.k.startsWith("その他の事項経費：")) {
-    const m = p.k.split(/[:：]/)[1];
-    return (m && !NON_MINISTRY.has(m) && !/^[0-9０-９]+$/.test(m)) ? m : null;
+// Returns {m: ministry, labelBase, rank} or null. Keyword layouts:
+//  - 省庁別/所管別 series: 省庁[:内訳...]
+//  - 国の財務書類（…・所管別）: 表名:科目:省庁 (ministry is LAST segment;
+//    taking the first segment put 貸借対照表 etc. in the ministry list)
+//  - フルコスト合計（事業別）: 省庁:事業名
+//  - その他の事項経費:省庁 inside 主要経費別 series
+const ministryParts = p => {
+  const seg = p.k.split(/[:：]/);
+  if (seg[0] === "その他の事項経費") {
+    const m = seg[1];
+    return (m && !NON_MINISTRY.has(m) && !/^[0-9０-９]+$/.test(m))
+      ? {m, labelBase: "その他の事項経費", rank: 1} : null;
   }
-  if (p.s.includes("省庁別") || p.s.includes("所管別")) {
-    const top = p.k.split(/[:：]/)[0];
-    return (top && !AGGREGATES.has(top) && !NON_MINISTRY.has(top)) ? top : null;
+  if (p.s.startsWith("国の財務書類") && p.s.includes("所管別")) {
+    const m = seg[seg.length - 1];
+    return (m && m !== "check" && !AGGREGATES.has(m) && !m.startsWith("うち"))
+      ? {m, labelBase: seg.slice(0, -1).join(":"), rank: 2} : null;
+  }
+  if (p.s.includes("省庁別") || p.s.includes("所管別") ||
+      p.s === "フルコスト合計（事業別）") {
+    const top = seg[0];
+    if (!top || AGGREGATES.has(top) || NON_MINISTRY.has(top) ||
+        top.startsWith("うち")) return null;
+    const sub = seg.slice(1).join(":");
+    return {m: top, labelBase: sub || top, rank: sub ? 2 : 0};
   }
   return null;
 };
+const ministryOf = p => { const r = ministryParts(p); return r ? r.m : null; };
 // Group definitions. 現行省庁 = ministries/agencies existing now (incl.
 // 防災庁・警察庁 as current 庁）; 旧省庁 = abolished/renamed ministries
 // kept under their original names; その他機関 = Diet/courts/Board of
@@ -30796,18 +30815,17 @@ function rebuildIndex() {
   }
   ministries = new Map();
   for (const [key, pts] of indicators) {
-    const m = ministryOf(pts[0]);
-    if (!m) continue;
+    const part = ministryParts(pts[0]);
+    if (!part) continue;
+    const m = part.m;
     if (!ministries.has(m)) ministries.set(m, new Map());
     const p0 = pts[0];
-    const sub = p0.k.split(/[:：]/).slice(1).join(":");
-    const isOther = p0.k.startsWith("その他の事項経費");
-    const labelBase = isOther ? "その他の事項経費" : sub ? sub : m;
+    const labelBase = part.labelBase;
     const label = `${labelBase}（${rangeLabel(pts)}）`;
     ministries.get(m).set(key, {
       key, s: p0.s, r: p0.r, k: p0.k, label, labelBase,
       range: [pts[0].y, pts[pts.length - 1].y, pts.length],
-      rank: isOther ? 1 : sub ? 2 : 0,
+      rank: part.rank,
       y0: Math.min(...pts.map(yearOf)), y1: Math.max(...pts.map(yearOf)),
     });
   }
