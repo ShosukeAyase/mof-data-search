@@ -5,133 +5,773 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="title">財務省データ検索（系列推移＋文書検索）</title>
 <style>
-body{font-family:sans-serif;margin:1.5em auto;max-width:1180px;padding:0 1em;line-height:1.6}
-h1{font-size:1.4em}
-label{margin-right:.6em} input[type=number]{width:6em}
-table{border-collapse:collapse;width:100%;font-size:.9em}
-th,td{border:1px solid #bbb;padding:.3em .5em;text-align:left}
-td.num{text-align:right} .warn{color:#b00;font-weight:bold}
-.note{color:#555;font-size:.9em}
-canvas{width:100%;height:440px;border:1px solid #888;display:block;background:#fff}
-.legend{font-size:.95em;margin:.4em 0}
-button{margin-left:.5em} .hit{margin:.4em 0} .meta{color:#555;font-size:.85em}
-.tabs{display:flex;gap:.3em;border-bottom:2px solid #345;margin:1em 0}
-.tabs button{margin:0;padding:.45em 1.2em;border:1px solid #345;border-bottom:none;
-  background:#e8edf2;cursor:pointer;font-size:1em;border-radius:6px 6px 0 0}
-.tabs button.active{background:#345;color:#fff;font-weight:bold}
-.panel{display:none} .panel.active{display:block}
-.controls{display:flex;flex-wrap:wrap;gap:.6em 1em;align-items:end;margin:.6em 0}
-.controls .field{display:flex;flex-direction:column;gap:.15em}
-.controls .field span{font-size:.85em;color:#345;font-weight:bold}
-select{max-width:22em;padding:.25em}
-#min-ministry,#min-bureau,#min-series{max-width:38em}
-.readout{min-height:1.5em;font-size:.95em}
-.badge{display:inline-block;padding:.05em .55em;border-radius:1em;font-size:.78em;margin-left:.45em;vertical-align:middle}
-.badge-cat{background:#dce8f5;color:#145}
-.badge-fts{background:#dff0dd;color:#153}
-.snippet{color:#333;font-size:.92em} mark{background:#ffe58a}
-.langbar{display:flex;justify-content:flex-end;gap:.5em;align-items:center}
-[dir=rtl] .controls,[dir=rtl] .tabs{flex-direction:row-reverse}
-canvas{direction:ltr}
+:root {
+  --g-blue: #1a73e8;
+  --g-blue-hover: #1557b0;
+  --g-blue-tint: #e8f0fe;
+  --g-blue-text: #1967d2;
+  --g-surface: #f8f9fa;
+  --g-surface-2: #f0f4f9;
+  --g-card: #ffffff;
+  --g-border: #dadce0;
+  --g-border-soft: #e6e9ed;
+  --g-text: #202124;
+  --g-text-sub: #5f6368;
+  --g-green-bg: #e6f4ea;
+  --g-green-text: #137333;
+  --g-cat-bg: #e1f5fe;
+  --g-cat-text: #0277bd;
+  --g-shadow: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.04);
+  --g-shadow-hover: 0 1px 3px rgba(60, 64, 67, 0.14), 0 4px 8px 3px rgba(60, 64, 67, 0.06);
+  --g-radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0 0 3em;
+  background: var(--g-surface);
+  color: var(--g-text);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.g-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--g-border);
+}
+
+.g-header-inner,
+.g-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.25em;
+}
+
+.g-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.75em 0 0.35em;
+}
+
+.g-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-width: 0;
+}
+
+.g-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--g-blue-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--g-text);
+}
+
+.langbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  align-items: center;
+  font-size: 0.85em;
+  color: var(--g-text-sub);
+}
+
+.langbar label {
+  margin: 0;
+  font-weight: 500;
+}
+
+#lang-select {
+  border: 1px solid var(--g-border);
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--g-text);
+  padding: 0.38em 0.9em;
+  font-size: 0.95em;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4em;
+  padding: 0.35em 0 0.65em;
+  margin: 0;
+  border-bottom: none;
+  overflow-x: auto;
+}
+
+.tabs button {
+  margin: 0;
+  padding: 0.5em 1.2em;
+  border: none;
+  background: transparent;
+  color: var(--g-text-sub);
+  font-size: 0.92em;
+  font-weight: 500;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tabs button:hover {
+  background: #f1f3f4;
+  color: var(--g-text);
+}
+
+.tabs button.active {
+  background: var(--g-blue-tint);
+  color: var(--g-blue-text);
+  font-weight: 600;
+}
+
+.g-source-strip {
+  margin: 1.1em 0;
+  padding: 0.65em 1em;
+  border-radius: 12px;
+  background: var(--g-surface-2);
+  border: 1px solid #dce3ec;
+}
+
+.g-source-strip .note {
+  margin: 0;
+  color: #444746;
+  font-size: 0.86em;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.g-card {
+  background: var(--g-card);
+  border: 1px solid var(--g-border-soft);
+  border-radius: var(--g-radius);
+  box-shadow: var(--g-shadow);
+  padding: 1em 1.2em;
+  margin-bottom: 1em;
+}
+
+.g-card:hover {
+  box-shadow: var(--g-shadow-hover);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em 0.95em;
+  align-items: flex-end;
+  margin: 0.5em 0;
+}
+
+.controls + .controls {
+  margin-top: 0.9em;
+  padding-top: 0.85em;
+  border-top: 1px solid #eef0f3;
+}
+
+.controls .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  min-width: 120px;
+}
+
+.controls .field span {
+  font-size: 0.78em;
+  color: var(--g-text-sub);
+  font-weight: 500;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+  max-width: 24em;
+  padding: 0.48em 0.72em;
+  border: 1px solid var(--g-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--g-text);
+  font-size: 0.92em;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:focus,
+input[type="number"]:focus,
+input[type="text"]:focus {
+  border-color: var(--g-blue);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
+}
+
+input[type="number"] { width: 6.8em; }
+#min-ministry, #min-series { max-width: 38em; }
+
+/* Comparison overlay checkboxes styled as clean Material chips */
+.controls > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0.36em 0.72em;
+  border: 1px solid var(--g-border);
+  border-radius: 8px;
+  background: #fff;
+  color: #3c4043;
+  font-size: 0.84em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.controls > label:hover {
+  background: #f1f3f4;
+}
+
+.controls > label:has(input:checked) {
+  background: var(--g-blue-tint);
+  border-color: #aecbfa;
+  color: var(--g-blue-text);
+}
+
+button {
+  margin-left: 0;
+  padding: 0.52em 1.25em;
+  border: none;
+  border-radius: 9999px;
+  background: var(--g-blue);
+  color: #fff;
+  font-size: 0.88em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  background: var(--g-blue-hover);
+  box-shadow: 0 1px 3px rgba(26, 115, 232, 0.32);
+}
+
+.note {
+  color: var(--g-text-sub);
+  font-size: 0.86em;
+  margin: 0.45em 0;
+}
+
+.warn {
+  color: #c5221f;
+  font-weight: 600;
+}
+
+canvas {
+  width: 100%;
+  height: 440px;
+  border: 1px solid var(--g-border-soft);
+  border-radius: 12px;
+  display: block;
+  background: #fff;
+  direction: ltr;
+}
+
+.legend {
+  font-size: 0.88em;
+  margin: 0.65em 0 0.2em;
+  color: #3c4043;
+}
+
+.readout {
+  min-height: 1.5em;
+  font-size: 0.92em;
+  font-weight: 500;
+  color: var(--g-text);
+  margin: 0.3em 0;
+}
+
+.g-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--g-border-soft);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88em;
+  background: #fff;
+}
+
+th, td {
+  border: none;
+  border-bottom: 1px solid #eef0f3;
+  padding: 0.62em 0.85em;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f8f9fa;
+  color: var(--g-text-sub);
+  font-weight: 600;
+  font-size: 0.84em;
+  white-space: nowrap;
+}
+
+tr:hover td {
+  background: #f8fbff;
+}
+
+td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+td a {
+  color: var(--g-blue);
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+/* Search panel (Google Search inspired) */
+.g-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65em 0.85em;
+  align-items: center;
+  margin: 0.75em 0;
+}
+
+.g-search-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: 0.88em;
+  color: var(--g-text-sub);
+}
+
+#sq {
+  min-width: 260px;
+  max-width: 100%;
+  border-radius: 9999px;
+  padding: 0.58em 1.1em;
+}
+
+.hit {
+  background: #fff;
+  border: 1px solid var(--g-border-soft);
+  border-radius: 12px;
+  padding: 0.85em 1.1em;
+  margin: 0.65em 0;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.04);
+}
+
+.hit a {
+  color: #1a0dab;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hit a:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  color: var(--g-text-sub);
+  font-size: 0.82em;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.12em 0.6em;
+  border-radius: 9999px;
+  font-size: 0.76em;
+  font-weight: 600;
+  margin-left: 0.45em;
+  vertical-align: middle;
+}
+
+.badge-cat { background: var(--g-cat-bg); color: var(--g-cat-text); }
+.badge-fts { background: var(--g-green-bg); color: var(--g-green-text); }
+.snippet { color: #3c4043; font-size: 0.9em; margin-top: 0.25em; }
+mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
+
+/* RTL Support for Arabic / Hebrew */
+[dir="rtl"] .controls,
+[dir="rtl"] .tabs,
+[dir="rtl"] .g-topbar,
+[dir="rtl"] .g-search-bar {
+  flex-direction: row-reverse;
+}
+[dir="rtl"] .badge { margin-left: 0; margin-right: 0.45em; }
+
+/* Dark Mode (Google Material 3 dark palette) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.38em 0.78em;
+  border: 1px solid var(--g-border);
+  border-radius: 9999px;
+  background: var(--g-card);
+  color: var(--g-text);
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover {
+  background: #f1f3f4;
+  box-shadow: none;
+}
+
+[data-theme="dark"] {
+  --g-blue: #8ab4f8;
+  --g-blue-hover: #aecbfa;
+  --g-blue-tint: rgba(138, 180, 248, 0.16);
+  --g-blue-text: #8ab4f8;
+  --g-surface: #131314;
+  --g-surface-2: #1e1f20;
+  --g-card: #1e1f20;
+  --g-border: #3c4043;
+  --g-border-soft: #303134;
+  --g-text: #e8eaed;
+  --g-text-sub: #9aa0a6;
+  --g-green-bg: rgba(129, 201, 149, 0.18);
+  --g-green-text: #81c995;
+  --g-cat-bg: rgba(120, 217, 236, 0.18);
+  --g-cat-text: #78d9ec;
+  --g-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --g-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .g-header {
+  background: rgba(19, 19, 20, 0.94);
+}
+[data-theme="dark"] .g-source-strip {
+  border-color: #303134;
+}
+[data-theme="dark"] .g-source-strip .note {
+  color: #c4c7c5;
+}
+[data-theme="dark"] .tabs button:hover,
+[data-theme="dark"] .theme-toggle:hover,
+[data-theme="dark"] .controls > label:hover {
+  background: #28292a;
+}
+[data-theme="dark"] #lang-select,
+[data-theme="dark"] select,
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] .controls > label,
+[data-theme="dark"] table,
+[data-theme="dark"] .hit {
+  background: #202124;
+  color: var(--g-text);
+  border-color: var(--g-border);
+}
+[data-theme="dark"] .controls > label:has(input:checked) {
+  background: var(--g-blue-tint);
+  border-color: rgba(138, 180, 248, 0.45);
+  color: var(--g-blue-text);
+}
+[data-theme="dark"] th {
+  background: #28292a;
+  color: #bdc1c6;
+}
+[data-theme="dark"] th,
+[data-theme="dark"] td {
+  border-bottom-color: #303134;
+}
+[data-theme="dark"] tr:hover td {
+  background: #28292a;
+}
+[data-theme="dark"] .controls + .controls {
+  border-top-color: #303134;
+}
+[data-theme="dark"] button:not(.tabs button):not(.theme-toggle) {
+  color: #202124;
+}
+[data-theme="dark"] .legend,
+[data-theme="dark"] .snippet {
+  color: #bdc1c6;
+}
+[data-theme="dark"] .hit a {
+  color: #8ab4f8;
+}
+[data-theme="dark"] canvas {
+  background: #202124;
+  border-color: #3c4043;
+}
+[data-theme="dark"] mark {
+  background: rgba(253, 214, 99, 0.35);
+  color: #fef7e0;
+}
+
+@media (max-width: 640px) {
+  .g-card { padding: 0.85em 0.9em; border-radius: 12px; }
+  canvas { height: 320px; }
+  #sq { width: 100%; min-width: 0; }
+}
 </style>
+
 </head>
 <body>
-<div class="langbar"><label for="lang-select" data-i18n="language">言語</label><select id="lang-select"></select></div>
-<h1 data-i18n="h1">財務省データ検索</h1>
-<p class="note" id="source-note"></p>
+<header class="g-header">
+  <div class="g-header-inner">
+    <div class="g-topbar">
+      <div class="g-brand">
+        <div class="g-brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="13" width="4" height="8" rx="1.5" fill="#1a73e8"/>
+            <rect x="10" y="8" width="4" height="13" rx="1.5" fill="#34a853"/>
+            <rect x="17" y="4" width="4" height="17" rx="1.5" fill="#fbbc04"/>
+            <circle cx="5" cy="9" r="2" fill="#ea4335"/>
+          </svg>
+        </div>
+        <h1 data-i18n="h1">財務省データ検索</h1>
+      </div>
+      <div class="langbar">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークモード切替">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">ダーク</span>
+        </button>
+        <label for="lang-select" data-i18n="language">言語</label>
+        <select id="lang-select"></select>
+      </div>
+    </div>
 
-<div class="tabs" role="tablist">
-<button id="tabbtn-doc" class="active" data-i18n="tab_doc">資料別</button>
-<button id="tabbtn-min" data-i18n="tab_min">省庁別</button>
-<button id="tabbtn-search" data-i18n="tab_search">検索</button>
-</div>
+    <div class="tabs" role="tablist">
+      <button id="tabbtn-doc" class="active" data-i18n="tab_doc">資料別</button>
+      <button id="tabbtn-min" data-i18n="tab_min">省庁別</button>
+      <button id="tabbtn-search" data-i18n="tab_search">検索</button>
+    </div>
+  </div>
+</header>
 
-<section id="panel-doc" class="panel active">
-<div class="controls">
-<div class="field"><span data-i18n="category">大分類</span><select id="doc-category"></select></div>
-<div class="field"><span data-i18n="series">系列（資料）</span><select id="doc-series"></select></div>
-<div class="field"><span data-i18n="revision">区分</span><select id="doc-revision"></select></div>
-<div class="field" id="doc-account-field" style="display:none"><span data-i18n="account">会計</span><select id="doc-account"></select></div>
-<div class="field"><span data-i18n="item">項目</span><select id="doc-keyword"></select></div>
-<div class="field" id="doc-region-field" style="display:none"><span data-i18n="region">地域・国</span><select id="doc-region"></select></div>
-<div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="doc-y0"></div>
-<div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="doc-y1"></div>
-<button id="doc-csv" data-i18n="csv_download">CSVダウンロード</button>
-</div>
-<p class="note" id="doc-catnote"></p>
-<p class="note" id="doc-loading"></p>
-<div class="controls">
-<div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="doc-type">
-<option value="auto" data-i18n="type_auto">自動</option><option value="line" data-i18n="type_line">折れ線</option>
-<option value="bar" data-i18n="type_bar">棒</option><option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
-<option value="log" data-i18n="type_log">対数折れ線</option></select></div>
-<label><input type="checkbox" id="doc-ratio-nom"> <span data-i18n="ratio_nom">名目GDP比</span></label>
-<label><input type="checkbox" id="doc-ratio-real"> <span data-i18n="ratio_real">実質GDP比</span></label>
-<label><input type="checkbox" id="doc-gdp-nom"> <span data-i18n="gdp_nom">名目GDP額面</span></label>
-<label><input type="checkbox" id="doc-gdp-real"> <span data-i18n="gdp_real">実質GDP額面（2020年価格・連鎖価格表示）</span></label>
-<label><input type="checkbox" id="doc-gdp-growth"> <span data-i18n="gdp_growth">実質GDP成長率（前年度比%）</span></label>
-<label><input type="checkbox" id="doc-minwage"> <span data-i18n="minwage">東京最低賃金</span></label>
-<label><input type="checkbox" id="doc-median"> <span data-i18n="median">厚労省の所定内給与中位数（月額、賞与・残業除く）</span></label>
-</div>
-<canvas id="doc-chart"></canvas>
-<div id="doc-legend" class="legend"></div>
-<p class="readout" id="doc-readout"></p>
-<p class="note" id="doc-refnote"></p>
-<p class="note" data-i18n="chart_note_doc"></p>
-<table id="doc-points"><thead><tr>
-<th data-i18n="th_year">年度</th><th data-i18n="th_value">値</th><th data-i18n="th_raw">原表記</th><th data-i18n="th_source">出典（文書名・ページ）</th>
-</tr></thead><tbody></tbody></table>
-</section>
+<main class="g-main">
+  <div class="g-source-strip">
+    <p class="note" id="source-note"></p>
+  </div>
 
-<section id="panel-min" class="panel">
-<div class="controls">
-<div class="field"><span data-i18n="ministry_label">省庁・所管（現行／旧／その他／連結消去）</span><select id="min-ministry"></select></div>
-<div class="field"><span data-i18n="bureau_label">部局・外局</span><select id="min-bureau"></select></div>
-<div class="field"><span data-i18n="breakdown_label">内訳項目（資料・区分別）</span><select id="min-series"></select></div>
-<div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="min-y0"></div>
-<div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="min-y1"></div>
-<button id="min-csv" data-i18n="csv_download">CSVダウンロード</button>
-</div>
-<div class="controls">
-<div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="min-type">
-<option value="auto" data-i18n="type_auto">自動</option><option value="line" data-i18n="type_line">折れ線</option>
-<option value="bar" data-i18n="type_bar">棒</option><option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
-<option value="log" data-i18n="type_log">対数折れ線</option></select></div>
-<label><input type="checkbox" id="min-ratio-nom"> <span data-i18n="ratio_nom">名目GDP比</span></label>
-<label><input type="checkbox" id="min-ratio-real"> <span data-i18n="ratio_real">実質GDP比</span></label>
-<label><input type="checkbox" id="min-gdp-nom"> <span data-i18n="gdp_nom">名目GDP額面</span></label>
-<label><input type="checkbox" id="min-gdp-real"> <span data-i18n="gdp_real">実質GDP額面（2020年価格・連鎖価格表示）</span></label>
-<label><input type="checkbox" id="min-gdp-growth"> <span data-i18n="gdp_growth">実質GDP成長率（前年度比%）</span></label>
-<label><input type="checkbox" id="min-minwage"> <span data-i18n="minwage">東京最低賃金</span></label>
-<label><input type="checkbox" id="min-median"> <span data-i18n="median">厚労省の所定内給与中位数（月額、賞与・残業除く）</span></label>
-</div>
-<p class="note" id="min-loading"></p>
-<canvas id="min-chart"></canvas>
-<div id="min-legend" class="legend"></div>
-<p class="readout" id="min-readout"></p>
-<p class="note" id="min-refnote"></p>
-<p class="note" data-i18n="chart_note_min1"></p>
-<p class="note" data-i18n="chart_note_min2"></p>
-<table id="min-points"><thead><tr>
-<th data-i18n="th_year">年度</th><th data-i18n="th_value">値</th><th data-i18n="th_raw">原表記</th><th data-i18n="th_source">出典（文書名・ページ）</th>
-</tr></thead><tbody></tbody></table>
-</section>
+  <section id="panel-doc" class="panel active">
+    <div class="g-card">
+      <div class="controls">
+        <div class="field"><span data-i18n="category">大分類</span><select id="doc-category"></select></div>
+        <div class="field"><span data-i18n="series">系列（資料）</span><select id="doc-series"></select></div>
+        <div class="field"><span data-i18n="revision">区分</span><select id="doc-revision"></select></div>
+        <div class="field" id="doc-account-field" style="display:none"><span data-i18n="account">会計</span><select id="doc-account"></select></div>
+        <div class="field"><span data-i18n="item">項目</span><select id="doc-keyword"></select></div>
+        <div class="field" id="doc-region-field" style="display:none"><span data-i18n="region">地域・国</span><select id="doc-region"></select></div>
+        <div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="doc-y0"></div>
+        <div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="doc-y1"></div>
+        <button id="doc-csv" data-i18n="csv_download">CSVダウンロード</button>
+      </div>
+      <p class="note" id="doc-catnote"></p>
+      <p class="note" id="doc-loading"></p>
+      <div class="controls">
+        <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="doc-type">
+          <option value="auto" data-i18n="type_auto">自動</option>
+          <option value="line" data-i18n="type_line">折れ線</option>
+          <option value="bar" data-i18n="type_bar">棒</option>
+          <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
+          <option value="log" data-i18n="type_log">対数折れ線</option>
+        </select></div>
+        <label><input type="checkbox" id="doc-ratio-nom"> <span data-i18n="ratio_nom">名目GDP比</span></label>
+        <label><input type="checkbox" id="doc-ratio-real"> <span data-i18n="ratio_real">実質GDP比</span></label>
+        <label><input type="checkbox" id="doc-gdp-nom"> <span data-i18n="gdp_nom">名目GDP額面</span></label>
+        <label><input type="checkbox" id="doc-gdp-real"> <span data-i18n="gdp_real">実質GDP額面（2020年価格・連鎖価格表示）</span></label>
+        <label><input type="checkbox" id="doc-gdp-growth"> <span data-i18n="gdp_growth">実質GDP成長率（前年度比%）</span></label>
+        <label><input type="checkbox" id="doc-minwage"> <span data-i18n="minwage">東京最低賃金</span></label>
+        <label><input type="checkbox" id="doc-median"> <span data-i18n="median">厚労省の所定内給与中位数（月額、賞与・残業除く）</span></label>
+      </div>
+    </div>
 
+    <div class="g-card">
+      <canvas id="doc-chart"></canvas>
+      <div id="doc-legend" class="legend"></div>
+      <p class="readout" id="doc-readout"></p>
+      <p class="note" id="doc-refnote"></p>
+      <p class="note" data-i18n="chart_note_doc"></p>
+    </div>
 
-<section id="panel-search" class="panel">
-<p class="note"><span data-i18n="search_note"></span> <span class="badge badge-cat" data-i18n="badge_cat">カタログ一致</span>／<span class="badge badge-fts" data-i18n="badge_fts">全文一致</span></p>
-<p id="search-status" class="note" data-i18n="search_loading">カタログと全文検索インデックスを読み込み中…</p>
-<p>
-<label><span data-i18n="keyword">キーワード</span> <input type="text" id="sq" size="32" data-i18n-ph="keyword_placeholder" placeholder="例：税制改正 予算"></label>
-<label><span data-i18n="doc_type">種別</span> <select id="sty">
-<option value="" data-i18n="all">すべて</option><option value="pdf">PDF</option>
-<option value="sheet" data-i18n="spreadsheet">スプレッドシート</option></select></label>
-<label><span data-i18n="host">ホスト</span> <select id="shost"><option value="" data-i18n="all">すべて</option></select></label>
-<button id="ssearch" data-i18n="search_btn">検索</button>
-</p>
-<p id="search-hits" class="note"></p>
-<div id="search-results"></div>
-</section>
+    <div class="g-card">
+      <div class="g-table-wrap">
+        <table id="doc-points"><thead><tr>
+          <th data-i18n="th_year">年度</th><th data-i18n="th_value">値</th><th data-i18n="th_raw">原表記</th><th data-i18n="th_source">出典（文書名・ページ）</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-min" class="panel">
+    <div class="g-card" style="padding:0.75em 1.2em">
+      <div class="controls" style="margin:0">
+        <div class="field" style="min-width:280px">
+          <span>表示モード（省庁別）</span>
+          <select id="min-view-mode">
+            <option value="series">時系列推移（省庁別・所管別）</option>
+            <option value="kamoku">科目別内訳（内閣官房・金融庁・国税庁等の内局・外局）</option>
+          </select>
+        </div>
+        <span class="note" style="margin:0">年度推移と、所管・組織・項・目レベルの要求内訳を切り替えられます。</span>
+      </div>
+    </div>
+
+    <div id="min-mode-series">
+    <div class="g-card">
+      <div class="controls">
+        <div class="field"><span data-i18n="ministry_label">省庁・所管（現行／旧／その他）</span><select id="min-ministry"></select></div>
+        <div class="field"><span data-i18n="breakdown_label">内訳項目（資料・区分別）</span><select id="min-series"></select></div>
+        <div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="min-y0"></div>
+        <div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="min-y1"></div>
+        <button id="min-csv" data-i18n="csv_download">CSVダウンロード</button>
+      </div>
+      <div class="controls">
+        <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="min-type">
+          <option value="auto" data-i18n="type_auto">自動</option>
+          <option value="line" data-i18n="type_line">折れ線</option>
+          <option value="bar" data-i18n="type_bar">棒</option>
+          <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
+          <option value="log" data-i18n="type_log">対数折れ線</option>
+        </select></div>
+        <label><input type="checkbox" id="min-ratio-nom"> <span data-i18n="ratio_nom">名目GDP比</span></label>
+        <label><input type="checkbox" id="min-ratio-real"> <span data-i18n="ratio_real">実質GDP比</span></label>
+        <label><input type="checkbox" id="min-gdp-nom"> <span data-i18n="gdp_nom">名目GDP額面</span></label>
+        <label><input type="checkbox" id="min-gdp-real"> <span data-i18n="gdp_real">実質GDP額面（2020年価格・連鎖価格表示）</span></label>
+        <label><input type="checkbox" id="min-gdp-growth"> <span data-i18n="gdp_growth">実質GDP成長率（前年度比%）</span></label>
+        <label><input type="checkbox" id="min-minwage"> <span data-i18n="minwage">東京最低賃金</span></label>
+        <label><input type="checkbox" id="min-median"> <span data-i18n="median">厚労省の所定内給与中位数（月額、賞与・残業除く）</span></label>
+      </div>
+      <p class="note" id="min-loading"></p>
+    </div>
+
+    <div class="g-card">
+      <canvas id="min-chart"></canvas>
+      <div id="min-legend" class="legend"></div>
+      <p class="readout" id="min-readout"></p>
+      <p class="note" id="min-refnote"></p>
+      <p class="note" data-i18n="chart_note_min1"></p>
+      <p class="note" data-i18n="chart_note_min2"></p>
+    </div>
+
+    <div class="g-card">
+      <div class="g-table-wrap">
+        <table id="min-points"><thead><tr>
+          <th data-i18n="th_year">年度</th><th data-i18n="th_value">値</th><th data-i18n="th_raw">原表記</th><th data-i18n="th_source">出典（文書名・ページ）</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    </div>
+
+    <div id="min-mode-kamoku" style="display:none">
+      <div class="g-card">
+        <div class="controls">
+          <div class="field"><span>対象ファイル（予算区分）</span><select id="km-file"><option value="__primary__">主要明細（重複除外・b.csv）</option><option value="">全ファイル</option></select></div>
+          <div class="field"><span>所管（省庁）</span><select id="km-agency"><option value="">すべて</option></select></div>
+          <div class="field"><span>組織種別</span><select id="km-org-type">
+            <option value="">すべて</option>
+            <option value="内部部局">内部部局</option>
+            <option value="内部部局・官房">内部部局・官房</option>
+            <option value="外局">外局</option>
+            <option value="特別の機関">特別の機関</option>
+            <option value="その他">その他</option>
+          </select></div>
+          <div class="field"><span>組織（内閣官房・金融庁・国税庁等）</span><select id="km-org"><option value="">すべて</option></select></div>
+          <div class="field"><span>項・目・事業名 キーワード</span><input type="text" id="km-q" placeholder="例：税務、金融監督、給与"></div>
+          <button id="km-csv" type="button">CSVダウンロード</button>
+        </div>
+        <p class="note" id="km-status">科目別内訳モードを選択すると docs/kamoku_breakdown.json を読み込みます。</p>
+        <div class="controls" id="km-summary" style="gap:1.5em;font-size:0.9em;border-top:1px solid #eef0f3;padding-top:0.7em;margin-top:0.5em">
+          <span>一致件数: <strong id="km-count">0</strong> 件</span>
+          <span>合計要求・予算額: <strong id="km-total">0</strong> 千円</span>
+        </div>
+      </div>
+
+      <div class="g-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em">
+          <strong style="font-size:0.95em">上位12項目の本年度額 vs 前年度額（0開始・単位：千円）</strong>
+          <span class="note" style="margin:0">
+            <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span>本年度額
+            <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span>前年度額
+          </span>
+        </div>
+        <canvas id="km-chart" style="height:360px"></canvas>
+      </div>
+
+      <div class="g-card">
+        <div class="g-table-wrap">
+          <table id="km-table">
+            <thead>
+              <tr>
+                <th>所管</th>
+                <th>組織</th>
+                <th>種別</th>
+                <th>項</th>
+                <th>目</th>
+                <th>目の細分・事業名</th>
+                <th class="num">本年度額（千円）</th>
+                <th class="num">前年度額（千円）</th>
+                <th class="num">増減率</th>
+                <th>出典</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="km-note" style="margin-top:0.6em"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-search" class="panel">
+    <div class="g-card">
+      <p class="note"><span data-i18n="search_note"></span> <span class="badge badge-cat" data-i18n="badge_cat">カタログ一致</span>／<span class="badge badge-fts" data-i18n="badge_fts">全文一致</span></p>
+      <p id="search-status" class="note" data-i18n="search_loading">カタログと全文検索インデックスを読み込み中…</p>
+      <div class="g-search-bar">
+        <label><span data-i18n="keyword">キーワード</span> <input type="text" id="sq" size="32" data-i18n-ph="keyword_placeholder" placeholder="例：税制改正 予算"></label>
+        <label><span data-i18n="doc_type">種別</span> <select id="sty">
+          <option value="" data-i18n="all">すべて</option>
+          <option value="pdf">PDF</option>
+          <option value="sheet" data-i18n="spreadsheet">スプレッドシート</option>
+        </select></label>
+        <label><span data-i18n="host">ホスト</span> <select id="shost"><option value="" data-i18n="all">すべて</option></select></label>
+        <button id="ssearch" data-i18n="search_btn">検索</button>
+      </div>
+      <p id="search-hits" class="note"></p>
+    </div>
+    <div id="search-results"></div>
+  </section>
+
+</main>
 
 <script>
 "use strict";
@@ -30513,9 +31153,7 @@ function ratioPct(p, name) {
   const g = refVal(name, p.y);  // GDP stored in trillion yen
   return g ? p.v / (g * 1e12) * 100 : null;
 }
-const PALETTE = ["#246", "#c33", "#282", "#c60", "#609", "#088", "#963",
-                 "#36c", "#a6a", "#660", "#069", "#933", "#396", "#cc3",
-                 "#669", "#c69", "#3a6", "#960", "#06c", "#666"];
+const PALETTE = ["#1a73e8", "#ea4335", "#34a853", "#fbbc04", "#9334e6", "#12b5cb", "#fa7b17", "#e52592", "#4285f4", "#00897b", "#a142f4", "#188038", "#c5221f", "#1967d2", "#e37400", "#7627bb", "#007b83", "#b80672", "#3c4043", "#80868b"];
 
 /* ---------- composition-group detection for stacked charts ---------- */
 // Components = sibling keywords of the selected keyword within the same
@@ -30709,16 +31347,16 @@ function secondarySeries(pts, view) {
   const series = [], axes = [];
   const annual = pts.filter(p => p.y < 100000);
   if (view.ratioNom || view.ratioReal)
-    axes.push({id: "pct", title: t("axis_ratio"), color: "#555",
+    axes.push({id: "pct", title: t("axis_ratio"), color: "#5f6368",
                includeZero: true});
   if (view.ratioNom) series.push({
-    label: t("ratio_nom"), color: "#c60", axis: "pct", axisTitle: t("axis_ratio"),
+    label: t("ratio_nom"), color: "#fa7b17", axis: "pct", axisTitle: t("axis_ratio"),
     breaks: refBreakPairs("nominal_gdp"),
     data: annual.map(p => ({y: p.y, v: ratioPct(p, "nominal_gdp")}))
                 .filter(d => d.v !== null),
   });
   if (view.ratioReal) series.push({
-    label: t("ratio_real"), color: "#609", axis: "pct", axisTitle: t("axis_ratio"),
+    label: t("ratio_real"), color: "#9334e6", axis: "pct", axisTitle: t("axis_ratio"),
     breaks: refBreakPairs("real_gdp"),
     data: annual.map(p => ({y: p.y, v: ratioPct(p, "real_gdp")}))
                 .filter(d => d.v !== null),
@@ -30737,20 +31375,20 @@ function secondarySeries(pts, view) {
     };
     const gdpAxis = () => {
       if (!axes.some(a => a.id === "gdp"))
-        axes.push({id: "gdp", title: t("axis_gdp"), color: "#8a6d00",
-                   includeZero: false, yenTrillion: true});
+        axes.push({id: "gdp", title: t("axis_gdp"), color: "#b06000",
+                   includeZero: true, min: 0, yenTrillion: true});
     };
     if (view.gdpNom) {
       const data = spanData("nominal_gdp");
       if (data.length) { gdpAxis(); series.push({
-        label: t("gdp_nom"), color: "#b8860b", axis: "gdp",
+        label: t("gdp_nom"), color: "#e37400", axis: "gdp",
         axisTitle: t("axis_gdp_right"),
         breaks: refBreakPairs("nominal_gdp"), data}); }
     }
     if (view.gdpReal) {
       const data = spanData("real_gdp");
       if (data.length) { gdpAxis(); series.push({
-        label: t("gdp_real"), color: "#4682b4", axis: "gdp",
+        label: t("gdp_real"), color: "#12b5cb", axis: "gdp",
         axisTitle: t("axis_gdp_2020"),
         breaks: refBreakPairs("real_gdp"), data}); }
     }
@@ -30758,9 +31396,9 @@ function secondarySeries(pts, view) {
       const data = spanData("real_gdp_growth");
       if (data.length) {
         axes.push({id: "gdpGrowth", title: t("gdp_growth"),
-                   color: "#a33", includeZero: true});
+                   color: "#ea4335", includeZero: true});
         series.push({
-          label: t("gdp_growth"), color: "#a33",
+          label: t("gdp_growth"), color: "#ea4335",
           axis: "gdpGrowth",
           axisTitle: t("gdp_growth"),
           breaks: refBreakPairs("real_gdp_growth"), data});
@@ -30773,10 +31411,10 @@ function secondarySeries(pts, view) {
       series.push({label, color, axis: axisId, axisTitle: title,
                    breaks: [], data});
     };
-    if (view.minWage) nominal("tokyo_min_wage", t("minwage"), "#282",
+    if (view.minWage) nominal("tokyo_min_wage", t("minwage"), "#34a853",
                               "wageHour", t("axis_minwage"));
     if (view.median) nominal("mhlw_scheduled_wage_median_monthly",
-      t("median"), "#088", "wageMonth", t("axis_median"));
+      t("median"), "#00897b", "wageMonth", t("axis_median"));
   }
   return {series, axes};
 }
@@ -31077,9 +31715,9 @@ const $ = id => document.getElementById(id);
 // a point never blends into the line it sits on. Overlay markers are
 // white-filled rings in the overlay colour (hollow, unlike the solid
 // orange main markers).
-const LINE_COLOR = "#1f4e79";
-const POINT_FILL = "#e8590c";
-const POINT_EDGE = "#5c1a00";
+const LINE_COLOR = "#1a73e8";
+const POINT_FILL = "#f29900";
+const POINT_EDGE = "#ffffff";
 function makeChart(canvasId, readoutId) {
   const cv = $(canvasId), readout = $(readoutId);
   let pts = [], view = {resolvedType: "line"}, geom = null, hover = null;
@@ -31129,7 +31767,7 @@ function makeChart(canvasId, readoutId) {
     ctx.clearRect(0, 0, cssW, cssH);
     ctx.font = "12.5px sans-serif";
     if (!pts.length) {
-      ctx.fillStyle = "#333"; ctx.fillText(t("no_data"), 20, 30);
+      ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#9aa0a6" : "#5f6368"; ctx.fillText(t("no_data"), 20, 30);
       geom = null; return;
     }
     const type = view.resolvedType || "line";
@@ -31179,18 +31817,17 @@ function makeChart(canvasId, readoutId) {
         vals = pts.map(p => p.v);
       }
       let dLo = Math.min(...vals), dHi = Math.max(...vals);
-      if (type === "bar" || type === "stacked" || dLo < 0 && dHi > 0 ||
-          (dLo >= 0 && dLo < 0.25 * dHi) || (dHi <= 0 && dHi > 0.25 * dLo)) {
-        dLo = Math.min(0, dLo); dHi = Math.max(0, dHi);
-      }
+      // Always include 0 on non-log monetary axes
+      dLo = Math.min(0, dLo); dHi = Math.max(0, dHi);
       if (!(dHi > dLo)) { dHi = dLo + Math.abs(dLo) * 0.1 + 1; }
       const nt = niceTicks(dLo, dHi, 6);
       ticks = nt.ticks;
       unit = chooseUnit(nt.step);
+      if (dLo >= 0) ticks = ticks.filter(t => t >= 0);
       tickLabels = ticks.map(t => fmtAxisTick(t, nt.step, unit));
-      lo = Math.min(dLo, ticks[0]); hi = Math.max(dHi, ticks[ticks.length - 1]);
+      lo = dLo >= 0 ? 0 : Math.min(dLo, ticks[0]); hi = Math.max(dHi, ticks[ticks.length - 1]);
       const pad = (hi - lo) * 0.03;
-      lo -= pad; hi += pad;
+      lo = dLo < 0 ? lo - pad : 0; hi += pad;
       yVal = p => p.v;
     }
     view.axisUnitLabel = unit.label;
@@ -31250,15 +31887,15 @@ function makeChart(canvasId, readoutId) {
     ticks.forEach((t, i) => {
       const y = Y(t);
       if (y < padT - 1 || y > padT + H + 1) return;
-      ctx.strokeStyle = t === 0 ? "#777" : "#ccc";
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? (t === 0 ? "#5f6368" : "#3c4043") : (t === 0 ? "#9aa0a6" : "#e8eaed");
       ctx.lineWidth = t === 0 ? 1.5 : 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + W, y); ctx.stroke();
-      ctx.fillStyle = "#222"; ctx.fillText(tickLabels[i], padL - 6, y);
+      ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043"; ctx.fillText(tickLabels[i], padL - 6, y);
     });
     ctx.lineWidth = 1;
     // Left axis title above the plot, clamped inside the canvas.
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#222"; ctx.font = "bold 13px sans-serif";
+    ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043"; ctx.font = "600 13px Inter, Noto Sans JP, sans-serif";
     const leftTitle = unit.label +
       (isNetDebt(view.seriesName, view.keyword)
         ? `（${t("net_debt_colon", {sign: netDebtSign()})}）` : "");
@@ -31292,18 +31929,18 @@ function makeChart(canvasId, readoutId) {
     for (const y of yearTicks(Math.ceil(xMin), Math.floor(xMax), maxLabels)) {
       const x = X(y);
       if (x < padL || x > padL + W) continue;
-      ctx.strokeStyle = "#e3e3e3";
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#2d2e31" : "#f1f3f4";
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + H); ctx.stroke();
       const label = String(y);
       const half = ctx.measureText(label).width / 2;
-      ctx.fillStyle = "#222";
+      ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043";
       ctx.fillText(label, Math.max(half + 2, Math.min(cssW - half - 2, x)),
                    padT + H + 20);
     }
-    ctx.fillStyle = "#222";
+    ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "#e8eaed" : "#3c4043";
     ctx.fillText(monthly ? t("axis_ym") : t("axis_year"), padL + W / 2, cssH - 6);
     // Plot frame + right axis lines
-    ctx.strokeStyle = "#555"; ctx.lineWidth = 1.2;
+    ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#80868b" : "#9aa0a6"; ctx.lineWidth = 1.2;
     ctx.strokeRect(padL, padT, W, H);
     ctx.beginPath();
     for (const ax of secAxes) { ctx.moveTo(ax.x, padT); ctx.lineTo(ax.x, padT + H); }
@@ -31350,7 +31987,7 @@ function makeChart(canvasId, readoutId) {
       const xs = pts.map(p => xOf(p.y));
       const gapLimit = gapLimitFor(xs, monthly);
       const showDots = pts.length <= 160;
-      ctx.strokeStyle = LINE_COLOR;
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#8ab4f8" : LINE_COLOR;
       ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.lineCap = "round";
       // prev carries the data year AND the pixel position under
       // distinct names. (Bug fixed 2026-12-27: prev = {y: p.y, x, y}
@@ -31373,8 +32010,8 @@ function makeChart(canvasId, readoutId) {
           ctx.beginPath();
           ctx.arc(x, y, pts.length === 1 ? 5.5 : 3.6, 0, 7);
           ctx.fillStyle = POINT_FILL; ctx.fill();
-          ctx.strokeStyle = POINT_EDGE; ctx.lineWidth = 1.4; ctx.stroke();
-          ctx.strokeStyle = LINE_COLOR; ctx.lineWidth = 2.6;
+          ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#202124" : POINT_EDGE; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#8ab4f8" : LINE_COLOR; ctx.lineWidth = 2.6;
         }
         prev = {year: p.y, px: x, py: y};
       }
@@ -31416,7 +32053,7 @@ function makeChart(canvasId, readoutId) {
     }
     if (hover && type !== "stacked" && !(type === "log" && hover.v <= 0)) {
       const x = X(hover.y), y = Y(yVal(hover));
-      ctx.strokeStyle = "#b00"; ctx.lineWidth = 2.4;
+      ctx.strokeStyle = "#d93025"; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 7); ctx.stroke();
       ctx.lineWidth = 1;
     }
@@ -32487,6 +33124,456 @@ function applyI18n() {
   else { document.documentElement.lang = "ja";
          $("source-note").textContent = t("source_note", {date: AS_OF}); }
 }
+</script>
+<script>
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const icon = document.getElementById("theme-icon");
+  const label = document.getElementById("theme-label");
+
+  function applyTheme(mode, save) {
+    const isDark = mode === "dark";
+    root.dataset.theme = isDark ? "dark" : "light";
+    if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+    if (label) label.textContent = isDark ? "ライト" : "ダーク";
+    if (save) {
+      try { localStorage.setItem("mof-theme", mode); } catch (_) {}
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  let initial = "light";
+  try {
+    const saved = localStorage.getItem("mof-theme");
+    if (saved === "dark" || saved === "light") {
+      initial = saved;
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      initial = "dark";
+    }
+  } catch (_) {}
+  applyTheme(initial, false);
+
+  if (btn) {
+    btn.addEventListener("click", function () {
+      applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  const modeSelect = document.getElementById("min-view-mode");
+  const modeSeries = document.getElementById("min-mode-series");
+  const modeKamoku = document.getElementById("min-mode-kamoku");
+  if (!modeSelect || !modeSeries || !modeKamoku) return;
+
+  let kmData = null;
+  let kmFts = null;
+  let kmFiltered = [];
+  let kmLoading = false;
+
+  function toBigrams(text) {
+    const s = String(text || "").toLowerCase().replace(/\s+/g, "");
+    if (!s) return [];
+    if (s.length === 1) return [s];
+    const out = [];
+    for (let i = 0; i < s.length - 1; i++) out.push(s.slice(i, i + 2));
+    return [...new Set(out)];
+  }
+
+  function ftsMatchIds(query) {
+    if (!kmFts || !kmFts.index || !kmFts.doc_count) return null;
+    const tokens = String(query || "").trim().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return null;
+    let allowed = null;
+    for (const tok of tokens) {
+      for (const bg of toBigrams(tok)) {
+        const hits = kmFts.index[bg];
+        if (!hits) return new Set();
+        const hitSet = new Set(hits);
+        allowed = allowed === null ? hitSet : new Set([...allowed].filter(id => hitSet.has(id)));
+        if (allowed.size === 0) return allowed;
+      }
+    }
+    return allowed;
+  }
+
+  const elFile = document.getElementById("km-file");
+  const elAgency = document.getElementById("km-agency");
+  const elOrgType = document.getElementById("km-org-type");
+  const elOrg = document.getElementById("km-org");
+  const elQ = document.getElementById("km-q");
+  const elStatus = document.getElementById("km-status");
+  const elCount = document.getElementById("km-count");
+  const elTotal = document.getElementById("km-total");
+  const elBody = document.querySelector("#km-table tbody");
+  const elNote = document.getElementById("km-note");
+  const elCanvas = document.getElementById("km-chart");
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function fmtNum(v) {
+    return (typeof v === "number" && isFinite(v)) ? v.toLocaleString("ja-JP") : "—";
+  }
+
+  function formatSourceLink(src) {
+    const raw = String(src || "").trim();
+    if (!raw) return "—";
+    const parts = raw.split("::");
+    const url = parts[0];
+    const member = parts[1] || "";
+    if (/^https?:\/\//i.test(url)) {
+      const label = member || url.split("/").pop() || "出典";
+      return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    }
+    return esc(member || raw.split("/").pop() || raw);
+  }
+
+  function fillSelect(sel, values) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">すべて</option>' +
+      values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    if (values.includes(cur)) sel.value = cur;
+  }
+
+  function syncOrgOptions() {
+    if (!kmData) return;
+    const ag = elAgency.value;
+    const ot = elOrgType.value;
+    const orgs = [...new Set(kmData
+      .filter(r => (!ag || r.agency === ag) && (!ot || r.org_type === ot))
+      .map(r => r.org).filter(Boolean))].sort();
+    fillSelect(elOrg, orgs);
+  }
+
+  function drawKamokuChart(rows) {
+    if (!elCanvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = elCanvas.getBoundingClientRect();
+    const W = Math.max(320, rect.width || 800);
+    const H = 360;
+    elCanvas.width = W * dpr;
+    elCanvas.height = H * dpr;
+    const ctx = elCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const isDark = document.documentElement.dataset.theme === "dark";
+    const txtColor = isDark ? "#e8eaed" : "#3c4043";
+    const subColor = isDark ? "#9aa0a6" : "#5f6368";
+    const gridColor = isDark ? "#3c4043" : "#e8eaed";
+    const barCurr = isDark ? "#8ab4f8" : "#1a73e8";
+    const barPrev = isDark ? "#5f6368" : "#bdc1c6";
+
+    ctx.clearRect(0, 0, W, H);
+
+    const top = [...rows]
+      .filter(r => typeof r.amount_thousand_yen === "number" && r.amount_thousand_yen > 0)
+      .sort((a, b) => b.amount_thousand_yen - a.amount_thousand_yen)
+      .slice(0, 12);
+
+    if (!top.length) {
+      ctx.fillStyle = subColor;
+      ctx.font = "13px Inter, Noto Sans JP, sans-serif";
+      ctx.fillText("グラフに表示できる金額データがありません。", 20, 40);
+      return;
+    }
+
+    const padL = Math.min(280, Math.max(150, W * 0.30));
+    const padR = 122;
+    const padT = 18;
+    const padB = 34;
+    const plotW = Math.max(80, W - padL - padR);
+    const plotH = H - padT - padB;
+
+    const maxVal = Math.max(
+      ...top.map(r => Math.max(r.amount_thousand_yen || 0, r.prev_amount_thousand_yen || 0)),
+      1
+    );
+
+    // 0-baseline vertical gridlines
+    ctx.font = "11px Inter, Noto Sans JP, sans-serif";
+    ctx.textAlign = "center";
+    for (let i = 0; i <= 4; i++) {
+      const x = padL + (plotW * i) / 4;
+      ctx.strokeStyle = i === 0 ? subColor : gridColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, padT + plotH);
+      ctx.stroke();
+      const tickVal = Math.round((maxVal * i) / 4);
+      ctx.fillStyle = subColor;
+      ctx.fillText(tickVal.toLocaleString("ja-JP"), x, H - 12);
+    }
+
+    const rowH = plotH / top.length;
+    const bh = Math.max(4, Math.min(11, rowH * 0.34));
+
+    top.forEach((r, idx) => {
+      const yMid = padT + rowH * (idx + 0.5);
+      const rawLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const label = rawLabel.length > 28 ? rawLabel.slice(0, 27) + "…" : rawLabel;
+
+      ctx.fillStyle = txtColor;
+      ctx.textAlign = "right";
+      ctx.font = "11.5px Inter, Noto Sans JP, sans-serif";
+      ctx.fillText(label || "—", padL - 10, yMid + 4);
+
+      const wCurr = (Math.max(0, r.amount_thousand_yen || 0) / maxVal) * plotW;
+      ctx.fillStyle = barCurr;
+      ctx.fillRect(padL, yMid - bh - 1, wCurr, bh);
+
+      const wPrev = (Math.max(0, r.prev_amount_thousand_yen || 0) / maxVal) * plotW;
+      ctx.fillStyle = barPrev;
+      ctx.fillRect(padL, yMid + 1, wPrev, bh);
+
+      ctx.fillStyle = subColor;
+      ctx.textAlign = "left";
+      ctx.font = "10.5px Inter, Noto Sans JP, sans-serif";
+      ctx.fillText((r.amount_thousand_yen || 0).toLocaleString("ja-JP"), padL + wCurr + 6, yMid - 1);
+    });
+  }
+
+  function getSourceFile(r) {
+    if (r.source_file) return r.source_file;
+    const raw = String(r.source || "");
+    const member = raw.split("::").pop() || "";
+    return member.split("/").pop() || raw.split("/").pop() || "unknown";
+  }
+
+  function isRowSummary(r) {
+    if (r.is_summary === true) return true;
+    const sf = getSourceFile(r).toLowerCase();
+    if (/a\.csv$/.test(sf)) return true;
+    if (!String(r.org || "").trim()) return true;
+    const ag = String(r.agency || "");
+    if (ag.length > 18 && (ag.includes("、") || ag.includes("及び"))) return true;
+    return false;
+  }
+
+  function normalizeRow(r, idx) {
+    const sf = getSourceFile(r);
+    const low = sf.toLowerCase();
+    let factor = 1;
+    // Fallback unit normalization for legacy kamoku_breakdown.json without unit_detected
+    if (!r.unit_detected && /(?:77|78)\d{3}[ab]?\.csv$/.test(low)) factor = 0.001;
+    const amt = (typeof r.amount_thousand_yen === "number" && isFinite(r.amount_thousand_yen))
+      ? Math.round(r.amount_thousand_yen * factor * 10) / 10
+      : null;
+    const prev = (typeof r.prev_amount_thousand_yen === "number" && isFinite(r.prev_amount_thousand_yen))
+      ? Math.round(r.prev_amount_thousand_yen * factor * 10) / 10
+      : null;
+    return {
+      ...r,
+      _origIdx: idx,
+      _file: sf,
+      _isSummary: isRowSummary(r),
+      _amt: amt,
+      _prev: prev,
+    };
+  }
+
+  function dedupeNormalized(rows) {
+    const seen = new Set();
+    const out = [];
+    for (const r of rows) {
+      const k = [r._file, r.agency, r.org, r.kou, r.moku, r.detail || "", r._amt, r._prev].join("\t");
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(r);
+    }
+    return out;
+  }
+
+  function pickPrimaryFile(rows) {
+    const counts = new Map();
+    for (const r of rows) {
+      if (r._isSummary) continue;
+      counts.set(r._file, (counts.get(r._file) || 0) + 1);
+    }
+    let best = "";
+    let bestN = -1;
+    for (const [f, n] of counts.entries()) {
+      const bonus = /11001b\.csv$/i.test(f) ? 1e9 : (/b\.csv$/i.test(f) ? 1e6 : 0);
+      if (n + bonus > bestN) {
+        bestN = n + bonus;
+        best = f;
+      }
+    }
+    return best;
+  }
+
+  let kmNorm = [];
+  let kmPrimaryFile = "";
+
+  function renderKamoku() {
+    if (!kmData) return;
+    const fSel = elFile ? elFile.value : "__primary__";
+    const ag = elAgency.value;
+    const ot = elOrgType.value;
+    const org = elOrg.value;
+    const qRaw = (elQ.value || "").trim();
+    const q = qRaw.toLowerCase();
+    const ftsIds = (qRaw.length >= 1) ? ftsMatchIds(qRaw) : null;
+
+    kmFiltered = kmNorm.filter(r => {
+      if (fSel === "__primary__") {
+        if (kmPrimaryFile && r._file !== kmPrimaryFile) return false;
+        if (r._isSummary) return false;
+      } else if (fSel) {
+        if (r._file !== fSel) return false;
+      }
+      if (ag && r.agency !== ag) return false;
+      if (ot && r.org_type !== ot) return false;
+      if (org && r.org !== org) return false;
+      if (q) {
+        if (ftsIds !== null && !ftsIds.has(r._origIdx)) return false;
+        const hay = `${r.agency} ${r.org} ${r.kou} ${r.moku} ${r.detail || ""} ${r._file}`.toLowerCase();
+        if (!q.split(/\s+/).every(tok => hay.includes(tok))) return false;
+      }
+      return true;
+    });
+
+    const total = kmFiltered.reduce((acc, r) => acc + (typeof r._amt === "number" ? r._amt : 0), 0);
+    const oku = (total / 100000).toLocaleString("ja-JP", { maximumFractionDigits: 1 });
+    elCount.textContent = kmFiltered.length.toLocaleString("ja-JP");
+    elTotal.textContent = `${Math.round(total).toLocaleString("ja-JP")}（約 ${oku} 億円）`;
+
+    const limit = 300;
+    const slice = kmFiltered.slice(0, limit);
+    elBody.innerHTML = slice.map(r => {
+      const diffPct = (typeof r._amt === "number" && typeof r._prev === "number" && r._prev !== 0)
+        ? (((r._amt - r._prev) / Math.abs(r._prev)) * 100).toFixed(1) + "%"
+        : "—";
+      return `
+        <tr>
+          <td>${esc(r.agency)}</td>
+          <td>${esc(r.org)}</td>
+          <td><span class="badge badge-cat" style="margin:0">${esc(r.org_type)}</span></td>
+          <td>${esc(r.kou)}</td>
+          <td>${esc(r.moku)}</td>
+          <td>${esc(r.detail || "—")}</td>
+          <td class="num">${fmtNum(r._amt)}</td>
+          <td class="num">${fmtNum(r._prev)}</td>
+          <td class="num">${diffPct}</td>
+          <td>${formatSourceLink(r.source)}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const modeTag = (fSel === "__primary__")
+      ? `重複・集計行除外（対象: ${kmPrimaryFile || "—"}）`
+      : (fSel ? `ファイル: ${fSel}` : "全ファイル（重複除外後）");
+    const ftsTag = q
+      ? (ftsIds !== null ? ` / 全文検索(2-gram)一致: ${kmFiltered.length.toLocaleString("ja-JP")}件` : ` / 部分一致: ${kmFiltered.length.toLocaleString("ja-JP")}件`)
+      : "";
+    elNote.textContent = (kmFiltered.length > limit
+      ? `上位 ${limit.toLocaleString("ja-JP")} 件を表示中（全 ${kmFiltered.length.toLocaleString("ja-JP")} 件・${modeTag}）`
+      : `表示件数：${kmFiltered.length.toLocaleString("ja-JP")} 件（${modeTag}）`) + ftsTag;
+
+    drawKamokuChart(kmFiltered.map(r => ({
+      ...r,
+      amount_thousand_yen: r._amt,
+      prev_amount_thousand_yen: r._prev,
+    })));
+  }
+
+  async function ensureKamokuLoaded() {
+    if (kmData !== null || kmLoading) return;
+    kmLoading = true;
+    elStatus.textContent = "科目別データ（kamoku_breakdown.json）を読み込み中…";
+    try {
+      const [resp, ftsResp] = await Promise.all([
+        fetch("./kamoku_breakdown.json", { cache: "no-store" }),
+        fetch("./kamoku_fts_index.json", { cache: "no-store" }).catch(() => null),
+      ]);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const json = await resp.json();
+      if (!Array.isArray(json)) throw new Error("JSON配列ではありません");
+      kmData = json;
+      kmNorm = dedupeNormalized(kmData.map(normalizeRow));
+      kmPrimaryFile = pickPrimaryFile(kmNorm);
+
+      if (elFile) {
+        const files = [...new Set(kmNorm.map(r => r._file).filter(Boolean))].sort();
+        elFile.innerHTML =
+          `<option value="__primary__">主要明細・重複除外（${esc(kmPrimaryFile || "b.csv")}）</option>` +
+          `<option value="">全ファイル（重複除外後）</option>` +
+          files.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+      }
+
+      if (ftsResp && ftsResp.ok) {
+        try { kmFts = await ftsResp.json(); } catch (_) { kmFts = null; }
+      }
+      const agencies = [...new Set(kmNorm.map(r => r.agency).filter(Boolean))].sort();
+      fillSelect(elAgency, agencies);
+      syncOrgOptions();
+      const ftsInfo = (kmFts && kmFts.term_count)
+        ? ` / 全文検索インデックス有効（${kmFts.term_count.toLocaleString("ja-JP")}語）`
+        : " / 全文検索インデックス未配置（部分一致フォールバック）";
+      const droppedN = kmData.length - kmNorm.length;
+      elStatus.textContent = kmData.length
+        ? `読み込み完了：生データ ${kmData.length.toLocaleString("ja-JP")} 件 → 重複除外後 ${kmNorm.length.toLocaleString("ja-JP")} 件（除外 ${droppedN.toLocaleString("ja-JP")} 件・所管 ${agencies.length} 区分）${ftsInfo}`
+        : "kamoku_breakdown.json は空です（bb.mof.go.jp のZIP/CSVを再取得してください）。";
+      renderKamoku();
+    } catch (err) {
+      kmData = [];
+      kmNorm = [];
+      elStatus.textContent = "科目別データ（docs/kamoku_breakdown.json）がまだ配置されていません。";
+      elBody.innerHTML = "";
+    } finally {
+      kmLoading = false;
+    }
+  }
+
+  modeSelect.addEventListener("change", () => {
+    const isKamoku = modeSelect.value === "kamoku";
+    modeSeries.style.display = isKamoku ? "none" : "block";
+    modeKamoku.style.display = isKamoku ? "block" : "none";
+    if (isKamoku) {
+      ensureKamokuLoaded().then(() => drawKamokuChart(kmFiltered));
+    } else {
+      window.dispatchEvent(new Event("resize"));
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (modeSelect.value === "kamoku" && kmFiltered.length) {
+      drawKamokuChart(kmFiltered);
+    }
+  });
+
+  if (elFile) elFile.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
+  elAgency.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
+  elOrgType.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
+  elOrg.addEventListener("change", renderKamoku);
+  elQ.addEventListener("input", renderKamoku);
+
+  document.getElementById("km-csv").addEventListener("click", () => {
+    if (!kmFiltered.length) return;
+    const NL = String.fromCharCode(10);
+    const BOM = String.fromCharCode(0xFEFF);
+    const header = "所管,組織,種別,項,目,目の細分・事業名,本年度額(千円),前年度額(千円),出典" + NL;
+    const rows = kmFiltered.map(r => [
+      r.agency, r.org, r.org_type, r.kou, r.moku, r.detail ?? "",
+      r._amt ?? r.amount_thousand_yen ?? "", r._prev ?? r.prev_amount_thousand_yen ?? "", r.source ?? ""
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join(NL);
+    const blob = new Blob([BOM + header + rows], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kamoku_breakdown_filtered.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+})();
 </script>
 </body>
 </html>
