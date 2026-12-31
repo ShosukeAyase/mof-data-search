@@ -659,6 +659,7 @@ GOOGLE_BODY = r"""<body>
     <div class="g-card">
       <div class="controls">
         <div class="field"><span data-i18n="ministry_label">省庁・所管（現行／旧／その他）</span><select id="min-ministry"></select></div>
+        <div class="field"><span data-i18n="bureau_label">部局・外局</span><select id="min-bureau"></select></div>
         <div class="field"><span data-i18n="breakdown_label">内訳項目（資料・区分別）</span><select id="min-series"></select></div>
         <div class="field"><span data-i18n="start_year">開始年度</span><input type="number" id="min-y0"></div>
         <div class="field"><span data-i18n="end_year">終了年度</span><input type="number" id="min-y1"></div>
