@@ -705,7 +705,7 @@ GOOGLE_BODY = r"""<body>
     <div id="min-mode-kamoku" style="display:none">
       <div class="g-card">
         <div class="controls">
-          <div class="field"><span data-i18n="km_file_label">重複する明細ファイルの扱い</span><select id="km-file"><option value="__primary__" data-i18n="km_file_primary">主要明細のみ（重複を除く）</option><option value="" data-i18n="km_file_all">全ファイル（重複を含む）</option></select></div>
+          <div class="field"><span data-i18n="km_file_label">歳入・歳出のどちらを見ますか</span><select id="km-file"><option value="__primary__" data-i18n="km_file_primary">歳出のみ（使い道の内訳）</option><option value="DL11001a.csv" data-i18n="km_file_revenue">歳入のみ（収入の内訳）</option><option value="" data-i18n="km_file_all">歳入・歳出の両方</option></select></div>
           <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="">すべて</option></select></div>
           <div class="field"><span data-i18n="km_org_type_label">本省の部局か、外局か</span><select id="km-org-type">
             <option value="">すべて</option>
@@ -1046,7 +1046,7 @@ def main() -> int:
     const url = parts[0];
     const member = parts[1] || "";
     if (/^https?:\/\//i.test(url)) {
-      const label = member || url.split("/").pop() || "出典";
+      const label = "出典（原典）";
       return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     }
     return esc(member || raw.split("/").pop() || raw);
@@ -1388,8 +1388,9 @@ def main() -> int:
     }).join("");
 
     const modeTag = (fSel === "__primary__")
-      ? `重複・集計行除外（対象: ${kmPrimaryFile || "—"}）`
-      : (fSel ? `ファイル: ${fSel}` : "全ファイル（重複除外後）");
+      ? "歳出のみ・集計行除外"
+      : (fSel ? (/a\.csv$/i.test(fSel) ? "歳入のみ" : "歳出のみ")
+              : "歳入・歳出の両方");
     const ftsTag = q
       ? (ftsIds !== null ? ` / 全文検索(2-gram)一致: ${kmFiltered.length.toLocaleString("ja-JP")}件` : ` / 部分一致: ${kmFiltered.length.toLocaleString("ja-JP")}件`)
       : "";
@@ -1407,7 +1408,7 @@ def main() -> int:
   async function ensureKamokuLoaded() {
     if (kmData !== null || kmLoading) return;
     kmLoading = true;
-    elStatus.textContent = "科目別データ（kamoku_breakdown.json）を読み込み中…";
+    elStatus.textContent = "科目別内訳データを読み込み中…";
     try {
       const [resp, ftsResp] = await Promise.all([
         fetch("./kamoku_breakdown.json.gz.b64", { cache: "no-store" }),
@@ -1436,10 +1437,13 @@ def main() -> int:
 
       if (elFile) {
         const files = [...new Set(kmNorm.map(r => r._file).filter(Boolean))].sort();
+        const fileLabel = f => /a\.csv$/i.test(f) ? "歳入のみ（収入の内訳）"
+          : /b\.csv$/i.test(f) ? "歳出のみ（使い道の内訳）" : "明細のみ";
         elFile.innerHTML =
-          `<option value="__primary__">主要明細・重複除外（${esc(kmPrimaryFile || "b.csv")}）</option>` +
-          `<option value="">全ファイル（重複除外後）</option>` +
-          files.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+          `<option value="__primary__">歳出のみ（使い道の内訳）</option>` +
+          files.filter(f => f !== kmPrimaryFile)
+            .map(f => `<option value="${esc(f)}">${fileLabel(f)}</option>`).join("") +
+          `<option value="">歳入・歳出の両方</option>`;
       }
 
       if (ftsResp && ftsResp.ok) {
@@ -1454,12 +1458,12 @@ def main() -> int:
       const droppedN = kmData.length - kmNorm.length;
       elStatus.textContent = kmData.length
         ? `読み込み完了：生データ ${kmData.length.toLocaleString("ja-JP")} 件 → 重複除外後 ${kmNorm.length.toLocaleString("ja-JP")} 件（除外 ${droppedN.toLocaleString("ja-JP")} 件・所管 ${agencies.length} 区分）${ftsInfo}`
-        : "kamoku_breakdown.json は空です（bb.mof.go.jp のZIP/CSVを再取得してください）。";
+        : "科目別内訳データが空です。";
       renderKamoku();
     } catch (err) {
       kmData = [];
       kmNorm = [];
-      elStatus.textContent = "科目別データ（docs/kamoku_breakdown.json）がまだ配置されていません。";
+      elStatus.textContent = "科目別内訳データがまだ配置されていません。";
       elBody.innerHTML = "";
     } finally {
       kmLoading = false;
