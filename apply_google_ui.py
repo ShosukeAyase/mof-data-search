@@ -717,6 +717,13 @@ GOOGLE_BODY = r"""<body>
           </select></div>
           <div class="field"><span>組織（内閣官房・金融庁・国税庁等）</span><select id="km-org"><option value="">すべて</option></select></div>
           <div class="field"><span>項・目・事業名 キーワード</span><input type="text" id="km-q" placeholder="例：税務、金融監督、給与"></div>
+          <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="km-type">
+            <option value="auto" data-i18n="type_auto">自動</option>
+            <option value="line" data-i18n="type_line">折れ線</option>
+            <option value="bar" data-i18n="type_bar">棒</option>
+            <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
+            <option value="log" data-i18n="type_log">対数折れ線</option>
+          </select></div>
           <button id="km-csv" type="button">CSVダウンロード</button>
         </div>
         <p class="note" id="km-status">科目別内訳モードを選択すると docs/kamoku_breakdown.json を読み込みます。</p>
@@ -1093,6 +1100,103 @@ def main() -> int:
       return;
     }
 
+    // Same chart-type selector as other items （自動/折れ線/棒/積み上げ/対数）.
+    // 科目別 data has 前年度額・本年度額 per item, so line/log draw one
+    // 前年度→本年度 line per top item; stacked stacks the top items into
+    // 前年度/本年度 bars; bar keeps the horizontal comparison. 自動=折れ線.
+    const kmTypeEl = document.getElementById("km-type");
+    const kmType = kmTypeEl ? kmTypeEl.value : "auto";
+    if (kmType !== "bar") {
+      const palette = ["#1a73e8","#d93025","#188038","#f29900","#9334e6","#12a5af",
+                       "#e37400","#b06000","#5f6368","#c2185b","#00897b","#3949ab"];
+      const labelOf = r => [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const padL2 = 70, padR2 = Math.min(300, Math.max(170, W * 0.34));
+      const padT2 = 18, padB2 = 34;
+      const plotW2 = Math.max(80, W - padL2 - padR2);
+      const plotH2 = H - padT2 - padB2;
+      const vals = top.flatMap(r => [r.amount_thousand_yen, r.prev_amount_thousand_yen])
+                      .filter(v => typeof v === "number" && v > 0);
+      const maxV = Math.max(...vals, 1);
+      const minV = Math.min(...vals, maxV);
+      const isLog = kmType === "log";
+      const lo = isLog ? Math.floor(Math.log10(Math.max(minV, 1))) : 0;
+      const hi = isLog ? Math.ceil(Math.log10(maxV)) : maxV;
+      const yOf = v => {
+        const t = isLog ? (Math.log10(Math.max(v, 1)) - lo) / Math.max(hi - lo, 1)
+                        : v / hi;
+        return padT2 + plotH2 * (1 - t);
+      };
+      // gridlines + y ticks （千円）
+      ctx.font = "11px Inter, Noto Sans JP, sans-serif";
+      ctx.textAlign = "right";
+      const ticks = isLog
+        ? Array.from({length: hi - lo + 1}, (_, i) => Math.pow(10, lo + i))
+        : [0, .25, .5, .75, 1].map(f => Math.round(maxV * f));
+      for (const tv of ticks) {
+        const y = yOf(tv);
+        ctx.strokeStyle = tv === 0 ? subColor : gridColor;
+        ctx.beginPath(); ctx.moveTo(padL2, y); ctx.lineTo(padL2 + plotW2, y); ctx.stroke();
+        ctx.fillStyle = subColor;
+        ctx.fillText(tv.toLocaleString("ja-JP"), padL2 - 8, y + 4);
+      }
+      ctx.save();
+      ctx.beginPath(); ctx.rect(padL2, padT2, plotW2, plotH2); ctx.clip();
+      if (kmType === "stacked") {
+        const totalPrev = top.reduce((a, r) => a + Math.max(0, r.prev_amount_thousand_yen || 0), 0);
+        const totalCurr = top.reduce((a, r) => a + Math.max(0, r.amount_thousand_yen || 0), 0);
+        const scale = plotH2 / Math.max(totalPrev, totalCurr, 1);
+        [[padL2 + plotW2 * 0.28, "prev_amount_thousand_yen"],
+         [padL2 + plotW2 * 0.72, "amount_thousand_yen"]].forEach(([cx, key]) => {
+          let acc = 0;
+          top.forEach((r, i) => {
+            const h = Math.max(0, r[key] || 0) * scale;
+            ctx.fillStyle = palette[i % palette.length];
+            ctx.fillRect(cx - 45, padT2 + plotH2 - acc - h, 90, h);
+            acc += h;
+          });
+        });
+      } else {
+        const xPrev = padL2 + plotW2 * 0.18, xCurr = padL2 + plotW2 * 0.82;
+        top.forEach((r, i) => {
+          const c = palette[i % palette.length];
+          const pv = r.prev_amount_thousand_yen, cv = r.amount_thousand_yen;
+          if (typeof pv === "number" && pv > 0 && typeof cv === "number" && cv > 0) {
+            ctx.strokeStyle = c; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.moveTo(xPrev, yOf(pv)); ctx.lineTo(xCurr, yOf(cv)); ctx.stroke();
+          }
+          [[xPrev, pv], [xCurr, cv]].forEach(([x, v]) => {
+            if (typeof v !== "number" || v <= 0) return;
+            ctx.beginPath(); ctx.arc(x, yOf(v), 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = "#f29900"; ctx.fill();
+            ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.stroke();
+          });
+        });
+      }
+      ctx.restore();
+      // x labels
+      ctx.fillStyle = txtColor; ctx.textAlign = "center";
+      ctx.font = "12px Inter, Noto Sans JP, sans-serif";
+      if (kmType === "stacked") {
+        ctx.fillText("前年度額", padL2 + plotW2 * 0.28, H - 12);
+        ctx.fillText("本年度額", padL2 + plotW2 * 0.72, H - 12);
+      } else {
+        ctx.fillText("前年度額", padL2 + plotW2 * 0.18, H - 12);
+        ctx.fillText("本年度額", padL2 + plotW2 * 0.82, H - 12);
+      }
+      // legend (right)
+      ctx.textAlign = "left"; ctx.font = "11px Inter, Noto Sans JP, sans-serif";
+      top.forEach((r, i) => {
+        const y = padT2 + 12 + i * ((plotH2 - 12) / Math.max(top.length, 1));
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fillRect(padL2 + plotW2 + 14, y - 8, 14, 4);
+        ctx.fillStyle = txtColor;
+        const lab = labelOf(r);
+        ctx.fillText(lab.length > 24 ? lab.slice(0, 23) + "…" : lab,
+                     padL2 + plotW2 + 34, y);
+      });
+      return;
+    }
+
     const padL = Math.min(280, Math.max(150, W * 0.30));
     const padR = 122;
     const padT = 18;
@@ -1346,7 +1450,7 @@ def main() -> int:
     modeSeries.style.display = isKamoku ? "none" : "block";
     modeKamoku.style.display = isKamoku ? "block" : "none";
     if (isKamoku) {
-      ensureKamokuLoaded().then(() => drawKamokuChart(kmFiltered));
+      ensureKamokuLoaded().then(() => drawKamokuChart(kmFiltered.map(r => ({...r, amount_thousand_yen: r._amt !== undefined ? r._amt : r.amount_thousand_yen, prev_amount_thousand_yen: r._prev !== undefined ? r._prev : r.prev_amount_thousand_yen}))));
     } else {
       window.dispatchEvent(new Event("resize"));
     }
@@ -1354,10 +1458,28 @@ def main() -> int:
 
   window.addEventListener("resize", () => {
     if (modeSelect.value === "kamoku" && kmFiltered.length) {
-      drawKamokuChart(kmFiltered);
+      drawKamokuChart(kmFiltered.map(r => ({...r, amount_thousand_yen: r._amt !== undefined ? r._amt : r.amount_thousand_yen, prev_amount_thousand_yen: r._prev !== undefined ? r._prev : r.prev_amount_thousand_yen})));
     }
   });
 
+  const elKmType = document.getElementById("km-type");
+  if (elKmType) {
+    if (typeof sharedView !== "undefined") elKmType.value = sharedView.type || "auto";
+    elKmType.addEventListener("change", () => {
+      if (typeof sharedView !== "undefined") {
+        sharedView.type = elKmType.value;
+        ["doc-type", "min-type"].forEach(id => {
+          const e = document.getElementById(id);
+          if (e) e.value = elKmType.value;
+        });
+      }
+      drawKamokuChart(kmFiltered.map(r => ({
+        ...r,
+        amount_thousand_yen: r._amt !== undefined ? r._amt : r.amount_thousand_yen,
+        prev_amount_thousand_yen: r._prev !== undefined ? r._prev : r.prev_amount_thousand_yen,
+      })));
+    });
+  }
   if (elFile) elFile.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
   elAgency.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
   elOrgType.addEventListener("change", () => { syncOrgOptions(); renderKamoku(); });
