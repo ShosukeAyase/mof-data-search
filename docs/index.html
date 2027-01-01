@@ -636,13 +636,13 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
     <div class="g-card" style="padding:0.75em 1.2em">
       <div class="controls" style="margin:0">
         <div class="field" style="min-width:280px">
-          <span>表示モード（省庁別）</span>
+          <span data-i18n="km_mode_label">何を見ますか（省庁別タブ）</span>
           <select id="min-view-mode">
-            <option value="series">時系列推移（省庁別・所管別）</option>
-            <option value="kamoku">科目別内訳（内閣官房・金融庁・国税庁等の内局・外局）</option>
+            <option value="series" data-i18n="km_mode_series">省庁ごとの総額の年度推移</option>
+            <option value="kamoku" data-i18n="km_mode_kamoku">予算の中身の内訳（部局・外局ごと、項・目レベル）</option>
           </select>
         </div>
-        <span class="note" style="margin:0">年度推移と、所管・組織・項・目レベルの要求内訳を切り替えられます。</span>
+        <span class="note" style="margin:0" data-i18n="km_mode_note">「総額の推移」は省庁全体の金額、「予算の中身の内訳」はその金額が何に使われるかの明細です。</span>
       </div>
     </div>
 
@@ -696,9 +696,9 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
     <div id="min-mode-kamoku" style="display:none">
       <div class="g-card">
         <div class="controls">
-          <div class="field"><span>対象ファイル（予算区分）</span><select id="km-file"><option value="__primary__">主要明細（重複除外・b.csv）</option><option value="">全ファイル</option></select></div>
-          <div class="field"><span>所管（省庁）</span><select id="km-agency"><option value="">すべて</option></select></div>
-          <div class="field"><span>組織種別</span><select id="km-org-type">
+          <div class="field"><span data-i18n="km_file_label">重複する明細ファイルの扱い</span><select id="km-file"><option value="__primary__" data-i18n="km_file_primary">主要明細のみ（重複を除く）</option><option value="" data-i18n="km_file_all">全ファイル（重複を含む）</option></select></div>
+          <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_org_type_label">本省の部局か、外局か</span><select id="km-org-type">
             <option value="">すべて</option>
             <option value="内部部局">内部部局</option>
             <option value="内部部局・官房">内部部局・官房</option>
@@ -706,8 +706,8 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
             <option value="特別の機関">特別の機関</option>
             <option value="その他">その他</option>
           </select></div>
-          <div class="field"><span>組織（内閣官房・金融庁・国税庁等）</span><select id="km-org"><option value="">すべて</option></select></div>
-          <div class="field"><span>項・目・事業名 キーワード</span><input type="text" id="km-q" placeholder="例：税務、金融監督、給与"></div>
+          <div class="field"><span data-i18n="km_org_label">部局・外局名（例：国税庁、金融庁）</span><select id="km-org"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_keyword_label">使い道の名前で検索（項・目・事業名）</span><input type="text" id="km-q" data-i18n-ph="km_keyword_ph" placeholder="例：税務、金融監督、給与"></div>
           <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="km-type">
             <option value="auto" data-i18n="type_auto">自動</option>
             <option value="line" data-i18n="type_line">折れ線</option>
@@ -717,7 +717,8 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
           </select></div>
           <button id="km-csv" type="button">CSVダウンロード</button>
         </div>
-        <p class="note" id="km-status">科目別内訳モードを選択すると docs/kamoku_breakdown.json を読み込みます。</p>
+        <p class="note" data-i18n="km_note">予算書の歳出明細です。省庁（所管）→部局・外局（組織）→項→目の順に細かくなります。例えば財務省→国税庁→徴税費のように、省庁の予算が何にいくら使われるかを年度ごとに比べられます。出典：一般会計予算書（FY1971–FY2026）。</p>
+        <p class="note" id="km-status" data-i18n="km_status_initial">「予算の中身の内訳」を選ぶと明細データを読み込みます。</p>
         <div class="controls" id="km-summary" style="gap:1.5em;font-size:0.9em;border-top:1px solid #eef0f3;padding-top:0.7em;margin-top:0.5em">
           <span>一致件数: <strong id="km-count">0</strong> 件</span>
           <span>合計要求・予算額: <strong id="km-total">0</strong> 千円</span>
@@ -961,7 +962,21 @@ const I18N = {
   "bureau_label": "部局・外局",
   "bureau_all": "すべて（部局・外局を問わない）",
   "bureau_main": "本省/全体",
-  "group_elimination": "連結消去"
+  "group_elimination": "連結消去",
+  "km_mode_label": "何を見ますか（省庁別タブ）",
+  "km_mode_series": "省庁ごとの総額の年度推移",
+  "km_mode_kamoku": "予算の中身の内訳（部局・外局ごと、項・目レベル）",
+  "km_mode_note": "「総額の推移」は省庁全体の金額、「予算の中身の内訳」はその金額が何に使われるかの明細です。",
+  "km_note": "予算書の歳出明細です。省庁（所管）→部局・外局（組織）→項→目の順に細かくなります。例えば財務省→国税庁→徴税費のように、省庁の予算が何にいくら使われるかを年度ごとに比べられます。出典：一般会計予算書（FY1971–FY2026）。",
+  "km_file_label": "重複する明細ファイルの扱い",
+  "km_file_primary": "主要明細のみ（重複を除く）",
+  "km_file_all": "全ファイル（重複を含む）",
+  "km_agency_label": "省庁で絞り込む",
+  "km_org_type_label": "本省の部局か、外局か",
+  "km_org_label": "部局・外局名（例：国税庁、金融庁）",
+  "km_keyword_label": "使い道の名前で検索（項・目・事業名）",
+  "km_keyword_ph": "例：税務、金融監督、給与",
+  "km_status_initial": "「予算の中身の内訳」を選ぶと明細データを読み込みます。"
  },
  "en": {
   "account": "Account",
@@ -1134,7 +1149,21 @@ const I18N = {
   "bureau_label": "Bureau / agency",
   "bureau_all": "All bureaus / agencies",
   "bureau_main": "Main ministry / overall",
-  "group_elimination": "Consolidation eliminations"
+  "group_elimination": "Consolidation eliminations",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "zh": {
   "account": "会计",
@@ -1307,7 +1336,21 @@ const I18N = {
   "bureau_label": "部局·外局",
   "bureau_all": "全部（不限部局·外局）",
   "bureau_main": "本部/整体",
-  "group_elimination": "合并抵销"
+  "group_elimination": "合并抵销",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "es": {
   "account": "Cuenta",
@@ -1480,7 +1523,21 @@ const I18N = {
   "bureau_label": "Dirección / agencia",
   "bureau_all": "Todas las direcciones / agencias",
   "bureau_main": "Ministerio principal / total",
-  "group_elimination": "Eliminaciones de consolidación"
+  "group_elimination": "Eliminaciones de consolidación",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "ru": {
   "account": "Счёт",
@@ -1653,7 +1710,21 @@ const I18N = {
   "bureau_label": "Бюро / агентство",
   "bureau_all": "Все бюро / агентства",
   "bureau_main": "Основное министерство / в целом",
-  "group_elimination": "Консолидационные исключения"
+  "group_elimination": "Консолидационные исключения",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "fr": {
   "account": "Compte",
@@ -1826,7 +1897,21 @@ const I18N = {
   "bureau_label": "Direction / agence",
   "bureau_all": "Toutes directions / agences",
   "bureau_main": "Ministère principal / ensemble",
-  "group_elimination": "Éliminations de consolidation"
+  "group_elimination": "Éliminations de consolidation",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "de": {
   "account": "Konto",
@@ -1999,7 +2084,21 @@ const I18N = {
   "bureau_label": "Abteilung / Agentur",
   "bureau_all": "Alle Abteilungen / Agenturen",
   "bureau_main": "Hauptministerium / gesamt",
-  "group_elimination": "Konsolidierungseliminierungen"
+  "group_elimination": "Konsolidierungseliminierungen",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "it": {
   "account": "Conto",
@@ -2172,7 +2271,21 @@ const I18N = {
   "bureau_label": "Direzione / agenzia",
   "bureau_all": "Tutte le direzioni / agenzie",
   "bureau_main": "Ministero principale / totale",
-  "group_elimination": "Elisioni di consolidamento"
+  "group_elimination": "Elisioni di consolidamento",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "id": {
   "account": "Rekening",
@@ -2345,7 +2458,21 @@ const I18N = {
   "bureau_label": "Biro / agensi",
   "bureau_all": "Semua biro / agensi",
   "bureau_main": "Kementerian utama / keseluruhan",
-  "group_elimination": "Eliminasi konsolidasi"
+  "group_elimination": "Eliminasi konsolidasi",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "ar": {
   "account": "الحساب",
@@ -2518,7 +2645,21 @@ const I18N = {
   "bureau_label": "المكتب / الوكالة",
   "bureau_all": "كل المكاتب / الوكالات",
   "bureau_main": "الوزارة الرئيسية / الكل",
-  "group_elimination": "استبعادات التوحيد"
+  "group_elimination": "استبعادات التوحيد",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "pt": {
   "account": "Conta",
@@ -2691,7 +2832,21 @@ const I18N = {
   "bureau_label": "Diretoria / agência",
   "bureau_all": "Todas as diretorias / agências",
   "bureau_main": "Ministério principal / total",
-  "group_elimination": "Eliminações de consolidação"
+  "group_elimination": "Eliminações de consolidação",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "hi": {
   "account": "खाता",
@@ -2864,7 +3019,21 @@ const I18N = {
   "bureau_label": "ब्यूरो / एजेंसी",
   "bureau_all": "सभी ब्यूरो / एजेंसियाँ",
   "bureau_main": "मुख्य मंत्रालय / समग्र",
-  "group_elimination": "समेकन उन्मूलन"
+  "group_elimination": "समेकन उन्मूलन",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "ko": {
   "account": "회계",
@@ -3037,7 +3206,21 @@ const I18N = {
   "bureau_label": "부국·외청",
   "bureau_all": "전체(부국·외청 무관)",
   "bureau_main": "본성/전체",
-  "group_elimination": "연결 소거"
+  "group_elimination": "연결 소거",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "th": {
   "account": "บัญชี",
@@ -3210,7 +3393,21 @@ const I18N = {
   "bureau_label": "สำนัก / หน่วยงาน",
   "bureau_all": "ทั้งหมด (ทุกสำนัก/หน่วยงาน)",
   "bureau_main": "กระทรวงหลัก / ทั้งหมด",
-  "group_elimination": "การตัดรายการรวมงบ"
+  "group_elimination": "การตัดรายการรวมงบ",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  },
  "he": {
   "account": "חשבון",
@@ -3383,7 +3580,21 @@ const I18N = {
   "bureau_label": "לשכה / סוכנות",
   "bureau_all": "הכול (כל הלשכות/סוכנויות)",
   "bureau_main": "המשרד הראשי / כולל",
-  "group_elimination": "ביטולי איחוד"
+  "group_elimination": "ביטולי איחוד",
+  "km_mode_label": "What to view (by ministry)",
+  "km_mode_series": "Yearly totals by ministry",
+  "km_mode_kamoku": "Budget breakdown by bureau/agency (item level)",
+  "km_mode_note": "Totals show each ministry as a whole; the breakdown shows what the money is spent on.",
+  "km_note": "Expenditure detail from the general-account budget books (FY1971–FY2026): ministry → bureau/agency → item. Use it to see what each ministry's budget is spent on, year by year.",
+  "km_file_label": "Duplicate detail files",
+  "km_file_primary": "Main detail only (duplicates removed)",
+  "km_file_all": "All files (duplicates included)",
+  "km_agency_label": "Filter by ministry",
+  "km_org_type_label": "Internal bureau or external agency",
+  "km_org_label": "Bureau / agency name (e.g. National Tax Agency)",
+  "km_keyword_label": "Search by purpose name (item / program)",
+  "km_keyword_ph": "e.g. tax administration, salaries",
+  "km_status_initial": "Select the budget breakdown to load the detail data."
  }
 }
 ;
