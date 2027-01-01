@@ -736,7 +736,7 @@ GOOGLE_BODY = r"""<body>
 
       <div class="g-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em">
-          <strong style="font-size:0.95em">上位12項目の本年度額 vs 前年度額（0開始・単位：千円）</strong>
+          <strong id="km-chart-title" style="font-size:0.95em">上位12項目の年度推移</strong>
           <span class="note" style="margin:0">
             <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span>本年度額
             <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span>前年度額
@@ -1107,17 +1107,33 @@ def main() -> int:
     // per year, bar keeps latest-vs-prev horizontal comparison. 自動=折れ線.
     const kmTypeEl = document.getElementById("km-type");
     const kmType = kmTypeEl ? kmTypeEl.value : "auto";
+    const kmTitleEl = document.getElementById("km-chart-title");
+    // unit: amounts are thousand yen; display 兆円 (>=1兆) else 億円
+    const kmMaxAll = Math.max(...top.map(r=>Math.max(r.amount_thousand_yen||0, r.prev_amount_thousand_yen||0,
+      ...(Array.isArray(r.amounts)?r.amounts.filter(v=>typeof v==="number"):[]))), 1);
+    const kmUnit = kmMaxAll >= 1e9 ? {div:1e9, name:"兆円"} : {div:1e5, name:"億円"};
+    const kmFmt = v => { const u=v/kmUnit.div; return (Math.abs(u)>=100?Math.round(u):Math.round(u*10)/10).toLocaleString("ja-JP"); };
+    if (kmTitleEl) kmTitleEl.textContent =
+      (kmType==="bar" ? "上位12項目の本年度額と前年度額" : "上位12項目の年度推移") +
+      "（単位：" + kmUnit.name + "）";
     if (kmType !== "bar") {
       const palette = ["#1a73e8","#d93025","#188038","#f29900","#9334e6","#12a5af",
                        "#e37400","#b06000","#5f6368","#c2185b","#00897b","#3949ab"];
       const labelOf = r => [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
-      const padL2 = 70, padR2 = Math.min(300, Math.max(170, W * 0.34));
+      let padL2 = 70, padR2 = Math.min(300, Math.max(170, W * 0.34));
       const padT2 = 18, padB2 = 34;
-      const plotW2 = Math.max(80, W - padL2 - padR2);
+      let plotW2 = Math.max(80, W - padL2 - padR2);
       const plotH2 = H - padT2 - padB2;
-      const kmYears = window.__kmYears || [0, 1];
-      const seriesOf = r => Array.isArray(r.amounts) ? r.amounts
+      const allYears = window.__kmYears || [0, 1];
+      // trim x-axis to years where top items actually have data
+      let yi0 = allYears.length-1, yi1 = 0;
+      top.forEach(r=>{ const a=Array.isArray(r.amounts)?r.amounts:null;
+        if(a) a.forEach((v,i)=>{ if(typeof v==="number"&&v>0){ yi0=Math.min(yi0,i); yi1=Math.max(yi1,i);} }); });
+      if (yi1<yi0){ yi0=0; yi1=allYears.length-1; }
+      const kmYears = allYears.slice(yi0, yi1+1);
+      const kmSlice = r => Array.isArray(r.amounts) ? r.amounts.slice(yi0, yi1+1)
         : [r.prev_amount_thousand_yen, r.amount_thousand_yen];
+      const seriesOf = kmSlice;
       const vals = top.flatMap(r => seriesOf(r))
                       .filter(v => typeof v === "number" && v > 0);
       const maxV = Math.max(...vals, 1);
@@ -1130,18 +1146,21 @@ def main() -> int:
                         : v / hi;
         return padT2 + plotH2 * (1 - t);
       };
-      // gridlines + y ticks （千円）
+      // gridlines + y ticks
       ctx.font = "11px Inter, Noto Sans JP, sans-serif";
       ctx.textAlign = "right";
       const ticks = isLog
         ? Array.from({length: hi - lo + 1}, (_, i) => Math.pow(10, lo + i))
         : [0, .25, .5, .75, 1].map(f => Math.round(maxV * f));
+      ctx.font = "11px Inter, Noto Sans JP, sans-serif";
+      padL2 = Math.max(56, Math.ceil(Math.max(...ticks.map(tv=>ctx.measureText(kmFmt(tv)).width))) + 16);
+      plotW2 = Math.max(80, W - padL2 - padR2);
       for (const tv of ticks) {
         const y = yOf(tv);
         ctx.strokeStyle = tv === 0 ? subColor : gridColor;
         ctx.beginPath(); ctx.moveTo(padL2, y); ctx.lineTo(padL2 + plotW2, y); ctx.stroke();
         ctx.fillStyle = subColor;
-        ctx.fillText(tv.toLocaleString("ja-JP"), padL2 - 8, y + 4);
+        ctx.fillText(kmFmt(tv), padL2 - 8, y + 4);
       }
       ctx.save();
       ctx.beginPath(); ctx.rect(padL2, padT2, plotW2, plotH2); ctx.clip();
@@ -1197,9 +1216,11 @@ def main() -> int:
         ctx.fillStyle = palette[i % palette.length];
         ctx.fillRect(padL2 + plotW2 + 14, y - 8, 14, 4);
         ctx.fillStyle = txtColor;
-        const lab = labelOf(r);
-        ctx.fillText(lab.length > 24 ? lab.slice(0, 23) + "…" : lab,
-                     padL2 + plotW2 + 34, y);
+        let lab = labelOf(r);
+        const labMaxW = W - (padL2 + plotW2 + 34) - 6;
+        while (lab.length > 4 && ctx.measureText(lab).width > labMaxW) lab = lab.slice(0,-2);
+        if (lab !== labelOf(r)) lab += "…";
+        ctx.fillText(lab, padL2 + plotW2 + 34, y);
       });
       return;
     }
@@ -1229,7 +1250,7 @@ def main() -> int:
       ctx.stroke();
       const tickVal = Math.round((maxVal * i) / 4);
       ctx.fillStyle = subColor;
-      ctx.fillText(tickVal.toLocaleString("ja-JP"), x, H - 12);
+      ctx.fillText(kmFmt(tickVal), x, H - 12);
     }
 
     const rowH = plotH / top.length;
