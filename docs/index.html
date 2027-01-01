@@ -34033,5 +34033,97 @@ function applyI18n() {
   });
 })();
 </script>
+<!--FEATURES-2027-01-01-->
+<script>
+"use strict";
+(function(){
+const SYN={"国債費":["利払費","償還費","国債整理基金"],"利払費":["国債費"],"概算要求":["要望額","概算要求額"],"要望額":["概算要求"],"税収":["租税及印紙収入","租税収入"],"租税収入":["税収"],"社会保障":["社会保障関係費"],"防衛費":["防衛関係費"],"公共事業":["公共事業関係費"],"地方交付税":["交付税","地方交付税交付金"],"決算":["歳入歳出決算"],"補正予算":["補正後"],"当初予算":["当初"],"債務残高":["国債残高","長期債務残高"],"財政投融資":["財投"],"国有財産":["国有資産"],"為替介入":["外国為替平衡操作"],"外貨準備":["外貨準備高"],"国際収支":["経常収支"],"貿易収支":["貿易・サービス収支"],"年金":["公的年金"],"医療費":["医療給付費"]};
+const $id=id=>document.getElementById(id);
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
+// --- panel injected into search tab ---
+function init(){
+ const panel=$id("panel-search"); if(!panel||$id("feat-box"))return;
+ const box=el("div",null,"g-card"); box.id="feat-box";
+ box.innerHTML='<div id="syn-box" class="note"></div><div id="facet-box" class="note"></div>'+
+ '<div class="note" style="margin-top:.5em">'+
+ '<button id="feat-share">共有リンクをコピー</button> <button id="feat-embed">埋め込みコードをコピー</button> '+
+ '<button id="feat-cite">引用をコピー</button> <button id="feat-rss">保存検索RSSをダウンロード</button></div>'+
+ '<p class="note">機械可読データ: <a href="api/series.json">系列API</a> / <a href="api/codebook.md">コードブック</a> / '+
+ '<a href="api/manifest.json">マニフェスト・一括DL</a> / <a href="api/delta-latest.json">日次差分</a> / '+
+ '<a href="api/feed.xml">新着RSS</a> / <a href="api/history.json">改定・削除履歴</a> / '+
+ '<a href="trace.json.gz.b64">編成過程トレース</a> / <a href="rs_links.json">事業・支出先リンク</a></p>';
+ panel.appendChild(box);
+ const copy=async txt=>{try{await navigator.clipboard.writeText(txt);}catch(e){prompt("コピーしてください",txt);}};
+ $id("feat-share").onclick=()=>{saveURL();copy(location.href);};
+ $id("feat-embed").onclick=()=>{saveURL();copy('<iframe src="'+location.href+'" width="100%" height="600" loading="lazy"></iframe>');};
+ $id("feat-cite").onclick=()=>copy("財務省データ検索「"+($id("sq").value||"")+"」 "+location.href+" （出典: 財務省、アクセス日 "+new Date().toISOString().slice(0,10)+"）");
+ $id("feat-rss").onclick=()=>{
+   const q=$id("sq").value||"財務省";
+   const rss='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>保存検索: '+q+'</title><link>'+location.href.split("?")[0]+"?q="+encodeURIComponent(q)+'</link><description>日次差分は api/feed.xml を購読し、キーワードで絞り込んでください</description></channel></rss>';
+   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rss],{type:"application/rss+xml"}));a.download="saved-search.xml";a.click();};
+ restoreURL();
+}
+function expansions(q){const out=[];for(const k in SYN)if(q.includes(k))for(const s of SYN[k])if(!out.includes(s))out.push(s);return out;}
+function showSynonyms(){
+ const q=$id("sq").value, ex=expansions(q), b=$id("syn-box"); if(!b)return;
+ b.innerHTML=""; if(!ex.length)return;
+ b.appendChild(el("span","同義語・関連語で検索: "));
+ for(const s of ex){const btn=el("button",s);btn.style.marginRight=".3em";
+  btn.onclick=()=>{$id("sq").value=s;$id("ssearch").click();};b.appendChild(btn);}
+}
+function showFacets(){
+ const b=$id("facet-box"); if(!b||typeof SEARCH_STATE==="undefined"||!SEARCH_STATE.catalog)return;
+ const q=$id("sq").value.trim(); if(!q){b.textContent="";return;}
+ const terms=q.split(/\s+/);
+ const hits=SEARCH_STATE.catalog.filter(d=>terms.every(t=>(d.t||"").includes(t)||(d.sec||"").includes(t)));
+ const byHost={},byTy={},byYear={};
+ for(const d of hits){byHost[d.h]=(byHost[d.h]||0)+1;byTy[d.ty]=(byTy[d.ty]||0)+1;
+  const y=(d.lm||"").slice(0,4); if(y)byYear[y]=(byYear[y]||0)+1;}
+ const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+": "+v).join(" / ");
+ b.textContent="カタログ一致の内訳（"+hits.length+"件） ホスト: "+top(byHost)+"　種別: "+top(byTy)+"　更新年: "+top(byYear);
+}
+function matchReasons(){
+ const q=$id("sq").value.trim(); if(!q)return;
+ const terms=q.split(/\s+/);
+ document.querySelectorAll("#search-results .hit").forEach(h=>{
+  if(h.querySelector(".match-reason"))return;
+  const title=(h.querySelector("a")||{}).textContent||"";
+  const meta=(h.querySelector(".meta")||{}).textContent||"";
+  const reasons=[];
+  for(const t of terms){if(title.includes(t))reasons.push("タイトルに「"+t+"」");
+   else if(meta.includes(t))reasons.push("分類・URLに「"+t+"」");
+   else reasons.push("本文に「"+t+"」の構成文字（隣接は未保証）");}
+  const d=el("div","一致理由: "+reasons.join("、")+"　※本文抜粋は容量制約のため未提供（原典PDFで確認）","note match-reason");
+  h.appendChild(d);
+  const a=h.querySelector("a");
+  if(a&&!h.querySelector(".cite-btn")){const btn=el("button","引用コピー","cite-btn");
+   btn.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(title+" "+a.href+" （出典: 財務省、アクセス日 "+new Date().toISOString().slice(0,10)+"）");
+   h.appendChild(btn);}
+ });
+}
+function saveURL(){
+ const p=new URLSearchParams(location.search);
+ const set=(k,v)=>v?p.set(k,v):p.delete(k);
+ set("q",$id("sq")?$id("sq").value:""); set("ty",$id("sty")?$id("sty").value:"");
+ set("host",$id("shost")?$id("shost").value:"");
+ const active=document.querySelector(".tabbtn.active,.g-tab.active");
+ history.replaceState(null,"","?"+p.toString());
+}
+function restoreURL(){
+ const p=new URLSearchParams(location.search);
+ if(p.get("q")&&$id("sq")){$id("sq").value=p.get("q");
+  if(p.get("ty"))$id("sty").value=p.get("ty");
+  setTimeout(()=>{if($id("ssearch"))$id("ssearch").click();},800);}
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ init();
+ const btn=$id("ssearch");
+ if(btn)btn.addEventListener("click",()=>{saveURL();showSynonyms();
+   setTimeout(()=>{showFacets();matchReasons();},1500);
+   setTimeout(matchReasons,4000);});
+});
+})();
+</script>
+<!--/FEATURES-2027-01-01-->
 </body>
 </html>
