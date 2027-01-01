@@ -697,9 +697,9 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
         <h1 data-i18n="h1">財務省データ検索</h1>
       </div>
       <div class="langbar">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークモード切替">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークモード切替" data-i18n-aria="theme_toggle_aria">
           <span id="theme-icon" aria-hidden="true">🌙</span>
-          <span id="theme-label">ダーク</span>
+          <span id="theme-label" data-i18n="theme_dark">ダーク</span>
         </button>
         <label for="lang-select" data-i18n="language">言語</label>
         <select id="lang-select"></select>
@@ -834,16 +834,16 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
       <div class="g-card">
         <div class="controls">
           <div class="field"><span data-i18n="km_file_label">歳入・歳出のどちらを見ますか</span><select id="km-file"><option value="__primary__" data-i18n="km_file_primary">歳出のみ（使い道の内訳）</option><option value="DL11001a.csv" data-i18n="km_file_revenue">歳入のみ（収入の内訳）</option><option value="" data-i18n="km_file_all">歳入・歳出の両方</option></select></div>
-          <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="" data-i18n="all">すべて</option></select></div>
           <div class="field"><span data-i18n="km_org_type_label">本省の部局か、外局か</span><select id="km-org-type">
-            <option value="">すべて</option>
-            <option value="内部部局">内部部局</option>
-            <option value="内部部局・官房">内部部局・官房</option>
-            <option value="外局">外局</option>
-            <option value="特別の機関">特別の機関</option>
-            <option value="その他">その他</option>
+            <option value="" data-i18n="all">すべて</option>
+            <option value="内部部局" data-i18n="km_org_internal">内部部局</option>
+            <option value="内部部局・官房" data-i18n="km_org_internal_secretariat">内部部局・官房</option>
+            <option value="外局" data-i18n="km_org_external">外局</option>
+            <option value="特別の機関" data-i18n="km_org_special">特別の機関</option>
+            <option value="その他" data-i18n="km_org_other">その他</option>
           </select></div>
-          <div class="field"><span data-i18n="km_org_label">部局・外局名（例：国税庁、金融庁）</span><select id="km-org"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_org_label">部局・外局名（例：国税庁、金融庁）</span><select id="km-org"><option value="" data-i18n="all">すべて</option></select></div>
           <div class="field"><span data-i18n="km_keyword_label">使い道の名前で検索（項・目・事業名）</span><input type="text" id="km-q" data-i18n-ph="km_keyword_ph" placeholder="例：税務、金融監督、給与"></div>
           <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="km-type">
             <option value="auto" data-i18n="type_auto">自動</option>
@@ -852,22 +852,22 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
             <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
             <option value="log" data-i18n="type_log">対数折れ線</option>
           </select></div>
-          <button id="km-csv" type="button">CSVダウンロード</button>
+          <button id="km-csv" type="button" data-i18n="csv_download">CSVダウンロード</button>
         </div>
         <p class="note" data-i18n="km_note">予算書の歳出明細です。省庁（所管）→部局・外局（組織）→項→目の順に細かくなります。例えば財務省→国税庁→徴税費のように、省庁の予算が何にいくら使われるかを年度ごとに比べられます。出典：一般会計予算書（FY1971–FY2026）。</p>
         <p class="note" id="km-status" data-i18n="km_status_initial">「予算の中身の内訳」を選ぶと明細データを読み込みます。</p>
         <div class="controls" id="km-summary" style="gap:1.5em;font-size:0.9em;border-top:1px solid #eef0f3;padding-top:0.7em;margin-top:0.5em">
-          <span>一致件数: <strong id="km-count">0</strong> 件</span>
-          <span>合計要求・予算額: <strong id="km-total">0</strong> 千円</span>
+          <span><span data-i18n="km_match_count_label">一致件数: </span><strong id="km-count">0</strong> <span data-i18n="km_count_unit">件</span></span>
+          <span><span data-i18n="km_total_label">合計要求・予算額: </span><strong id="km-total">0</strong> <span data-i18n="km_unit_thousand_yen">千円</span></span>
         </div>
       </div>
 
       <div class="g-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em">
-          <strong id="km-chart-title" style="font-size:0.95em">上位12項目の年度推移</strong>
+          <strong id="km-chart-title" style="font-size:0.95em" data-i18n="km_chart_title">上位12項目の年度推移</strong>
           <span class="note" id="km-bar-legend" style="margin:0;display:none">
-            <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span>本年度額
-            <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span>前年度額
+            <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span><span data-i18n="km_legend_amount">本年度額</span>
+            <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span><span data-i18n="km_legend_prev">前年度額</span>
           </span>
         </div>
         <canvas id="km-chart" style="height:360px"></canvas>
@@ -878,16 +878,16 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
           <table id="km-table">
             <thead>
               <tr>
-                <th>所管</th>
-                <th>組織</th>
-                <th>種別</th>
-                <th>項</th>
-                <th>目</th>
-                <th>目の細分・事業名</th>
-                <th class="num">本年度額（千円）</th>
-                <th class="num">前年度額（千円）</th>
-                <th class="num">増減率</th>
-                <th>出典</th>
+                <th data-i18n="km_th_agency">所管</th>
+                <th data-i18n="km_th_org">組織</th>
+                <th data-i18n="km_th_type">種別</th>
+                <th data-i18n="km_th_kou">項</th>
+                <th data-i18n="km_th_moku">目</th>
+                <th data-i18n="km_th_detail">目の細分・事業名</th>
+                <th class="num" data-i18n="km_th_amount">本年度額（千円）</th>
+                <th class="num" data-i18n="km_th_prev">前年度額（千円）</th>
+                <th class="num" data-i18n="km_th_change">増減率</th>
+                <th data-i18n="km_th_source">出典</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -954,6 +954,10 @@ const t = (key, vars) => {
   if (vars) for (const k in vars) str = str.split("{" + k + "}").join(vars[k]);
   return str;
 };
+// Exposed for later scripts (theme/kamoku/features) that are not part
+// of this script's lexical scope: live t() + current language.
+window.MOF_I18N = {t: t, get lang() { return LANG; },
+  get locale() { return LOCALES[LANG] || "ja-JP"; }};
 const fmtNum = (v, opts) => v.toLocaleString(LOCALES[LANG] || "ja-JP", opts);
 const CAT_KEYS = {"一般会計":"cat_general","特別会計":"cat_special",
   "政府関係機関":"cat_govorg","純計・全体":"cat_net","国有財産":"cat_property",
@@ -1010,6 +1014,7 @@ const trLabel = s => {
   return out;
 };
 const ministryLabel = m => LANG === "ja" ? m : trLabel(m);
+window.MOF_I18N.trLabel = trLabel;
 
 /*PURE-BEGIN*/
 /* Pure data logic (no DOM): data indexing, 大分類 cascade entries with
@@ -3142,6 +3147,8 @@ function applyI18n() {
     el.textContent = t(el.getAttribute("data-i18n"));
   for (const el of document.querySelectorAll("[data-i18n-ph]"))
     el.placeholder = t(el.getAttribute("data-i18n-ph"));
+  for (const el of document.querySelectorAll("[data-i18n-aria]"))
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
   $("source-note").textContent = t("source_note", {date: AS_OF});
   const sel = $("lang-select");
   if (sel.value !== LANG) sel.value = LANG;
@@ -3186,7 +3193,9 @@ function applyI18n() {
     const isDark = mode === "dark";
     root.dataset.theme = isDark ? "dark" : "light";
     if (icon) icon.textContent = isDark ? "☀️" : "🌙";
-    if (label) label.textContent = isDark ? "ライト" : "ダーク";
+    const tt = (k, ja) => (window.MOF_I18N ? window.MOF_I18N.t(k) : ja);
+    if (label) label.textContent = isDark ? tt("theme_light", "ライト") : tt("theme_dark", "ダーク");
+    if (btn) btn.setAttribute("aria-label", tt("theme_toggle_aria", "ライト／ダークモード切替"));
     if (save) {
       try { localStorage.setItem("mof-theme", mode); } catch (_) {}
     }
@@ -3209,6 +3218,10 @@ function applyI18n() {
       applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
+  const langSel = document.getElementById("lang-select");
+  if (langSel) langSel.addEventListener("change", function () {
+    applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+  });
 })();
 </script>
 <script>
@@ -3222,6 +3235,31 @@ function applyI18n() {
   let kmFts = null;
   let kmFiltered = [];
   let kmLoading = false;
+  let kmLoadState = "initial";  // initial | loading | loaded | error
+  let kmAgencies = [];
+  // i18n helpers: the main script exposes live t()/trLabel()/locale
+  // via window.MOF_I18N; the ja argument is only a fallback for when
+  // that script is absent (same pattern as the theme script's tt()).
+  const kmT = (key, vars, ja) => {
+    if (window.MOF_I18N && window.MOF_I18N.t)
+      return window.MOF_I18N.t(key, vars);
+    let s = ja || key;
+    if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
+  };
+  const kmTr = s => (window.MOF_I18N && window.MOF_I18N.trLabel)
+    ? window.MOF_I18N.trLabel(s) : s;
+  const kmLocale = () =>
+    (window.MOF_I18N && window.MOF_I18N.locale) || "ja-JP";
+  const kmNum = (v, opts) => v.toLocaleString(kmLocale(), opts);
+  const KM_ORG_TYPE_KEYS = {"内部部局": "km_org_internal",
+    "内部部局・官房": "km_org_internal_secretariat",
+    "外局": "km_org_external", "特別の機関": "km_org_special",
+    "その他": "km_org_other"};
+  const kmOrgTypeLabel = v => KM_ORG_TYPE_KEYS[v]
+    ? kmT(KM_ORG_TYPE_KEYS[v], null, v) : kmTr(v);
+  const kmLabelOf = r => [r.org, r.moku || r.kou || r.detail]
+    .filter(Boolean).map(kmTr).join(" / ");
 
   function toBigrams(text) {
     const s = String(text || "").toLowerCase().replace(/\s+/g, "");
@@ -3284,7 +3322,24 @@ function applyI18n() {
   }
 
   function fmtNum(v) {
-    return (typeof v === "number" && isFinite(v)) ? v.toLocaleString("ja-JP") : "—";
+    return (typeof v === "number" && isFinite(v)) ? kmNum(v) : "—";
+  }
+
+  // #km-status / #km-chart-title are JS-owned once this script runs:
+  // drop data-i18n so applyI18n() on language switch cannot overwrite
+  // the loaded status / unit-suffixed title with the initial strings.
+  // The language-change handler below re-renders them instead.
+  const elKmTitle = document.getElementById("km-chart-title");
+  if (elStatus) elStatus.removeAttribute("data-i18n");
+  if (elKmTitle) elKmTitle.removeAttribute("data-i18n");
+  let kmStatusRender = () => kmT("km_status_initial", null,
+    "「予算の中身の内訳」を選ぶと明細データを読み込みます。");
+  function setKmStatus(key, vars, ja) {
+    // vars may be a function so numbers re-format in the new locale
+    // when the status is re-rendered on language switch.
+    kmStatusRender = () => kmT(key,
+      typeof vars === "function" ? vars() : vars, ja);
+    elStatus.textContent = kmStatusRender();
   }
 
   function formatSourceLink(src) {
@@ -3294,7 +3349,7 @@ function applyI18n() {
     const url = parts[0];
     const member = parts[1] || "";
     if (/^https?:\/\//i.test(url)) {
-      const label = "出典（原典）";
+      const label = kmT("km_source_original", null, "出典（原典）");
       return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     }
     return esc(member || raw.split("/").pop() || raw);
@@ -3302,8 +3357,10 @@ function applyI18n() {
 
   function fillSelect(sel, values) {
     const cur = sel.value;
-    sel.innerHTML = '<option value="">すべて</option>' +
-      values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    sel.innerHTML = '<option value="" data-i18n="all">' +
+      esc(kmT("all", null, "すべて")) + "</option>" +
+      values.map(v =>
+        `<option value="${esc(v)}">${esc(kmTr(v))}</option>`).join("");
     if (values.includes(cur)) sel.value = cur;
   }
 
@@ -3343,13 +3400,6 @@ function applyI18n() {
       .sort((a, b) => b.amount_thousand_yen - a.amount_thousand_yen)
       .slice(0, 12);
 
-    if (!top.length) {
-      ctx.fillStyle = subColor;
-      ctx.font = "13px Inter, Noto Sans JP, sans-serif";
-      ctx.fillText("グラフに表示できる金額データがありません。", 20, 40);
-      return;
-    }
-
     // Same chart-type selector as other items （自動/折れ線/棒/積み上げ/対数）.
     // 科目別 data is multi-year (amounts[] aligned to __kmYears);
     // line/log draw one line per top item over all years, stacked stacks
@@ -3360,17 +3410,27 @@ function applyI18n() {
     // unit: amounts are thousand yen; display 兆円 (>=1兆) else 億円
     const kmMaxAll = Math.max(...top.map(r=>Math.max(r.amount_thousand_yen||0, r.prev_amount_thousand_yen||0,
       ...(Array.isArray(r.amounts)?r.amounts.filter(v=>typeof v==="number"):[]))), 1);
-    const kmUnit = kmMaxAll >= 1e9 ? {div:1e9, name:"兆円"} : {div:1e5, name:"億円"};
-    const kmFmt = v => { const u=v/kmUnit.div; return (Math.abs(u)>=100?Math.round(u):Math.round(u*10)/10).toLocaleString("ja-JP"); };
-    if (kmTitleEl) kmTitleEl.textContent =
+    const kmUnit = kmMaxAll >= 1e9 ? {div:1e9, name:kmT("unit_trillion", null, "兆円")} : {div:1e5, name:kmT("unit_100m", null, "億円")};
+    const kmFmt = v => { const u=v/kmUnit.div; return kmNum(Math.abs(u)>=100?Math.round(u):Math.round(u*10)/10); };
+    if (kmTitleEl) kmTitleEl.textContent = kmT("km_chart_title_unit",
+      {title: kmT(kmType==="bar" ? "km_chart_title_bar" : "km_chart_title", null,
+                  kmType==="bar" ? "上位12項目の本年度額と前年度額" : "上位12項目の年度推移"),
+       unit: kmUnit.name},
       (kmType==="bar" ? "上位12項目の本年度額と前年度額" : "上位12項目の年度推移") +
-      "（単位：" + kmUnit.name + "）";
+      "（単位：" + kmUnit.name + "）");
     const kmBarLegend = document.getElementById("km-bar-legend");
     if (kmBarLegend) kmBarLegend.style.display = kmType === "bar" ? "" : "none";
+    if (!top.length) {
+      ctx.fillStyle = subColor;
+      ctx.font = "13px Inter, Noto Sans JP, sans-serif";
+      ctx.fillText(kmT("km_chart_no_data", null,
+        "グラフに表示できる金額データがありません。"), 20, 40);
+      return;
+    }
     if (kmType !== "bar") {
       const palette = ["#1a73e8","#d93025","#188038","#f29900","#9334e6","#12a5af",
                        "#e37400","#b06000","#5f6368","#c2185b","#00897b","#3949ab"];
-      const labelOf = r => [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const labelOf = kmLabelOf;
       let padL2 = 70, padR2 = Math.min(300, Math.max(170, W * 0.34));
       const padT2 = 18, padB2 = 34;
       let plotW2 = Math.max(80, W - padL2 - padR2);
@@ -3429,8 +3489,10 @@ function applyI18n() {
             ctx.fillStyle = palette[i % palette.length];
             ctx.fillRect(xOf(yi) - bw / 2, padT2 + plotH2 - acc - h, bw, h);
             if (h > 0) kmHits.push({x: xOf(yi), y: padT2 + plotH2 - acc - h / 2,
-              text: labelOf(r) + "\n" + kmYears[yi] + "年度：" +
-                    kmFmt(seriesOf(r)[yi]) + " " + kmUnit.name});
+              text: labelOf(r) + "\n" + kmT("km_tip_year_amount",
+                    {year: kmYears[yi], value: kmFmt(seriesOf(r)[yi]),
+                     unit: kmUnit.name},
+                    "{year}年度：{value} {unit}")});
             acc += h;
           });
         });
@@ -3453,8 +3515,9 @@ function applyI18n() {
             ctx.fillStyle = "#f29900"; ctx.fill();
             ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.stroke();
             kmHits.push({x: xOf(yi), y: yOf(v),
-              text: labelOf(r) + "\n" + kmYears[yi] + "年度：" +
-                    kmFmt(v) + " " + kmUnit.name});
+              text: labelOf(r) + "\n" + kmT("km_tip_year_amount",
+                    {year: kmYears[yi], value: kmFmt(v), unit: kmUnit.name},
+                    "{year}年度：{value} {unit}")});
           });
         });
       }
@@ -3515,7 +3578,7 @@ function applyI18n() {
 
     top.forEach((r, idx) => {
       const yMid = padT + rowH * (idx + 0.5);
-      const rawLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const rawLabel = kmLabelOf(r);
       const label = rawLabel.length > 28 ? rawLabel.slice(0, 27) + "…" : rawLabel;
 
       ctx.fillStyle = txtColor;
@@ -3530,16 +3593,20 @@ function applyI18n() {
       const wPrev = (Math.max(0, r.prev_amount_thousand_yen || 0) / maxVal) * plotW;
       ctx.fillStyle = barPrev;
       ctx.fillRect(padL, yMid + 1, wPrev, bh);
-      const kmLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const kmLabel = kmLabelOf(r);
       kmHits.push({x: padL + wCurr / 2, y: yMid - bh / 2 - 1,
-        text: kmLabel + "\n本年度額：" + kmFmt(r.amount_thousand_yen || 0) + " " + kmUnit.name});
+        text: kmLabel + "\n" + kmT("km_tip_current",
+          {value: kmFmt(r.amount_thousand_yen || 0), unit: kmUnit.name},
+          "本年度額：{value} {unit}")});
       kmHits.push({x: padL + wPrev / 2, y: yMid + bh / 2 + 1,
-        text: kmLabel + "\n前年度額：" + kmFmt(r.prev_amount_thousand_yen || 0) + " " + kmUnit.name});
+        text: kmLabel + "\n" + kmT("km_tip_prev",
+          {value: kmFmt(r.prev_amount_thousand_yen || 0), unit: kmUnit.name},
+          "前年度額：{value} {unit}")});
 
       ctx.fillStyle = subColor;
       ctx.textAlign = "left";
       ctx.font = "10.5px Inter, Noto Sans JP, sans-serif";
-      ctx.fillText((r.amount_thousand_yen || 0).toLocaleString("ja-JP"), padL + wCurr + 6, yMid - 1);
+      ctx.fillText(kmNum(r.amount_thousand_yen || 0), padL + wCurr + 6, yMid - 1);
     });
   }
 
@@ -3644,24 +3711,28 @@ function applyI18n() {
     });
 
     const total = kmFiltered.reduce((acc, r) => acc + (typeof r._amt === "number" ? r._amt : 0), 0);
-    const oku = (total / 100000).toLocaleString("ja-JP", { maximumFractionDigits: 1 });
-    elCount.textContent = kmFiltered.length.toLocaleString("ja-JP");
-    elTotal.textContent = `${Math.round(total).toLocaleString("ja-JP")}（約 ${oku} 億円）`;
+    const oku = kmNum(total / 100000, { maximumFractionDigits: 1 });
+    elCount.textContent = kmNum(kmFiltered.length);
+    elTotal.textContent = kmT("km_total_approx",
+      {total: kmNum(Math.round(total)), oku,
+       unit: kmT("unit_100m", null, "億円")},
+      "{total}（約 {oku} {unit}）");
 
     const limit = 300;
     const slice = kmFiltered.slice(0, limit);
     elBody.innerHTML = slice.map(r => {
       const diffPct = (typeof r._amt === "number" && typeof r._prev === "number" && r._prev !== 0)
-        ? (((r._amt - r._prev) / Math.abs(r._prev)) * 100).toFixed(1) + "%"
+        ? kmNum(((r._amt - r._prev) / Math.abs(r._prev)) * 100,
+            {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%"
         : "—";
       return `
         <tr>
-          <td>${esc(r.agency)}</td>
-          <td>${esc(r.org)}</td>
-          <td><span class="badge badge-cat" style="margin:0">${esc(r.org_type)}</span></td>
-          <td>${esc(r.kou)}</td>
-          <td>${esc(r.moku)}</td>
-          <td>${esc(r.detail || "—")}</td>
+          <td>${esc(kmTr(r.agency))}</td>
+          <td>${esc(kmTr(r.org))}</td>
+          <td><span class="badge badge-cat" style="margin:0">${esc(kmOrgTypeLabel(r.org_type))}</span></td>
+          <td>${esc(kmTr(r.kou))}</td>
+          <td>${esc(kmTr(r.moku))}</td>
+          <td>${esc(kmTr(r.detail || "—"))}</td>
           <td class="num">${fmtNum(r._amt)}</td>
           <td class="num">${fmtNum(r._prev)}</td>
           <td class="num">${diffPct}</td>
@@ -3671,15 +3742,25 @@ function applyI18n() {
     }).join("");
 
     const modeTag = (fSel === "__primary__")
-      ? "歳出のみ・集計行除外"
-      : (fSel ? (/a\.csv$/i.test(fSel) ? "歳入のみ" : "歳出のみ")
-              : "歳入・歳出の両方");
+      ? kmT("km_mode_primary_tag", null, "歳出のみ・集計行除外")
+      : (fSel ? (/a\.csv$/i.test(fSel)
+            ? kmT("km_mode_revenue_tag", null, "歳入のみ")
+            : kmT("km_mode_expenditure_tag", null, "歳出のみ"))
+              : kmT("km_file_all", null, "歳入・歳出の両方"));
     const ftsTag = q
-      ? (ftsIds !== null ? ` / 全文検索(2-gram)一致: ${kmFiltered.length.toLocaleString("ja-JP")}件` : ` / 部分一致: ${kmFiltered.length.toLocaleString("ja-JP")}件`)
+      ? (ftsIds !== null
+          ? kmT("km_fts_match_n", {n: kmNum(kmFiltered.length)},
+                " / 全文検索(2-gram)一致: {n}件")
+          : kmT("km_partial_match_n", {n: kmNum(kmFiltered.length)},
+                " / 部分一致: {n}件"))
       : "";
     elNote.textContent = (kmFiltered.length > limit
-      ? `上位 ${limit.toLocaleString("ja-JP")} 件を表示中（全 ${kmFiltered.length.toLocaleString("ja-JP")} 件・${modeTag}）`
-      : `表示件数：${kmFiltered.length.toLocaleString("ja-JP")} 件（${modeTag}）`) + ftsTag;
+      ? kmT("km_showing_top",
+          {limit: kmNum(limit), n: kmNum(kmFiltered.length), mode: modeTag},
+          "上位 {limit} 件を表示中（全 {n} 件・{mode}）")
+      : kmT("km_showing_n",
+          {n: kmNum(kmFiltered.length), mode: modeTag},
+          "表示件数：{n} 件（{mode}）")) + ftsTag;
 
     drawKamokuChart(kmFiltered.map(r => ({
       ...r,
@@ -3691,7 +3772,8 @@ function applyI18n() {
   async function ensureKamokuLoaded() {
     if (kmData !== null || kmLoading) return;
     kmLoading = true;
-    elStatus.textContent = "科目別内訳データを読み込み中…";
+    kmLoadState = "loading";
+    setKmStatus("km_loading", null, "科目別内訳データを読み込み中…");
     try {
       const [resp, ftsResp] = await Promise.all([
         fetch("./kamoku_breakdown.json.gz.b64", { cache: "no-store" }),
@@ -3714,39 +3796,59 @@ function applyI18n() {
           prev_amount_thousand_yen: it.amounts[yi - 1],
           source_file: it.table_level === "revenue" ? "DL11001a.csv" : "DL11001b.csv",
         }));
-      } else throw new Error("JSON形式が不正です");
+      } else throw new Error(kmT("km_bad_json", null, "JSON形式が不正です"));
       kmNorm = dedupeNormalized(kmData.map(normalizeRow));
       kmPrimaryFile = pickPrimaryFile(kmNorm);
 
       if (elFile) {
         const files = [...new Set(kmNorm.map(r => r._file).filter(Boolean))].sort();
-        const fileLabel = f => /a\.csv$/i.test(f) ? "歳入のみ（収入の内訳）"
-          : /b\.csv$/i.test(f) ? "歳出のみ（使い道の内訳）" : "明細のみ";
+        const fileLabelKey = f => /a\.csv$/i.test(f) ? "km_file_revenue"
+          : /b\.csv$/i.test(f) ? "km_file_primary" : "km_file_detail_only";
+        const fileLabelJa = {km_file_revenue: "歳入のみ（収入の内訳）",
+          km_file_primary: "歳出のみ（使い道の内訳）",
+          km_file_detail_only: "明細のみ"};
+        // Keep data-i18n on rebuilt options so applyI18n() retranslates
+        // them on language switch instead of losing the attribute.
+        const fileOption = (value, key) =>
+          `<option value="${esc(value)}" data-i18n="${key}">` +
+          `${esc(kmT(key, null, fileLabelJa[key]))}</option>`;
         elFile.innerHTML =
-          `<option value="__primary__">歳出のみ（使い道の内訳）</option>` +
+          fileOption("__primary__", "km_file_primary") +
           files.filter(f => f !== kmPrimaryFile)
-            .map(f => `<option value="${esc(f)}">${fileLabel(f)}</option>`).join("") +
-          `<option value="">歳入・歳出の両方</option>`;
+            .map(f => fileOption(f, fileLabelKey(f))).join("") +
+          fileOption("", "km_file_all");
       }
 
       if (ftsResp && ftsResp.ok) {
         try { kmFts = await ftsResp.json(); } catch (_) { kmFts = null; }
       }
       const agencies = [...new Set(kmNorm.map(r => r.agency).filter(Boolean))].sort();
+      kmAgencies = agencies;
       fillSelect(elAgency, agencies);
       syncOrgOptions();
-      const ftsInfo = (kmFts && kmFts.term_count)
-        ? ` / 全文検索インデックス有効（${kmFts.term_count.toLocaleString("ja-JP")}語）`
-        : " / 全文検索インデックス未配置（部分一致フォールバック）";
+      const ftsInfo = () => (kmFts && kmFts.term_count)
+        ? kmT("km_fts_on", {n: kmNum(kmFts.term_count)},
+              " / 全文検索インデックス有効（{n}語）")
+        : kmT("km_fts_off", null,
+              " / 全文検索インデックス未配置（部分一致フォールバック）");
       const droppedN = kmData.length - kmNorm.length;
-      elStatus.textContent = kmData.length
-        ? `読み込み完了：生データ ${kmData.length.toLocaleString("ja-JP")} 件 → 重複除外後 ${kmNorm.length.toLocaleString("ja-JP")} 件（除外 ${droppedN.toLocaleString("ja-JP")} 件・所管 ${agencies.length} 区分）${ftsInfo}`
-        : "科目別内訳データが空です。";
+      kmLoadState = "loaded";
+      if (kmData.length) {
+        setKmStatus("km_loaded", () => ({
+          raw: kmNum(kmData.length), dedup: kmNum(kmNorm.length),
+          dropped: kmNum(droppedN), agencies: kmNum(agencies.length),
+          fts: ftsInfo()}),
+          "読み込み完了：生データ {raw} 件 → 重複除外後 {dedup} 件（除外 {dropped} 件・所管 {agencies} 区分）{fts}");
+      } else {
+        setKmStatus("km_empty", null, "科目別内訳データが空です。");
+      }
       renderKamoku();
     } catch (err) {
       kmData = [];
       kmNorm = [];
-      elStatus.textContent = "科目別内訳データがまだ配置されていません。";
+      kmLoadState = "error";
+      setKmStatus("km_not_deployed", null,
+        "科目別内訳データがまだ配置されていません。");
       elBody.innerHTML = "";
     } finally {
       kmLoading = false;
@@ -3764,6 +3866,23 @@ function applyI18n() {
     }
   });
 
+  const kmLangSel = document.getElementById("lang-select");
+  if (kmLangSel) kmLangSel.addEventListener("change", () => {
+    // The main script's onchange (registered first) has already
+    // updated LANG and run applyI18n() for static data-i18n nodes
+    // (incl. km-file / km-org-type options). Re-render everything
+    // JS-owned here: status, agency/org option labels, count/total/
+    // note, table cells, and the chart (title, labels, tooltips).
+    elStatus.textContent = kmStatusRender();
+    if (kmLoadState === "loaded") {
+      fillSelect(elAgency, kmAgencies);
+      syncOrgOptions();
+      renderKamoku();
+    } else if (elKmTitle) {
+      elKmTitle.textContent = kmT("km_chart_title", null,
+        "上位12項目の年度推移");
+    }
+  });
   window.addEventListener("resize", () => {
     if (modeSelect.value === "kamoku" && kmFiltered.length) {
       drawKamokuChart(kmFiltered.map(r => ({...r, amount_thousand_yen: r._amt !== undefined ? r._amt : r.amount_thousand_yen, prev_amount_thousand_yen: r._prev !== undefined ? r._prev : r.prev_amount_thousand_yen})));
@@ -3798,7 +3917,13 @@ function applyI18n() {
     if (!kmFiltered.length) return;
     const NL = String.fromCharCode(10);
     const BOM = String.fromCharCode(0xFEFF);
-    const header = "所管,組織,種別,項,目,目の細分・事業名,本年度額(千円),前年度額(千円),出典" + NL;
+    const header = [["km_th_agency", "所管"], ["km_th_org", "組織"],
+      ["km_th_type", "種別"], ["km_th_kou", "項"], ["km_th_moku", "目"],
+      ["km_th_detail", "目の細分・事業名"],
+      ["km_th_amount", "本年度額（千円）"],
+      ["km_th_prev", "前年度額（千円）"], ["km_th_source", "出典"]]
+      .map(([k, ja]) =>
+        `"${kmT(k, null, ja).replace(/"/g, '""')}"`).join(",") + NL;
     const rows = kmFiltered.map(r => [
       r.agency, r.org, r.org_type, r.kou, r.moku, r.detail ?? "",
       r._amt ?? r.amount_thousand_yen ?? "", r._prev ?? r.prev_amount_thousand_yen ?? "", r.source ?? ""
@@ -3820,36 +3945,70 @@ function applyI18n() {
 "use strict";
 (function(){
 const SYN={"国債費":["利払費","償還費","国債整理基金"],"利払費":["国債費"],"概算要求":["要望額","概算要求額"],"要望額":["概算要求"],"税収":["租税及印紙収入","租税収入"],"租税収入":["税収"],"社会保障":["社会保障関係費"],"防衛費":["防衛関係費"],"公共事業":["公共事業関係費"],"地方交付税":["交付税","地方交付税交付金"],"決算":["歳入歳出決算"],"補正予算":["補正後"],"当初予算":["当初"],"債務残高":["国債残高","長期債務残高"],"財政投融資":["財投"],"国有財産":["国有資産"],"為替介入":["外国為替平衡操作"],"外貨準備":["外貨準備高"],"国際収支":["経常収支"],"貿易収支":["貿易・サービス収支"],"年金":["公的年金"],"医療費":["医療給付費"]};
+// UI strings come from i18n.json (single source). In the built site the
+// main script exposes window.MOF_I18N (live language switching); the
+// embedded FEAT_I18N dict below is the standalone fallback, regenerated
+// from i18n.json by sync_features_i18n.py -- do not edit it by hand.
+const FEAT_I18N = /*FEAT-I18N-BEGIN*/{"ja":{"h1":"財務省データ検索","feat_share":"共有リンクをコピー","feat_embed":"埋め込みコードをコピー","feat_cite":"引用をコピー","feat_rss":"保存検索RSSをダウンロード","feat_copy_prompt":"コピーしてください","feat_citation":"{title}「{query}」 {url} （出典: 財務省、アクセス日 {date}）","feat_rss_title":"保存検索: {query}","feat_rss_desc":"日次差分は api/feed.xml を購読し、キーワードで絞り込んでください","feat_rss_default_query":"財務省","feat_synonyms_label":"同義語・関連語で検索: ","feat_facet":"カタログ一致の内訳（{n}件） ホスト: {hosts}　種別: {types}　更新年: {years}","feat_match_reason":"一致理由: {reasons}　※本文抜粋は容量制約のため未提供（原典PDFで確認）","feat_match_title":"タイトルに「{term}」","feat_match_meta":"分類・URLに「{term}」","feat_match_body":"本文に「{term}」の構成文字（隣接は未保証）","feat_match_sep":"、","feat_api_label":"機械可読データ: ","feat_api_series":"系列API","feat_api_codebook":"コードブック","feat_api_manifest":"マニフェスト・一括DL","feat_api_delta":"日次差分","feat_api_feed":"新着RSS","feat_api_history":"改定・削除履歴","feat_api_trace":"編成過程トレース","feat_api_rs":"事業・支出先リンク","feat_citation_hit":"{title} {url} （出典: 財務省、アクセス日 {date}）"},"en":{"h1":"Japan Ministry of Finance Data Search","feat_share":"Copy share link","feat_embed":"Copy embed code","feat_cite":"Copy citation","feat_rss":"Download saved-search RSS","feat_copy_prompt":"Please copy this","feat_citation":"{title} \"{query}\" {url} (Source: Ministry of Finance, Japan; accessed {date})","feat_rss_title":"Saved search: {query}","feat_rss_desc":"Subscribe to api/feed.xml for daily changes and filter by keyword","feat_rss_default_query":"Ministry of Finance","feat_synonyms_label":"Search with synonyms / related terms: ","feat_facet":"Catalogue matches breakdown ({n}) Host: {hosts} Type: {types} Year updated: {years}","feat_match_reason":"Match reason: {reasons} *No body excerpt is provided due to size constraints (see the original PDF)","feat_match_title":"\"{term}\" in title","feat_match_meta":"\"{term}\" in category/URL","feat_match_body":"Characters of \"{term}\" in body (adjacency not guaranteed)","feat_match_sep":", ","feat_api_label":"Machine-readable data: ","feat_api_series":"Series API","feat_api_codebook":"Codebook","feat_api_manifest":"Manifest / bulk download","feat_api_delta":"Daily delta","feat_api_feed":"New-items RSS","feat_api_history":"Revision / deletion history","feat_api_trace":"Budget compilation trace","feat_api_rs":"Program / payee links","feat_citation_hit":"{title} {url} (Source: Ministry of Finance, Japan; accessed {date})"},"zh":{"h1":"日本财务省数据检索","feat_share":"复制分享链接","feat_embed":"复制嵌入代码","feat_cite":"复制引用","feat_rss":"下载已保存搜索的RSS","feat_copy_prompt":"请复制","feat_citation":"{title}“{query}” {url}（出处：日本财务省，访问日期 {date}）","feat_rss_title":"已保存搜索：{query}","feat_rss_desc":"请订阅 api/feed.xml 获取每日变更，并按关键词筛选","feat_rss_default_query":"财务省","feat_synonyms_label":"用同义词·相关词搜索：","feat_facet":"目录匹配明细（{n}件） 主机：{hosts} 类别：{types} 更新年份：{years}","feat_match_reason":"匹配原因：{reasons} ※因容量限制不提供正文摘录（请查看原版PDF）","feat_match_title":"标题中有“{term}”","feat_match_meta":"分类·URL中有“{term}”","feat_match_body":"正文中有“{term}”的构成文字（不保证相邻）","feat_match_sep":"，","feat_api_label":"机器可读数据：","feat_api_series":"数据系列API","feat_api_codebook":"代码手册","feat_api_manifest":"清单·批量下载","feat_api_delta":"每日差异","feat_api_feed":"最新RSS","feat_api_history":"修订·删除历史","feat_api_trace":"编制过程追踪","feat_api_rs":"事业·支出对象链接","feat_citation_hit":"{title} {url}（出处：日本财务省，访问日期 {date}）"},"es":{"h1":"Búsqueda de datos del Ministerio de Finanzas de Japón","feat_share":"Copiar enlace para compartir","feat_embed":"Copiar código de inserción","feat_cite":"Copiar cita","feat_rss":"Descargar RSS de la búsqueda guardada","feat_copy_prompt":"Copie esto, por favor","feat_citation":"{title} «{query}» {url} (Fuente: Ministerio de Finanzas de Japón; acceso el {date})","feat_rss_title":"Búsqueda guardada: {query}","feat_rss_desc":"Suscríbase a api/feed.xml para los cambios diarios y filtre por palabra clave","feat_rss_default_query":"Ministerio de Finanzas","feat_synonyms_label":"Buscar con sinónimos / términos relacionados: ","feat_facet":"Desglose de coincidencias en el catálogo ({n}) Host: {hosts} Tipo: {types} Año de actualización: {years}","feat_match_reason":"Motivo de coincidencia: {reasons} *No se ofrece extracto del texto por limitaciones de tamaño (consulte el PDF original)","feat_match_title":"«{term}» en el título","feat_match_meta":"«{term}» en la categoría/URL","feat_match_body":"Caracteres de «{term}» en el texto (adyacencia no garantizada)","feat_match_sep":", ","feat_api_label":"Datos legibles por máquina: ","feat_api_series":"API de series","feat_api_codebook":"Libro de códigos","feat_api_manifest":"Manifiesto / descarga masiva","feat_api_delta":"Diferencias diarias","feat_api_feed":"RSS de novedades","feat_api_history":"Historial de revisiones y eliminaciones","feat_api_trace":"Trazabilidad del proceso de elaboración presupuestaria","feat_api_rs":"Enlaces a programas y destinatarios del gasto","feat_citation_hit":"{title} {url} (Fuente: Ministerio de Finanzas de Japón; acceso el {date})"},"ru":{"h1":"Поиск данных Министерства финансов Японии","feat_share":"Копировать ссылку для обмена","feat_embed":"Копировать код встраивания","feat_cite":"Копировать цитату","feat_rss":"Скачать RSS сохранённого поиска","feat_copy_prompt":"Скопируйте это","feat_citation":"{title} «{query}» {url} (Источник: Министерство финансов Японии; дата обращения: {date})","feat_rss_title":"Сохранённый поиск: {query}","feat_rss_desc":"Подпишитесь на api/feed.xml для ежедневных изменений и фильтруйте по ключевому слову","feat_rss_default_query":"Министерство финансов","feat_synonyms_label":"Поиск по синонимам / связанным терминам: ","feat_facet":"Разбивка совпадений в каталоге ({n}) Хост: {hosts} Тип: {types} Год обновления: {years}","feat_match_reason":"Причина совпадения: {reasons} *Фрагмент текста не предоставляется из-за ограничений объёма (см. исходный PDF)","feat_match_title":"«{term}» в заголовке","feat_match_meta":"«{term}» в категории/URL","feat_match_body":"Символы «{term}» в тексте (смежность не гарантируется)","feat_match_sep":", ","feat_api_label":"Машиночитаемые данные: ","feat_api_series":"API серий","feat_api_codebook":"Кодовая книга","feat_api_manifest":"Манифест / массовая загрузка","feat_api_delta":"Ежедневные изменения","feat_api_feed":"RSS новинок","feat_api_history":"История изменений и удалений","feat_api_trace":"Трассировка процесса составления бюджета","feat_api_rs":"Ссылки на программы и получателей расходов","feat_citation_hit":"{title} {url} (Источник: Министерство финансов Японии; дата обращения: {date})"},"fr":{"h1":"Recherche de données du ministère des Finances du Japon","feat_share":"Copier le lien de partage","feat_embed":"Copier le code d'intégration","feat_cite":"Copier la citation","feat_rss":"Télécharger le flux RSS de la recherche enregistrée","feat_copy_prompt":"Veuillez copier ceci","feat_citation":"{title} « {query} » {url} (Source : ministère des Finances du Japon ; consulté le {date})","feat_rss_title":"Recherche enregistrée : {query}","feat_rss_desc":"Abonnez-vous à api/feed.xml pour les changements quotidiens et filtrez par mot-clé","feat_rss_default_query":"ministère des Finances","feat_synonyms_label":"Rechercher avec des synonymes / termes associés : ","feat_facet":"Détail des correspondances du catalogue ({n}) Hôte : {hosts} Type : {types} Année de mise à jour : {years}","feat_match_reason":"Raison de la correspondance : {reasons} *Aucun extrait du texte n'est fourni en raison de contraintes de taille (voir le PDF original)","feat_match_title":"« {term} » dans le titre","feat_match_meta":"« {term} » dans la catégorie/URL","feat_match_body":"Caractères de « {term} » dans le texte (adjacence non garantie)","feat_match_sep":", ","feat_api_label":"Données lisibles par machine : ","feat_api_series":"API des séries","feat_api_codebook":"Livre de codes","feat_api_manifest":"Manifeste / téléchargement en masse","feat_api_delta":"Différences quotidiennes","feat_api_feed":"Flux RSS des nouveautés","feat_api_history":"Historique des révisions et suppressions","feat_api_trace":"Traçabilité du processus d'élaboration budgétaire","feat_api_rs":"Liens programmes / bénéficiaires des dépenses","feat_citation_hit":"{title} {url} (Source : ministère des Finances du Japon ; consulté le {date})"},"de":{"h1":"Datensuche des japanischen Finanzministeriums","feat_share":"Link zum Teilen kopieren","feat_embed":"Einbettungscode kopieren","feat_cite":"Zitat kopieren","feat_rss":"RSS der gespeicherten Suche herunterladen","feat_copy_prompt":"Bitte kopieren","feat_citation":"{title} „{query}“ {url} (Quelle: Japanisches Finanzministerium; Zugriff am {date})","feat_rss_title":"Gespeicherte Suche: {query}","feat_rss_desc":"Abonnieren Sie api/feed.xml für tägliche Änderungen und filtern Sie nach Stichwort","feat_rss_default_query":"Finanzministerium","feat_synonyms_label":"Mit Synonymen / verwandten Begriffen suchen: ","feat_facet":"Aufschlüsselung der Katalogtreffer ({n}) Host: {hosts} Typ: {types} Aktualisierungsjahr: {years}","feat_match_reason":"Treffergrund: {reasons} *Wegen Größenbeschränkungen wird kein Textauszug bereitgestellt (siehe Original-PDF)","feat_match_title":"„{term}“ im Titel","feat_match_meta":"„{term}“ in Kategorie/URL","feat_match_body":"Zeichen von „{term}“ im Text (Nachbarschaft nicht garantiert)","feat_match_sep":", ","feat_api_label":"Maschinenlesbare Daten: ","feat_api_series":"Serien-API","feat_api_codebook":"Codebuch","feat_api_manifest":"Manifest / Massendownload","feat_api_delta":"Tägliche Änderungen","feat_api_feed":"RSS neuer Einträge","feat_api_history":"Revisions- und Löschverlauf","feat_api_trace":"Nachverfolgung der Haushaltsaufstellung","feat_api_rs":"Links zu Programmen / Zahlungsempfängern","feat_citation_hit":"{title} {url} (Quelle: Japanisches Finanzministerium; Zugriff am {date})"},"it":{"h1":"Ricerca dati del Ministero delle Finanze del Giappone","feat_share":"Copia link di condivisione","feat_embed":"Copia codice di incorporamento","feat_cite":"Copia citazione","feat_rss":"Scarica RSS della ricerca salvata","feat_copy_prompt":"Copiare questo","feat_citation":"{title} «{query}» {url} (Fonte: Ministero delle Finanze del Giappone; accesso il {date})","feat_rss_title":"Ricerca salvata: {query}","feat_rss_desc":"Iscriversi a api/feed.xml per le modifiche giornaliere e filtrare per parola chiave","feat_rss_default_query":"Ministero delle Finanze","feat_synonyms_label":"Cerca con sinonimi / termini correlati: ","feat_facet":"Dettaglio delle corrispondenze nel catalogo ({n}) Host: {hosts} Tipo: {types} Anno di aggiornamento: {years}","feat_match_reason":"Motivo della corrispondenza: {reasons} *Nessun estratto del testo è fornito per limiti di dimensione (vedere il PDF originale)","feat_match_title":"«{term}» nel titolo","feat_match_meta":"«{term}» nella categoria/URL","feat_match_body":"Caratteri di «{term}» nel testo (adiacenza non garantita)","feat_match_sep":", ","feat_api_label":"Dati leggibili da macchina: ","feat_api_series":"API delle serie","feat_api_codebook":"Codebook","feat_api_manifest":"Manifesto / download in blocco","feat_api_delta":"Variazioni giornaliere","feat_api_feed":"RSS delle novità","feat_api_history":"Cronologia di revisioni ed eliminazioni","feat_api_trace":"Tracciamento del processo di formazione del bilancio","feat_api_rs":"Link a programmi / beneficiari della spesa","feat_citation_hit":"{title} {url} (Fonte: Ministero delle Finanze del Giappone; accesso il {date})"},"id":{"h1":"Pencarian Data Kementerian Keuangan Jepang","feat_share":"Salin tautan berbagi","feat_embed":"Salin kode sematan","feat_cite":"Salin kutipan","feat_rss":"Unduh RSS pencarian tersimpan","feat_copy_prompt":"Silakan salin","feat_citation":"{title} \"{query}\" {url} (Sumber: Kementerian Keuangan Jepang; diakses {date})","feat_rss_title":"Pencarian tersimpan: {query}","feat_rss_desc":"Berlangganan api/feed.xml untuk perubahan harian dan saring berdasarkan kata kunci","feat_rss_default_query":"Kementerian Keuangan","feat_synonyms_label":"Cari dengan sinonim / istilah terkait: ","feat_facet":"Rincian kecocokan katalog ({n}) Host: {hosts} Jenis: {types} Tahun pembaruan: {years}","feat_match_reason":"Alasan kecocokan: {reasons} *Kutipan isi tidak disediakan karena keterbatasan ukuran (lihat PDF asli)","feat_match_title":"\"{term}\" di judul","feat_match_meta":"\"{term}\" di kategori/URL","feat_match_body":"Karakter \"{term}\" di isi (kedekatan tidak dijamin)","feat_match_sep":", ","feat_api_label":"Data yang dapat dibaca mesin: ","feat_api_series":"API seri","feat_api_codebook":"Buku kode","feat_api_manifest":"Manifes / unduhan massal","feat_api_delta":"Perubahan harian","feat_api_feed":"RSS item baru","feat_api_history":"Riwayat revisi / penghapusan","feat_api_trace":"Jejak proses penyusunan anggaran","feat_api_rs":"Tautan program / penerima belanja","feat_citation_hit":"{title} {url} (Sumber: Kementerian Keuangan Jepang; diakses {date})"},"ar":{"h1":"بحث بيانات وزارة المالية اليابانية","feat_share":"نسخ رابط المشاركة","feat_embed":"نسخ كود التضمين","feat_cite":"نسخ الاقتباس","feat_rss":"تنزيل RSS للبحث المحفوظ","feat_copy_prompt":"يرجى النسخ","feat_citation":"{title} «{query}» {url} (المصدر: وزارة المالية اليابانية؛ تاريخ الاطلاع {date})","feat_rss_title":"البحث المحفوظ: {query}","feat_rss_desc":"اشترك في api/feed.xml للتغييرات اليومية وقم بالتصفية حسب الكلمة المفتاحية","feat_rss_default_query":"وزارة المالية","feat_synonyms_label":"البحث بالمرادفات / المصطلحات ذات الصلة: ","feat_facet":"تفصيل مطابقات الكتالوج ({n}) المضيف: {hosts} النوع: {types} سنة التحديث: {years}","feat_match_reason":"سبب المطابقة: {reasons} *لا يُقدَّم مقتطف من النص بسبب قيود الحجم (راجع ملف PDF الأصلي)","feat_match_title":"«{term}» في العنوان","feat_match_meta":"«{term}» في التصنيف/URL","feat_match_body":"أحرف «{term}» في النص (التجاور غير مضمون)","feat_match_sep":"، ","feat_api_label":"بيانات قابلة للقراءة آليًا: ","feat_api_series":"واجهة API للسلاسل","feat_api_codebook":"كتاب الرموز","feat_api_manifest":"البيان / التنزيل الجماعي","feat_api_delta":"التغييرات اليومية","feat_api_feed":"RSS للعناصر الجديدة","feat_api_history":"سجل التعديلات والحذف","feat_api_trace":"تتبع عملية إعداد الميزانية","feat_api_rs":"روابط البرامج / الجهات المستفيدة من الإنفاق","feat_citation_hit":"{title} {url} (المصدر: وزارة المالية اليابانية؛ تاريخ الاطلاع {date})"},"pt":{"h1":"Busca de dados do Ministério das Finanças do Japão","feat_share":"Copiar link de compartilhamento","feat_embed":"Copiar código de incorporação","feat_cite":"Copiar citação","feat_rss":"Baixar RSS da busca salva","feat_copy_prompt":"Copie isto, por favor","feat_citation":"{title} \"{query}\" {url} (Fonte: Ministério das Finanças do Japão; acesso em {date})","feat_rss_title":"Busca salva: {query}","feat_rss_desc":"Assine api/feed.xml para alterações diárias e filtre por palavra-chave","feat_rss_default_query":"Ministério das Finanças","feat_synonyms_label":"Buscar com sinônimos / termos relacionados: ","feat_facet":"Detalhamento das correspondências do catálogo ({n}) Host: {hosts} Tipo: {types} Ano de atualização: {years}","feat_match_reason":"Motivo da correspondência: {reasons} *Nenhum trecho do texto é fornecido devido a restrições de tamanho (veja o PDF original)","feat_match_title":"\"{term}\" no título","feat_match_meta":"\"{term}\" na categoria/URL","feat_match_body":"Caracteres de \"{term}\" no texto (adjacência não garantida)","feat_match_sep":", ","feat_api_label":"Dados legíveis por máquina: ","feat_api_series":"API de séries","feat_api_codebook":"Livro de códigos","feat_api_manifest":"Manifesto / download em massa","feat_api_delta":"Alterações diárias","feat_api_feed":"RSS de novidades","feat_api_history":"Histórico de revisões e exclusões","feat_api_trace":"Rastreamento do processo de elaboração orçamentária","feat_api_rs":"Links de programas / destinatários da despesa","feat_citation_hit":"{title} {url} (Fonte: Ministério das Finanças do Japão; acesso em {date})"},"hi":{"h1":"जापान वित्त मंत्रालय डेटा खोज","feat_share":"साझा लिंक कॉपी करें","feat_embed":"एम्बेड कोड कॉपी करें","feat_cite":"उद्धरण कॉपी करें","feat_rss":"सहेजी गई खोज का RSS डाउनलोड करें","feat_copy_prompt":"कृपया कॉपी करें","feat_citation":"{title} “{query}” {url} (स्रोत: जापान वित्त मंत्रालय; पहुँच तिथि {date})","feat_rss_title":"सहेजी गई खोज: {query}","feat_rss_desc":"दैनिक परिवर्तनों के लिए api/feed.xml की सदस्यता लें और कीवर्ड से छाँटें","feat_rss_default_query":"वित्त मंत्रालय","feat_synonyms_label":"पर्यायवाची / संबंधित शब्दों से खोजें: ","feat_facet":"कैटलॉग मिलान विवरण ({n}) होस्ट: {hosts} प्रकार: {types} अद्यतन वर्ष: {years}","feat_match_reason":"मिलान का कारण: {reasons} *आकार सीमा के कारण मुख्य पाठ का अंश नहीं दिया गया है (मूल PDF देखें)","feat_match_title":"शीर्षक में “{term}”","feat_match_meta":"श्रेणी/URL में “{term}”","feat_match_body":"मुख्य पाठ में “{term}” के अक्षर (समीपता की गारंटी नहीं)","feat_match_sep":", ","feat_api_label":"मशीन-पठनीय डेटा: ","feat_api_series":"श्रृंखला API","feat_api_codebook":"कोडबुक","feat_api_manifest":"मैनिफ़ेस्ट / थोक डाउनलोड","feat_api_delta":"दैनिक परिवर्तन","feat_api_feed":"नए आइटम RSS","feat_api_history":"संशोधन / विलोपन इतिहास","feat_api_trace":"बजट निर्माण प्रक्रिया ट्रेस","feat_api_rs":"कार्यक्रम / व्यय प्राप्तकर्ता लिंक","feat_citation_hit":"{title} {url} (स्रोत: जापान वित्त मंत्रालय; पहुँच तिथि {date})"},"ko":{"h1":"일본 재무성 데이터 검색","feat_share":"공유 링크 복사","feat_embed":"삽입 코드 복사","feat_cite":"인용 복사","feat_rss":"저장한 검색 RSS 다운로드","feat_copy_prompt":"복사해 주세요","feat_citation":"{title} 「{query}」 {url} (출처: 일본 재무성, 접속일 {date})","feat_rss_title":"저장한 검색: {query}","feat_rss_desc":"일일 변경 사항은 api/feed.xml을 구독하고 키워드로 좁혀 주세요","feat_rss_default_query":"재무성","feat_synonyms_label":"동의어·관련어로 검색: ","feat_facet":"카탈로그 일치 내역({n}건) 호스트: {hosts} 종별: {types} 갱신 연도: {years}","feat_match_reason":"일치 이유: {reasons} ※용량 제약으로 본문 발췌는 제공하지 않습니다(원본 PDF 확인)","feat_match_title":"제목에 「{term}」","feat_match_meta":"분류·URL에 「{term}」","feat_match_body":"본문에 「{term}」의 구성 문자(인접 보장 없음)","feat_match_sep":", ","feat_api_label":"기계 판독 가능 데이터: ","feat_api_series":"계열 API","feat_api_codebook":"코드북","feat_api_manifest":"매니페스트·일괄 다운로드","feat_api_delta":"일일 변경분","feat_api_feed":"새 항목 RSS","feat_api_history":"개정·삭제 이력","feat_api_trace":"예산 편성 과정 추적","feat_api_rs":"사업·지출처 링크","feat_citation_hit":"{title} {url} (출처: 일본 재무성, 접속일 {date})"},"th":{"h1":"ค้นหาข้อมูลกระทรวงการคลังญี่ปุ่น","feat_share":"คัดลอกลิงก์แชร์","feat_embed":"คัดลอกโค้ดฝัง","feat_cite":"คัดลอกการอ้างอิง","feat_rss":"ดาวน์โหลด RSS การค้นหาที่บันทึกไว้","feat_copy_prompt":"กรุณาคัดลอก","feat_citation":"{title} “{query}” {url} (ที่มา: กระทรวงการคลังญี่ปุ่น เข้าถึงเมื่อ {date})","feat_rss_title":"การค้นหาที่บันทึกไว้: {query}","feat_rss_desc":"สมัครรับ api/feed.xml สำหรับการเปลี่ยนแปลงรายวันและกรองด้วยคำค้น","feat_rss_default_query":"กระทรวงการคลัง","feat_synonyms_label":"ค้นหาด้วยคำพ้องความหมาย / คำที่เกี่ยวข้อง: ","feat_facet":"รายละเอียดผลที่ตรงกับแคตตาล็อก ({n} รายการ) โฮสต์: {hosts} ประเภท: {types} ปีที่อัปเดต: {years}","feat_match_reason":"เหตุผลที่ตรงกัน: {reasons} *ไม่มีข้อความตัดตอนจากเนื้อหาเนื่องจากข้อจำกัดด้านขนาด (ดู PDF ต้นฉบับ)","feat_match_title":"“{term}” ในชื่อเรื่อง","feat_match_meta":"“{term}” ในหมวดหมู่/URL","feat_match_body":"ตัวอักษรของ “{term}” ในเนื้อหา (ไม่รับประกันว่าอยู่ติดกัน)","feat_match_sep":", ","feat_api_label":"ข้อมูลที่เครื่องอ่านได้: ","feat_api_series":"API ชุดข้อมูล","feat_api_codebook":"สมุดรหัส","feat_api_manifest":"รายการไฟล์ / ดาวน์โหลดทั้งหมด","feat_api_delta":"การเปลี่ยนแปลงรายวัน","feat_api_feed":"RSS รายการใหม่","feat_api_history":"ประวัติการแก้ไข / การลบ","feat_api_trace":"การติดตามกระบวนการจัดทำงบประมาณ","feat_api_rs":"ลิงก์โครงการ / ผู้รับเงิน","feat_citation_hit":"{title} {url} (ที่มา: กระทรวงการคลังญี่ปุ่น เข้าถึงเมื่อ {date})"},"he":{"h1":"חיפוש נתוני משרד האוצר של יפן","feat_share":"העתקת קישור שיתוף","feat_embed":"העתקת קוד הטמעה","feat_cite":"העתקת ציטוט","feat_rss":"הורדת RSS של החיפוש השמור","feat_copy_prompt":"נא להעתיק","feat_citation":"{title} \"{query}\" {url} (מקור: משרד האוצר של יפן; נצפה ב-{date})","feat_rss_title":"חיפוש שמור: {query}","feat_rss_desc":"הירשמו ל-api/feed.xml לשינויים יומיים וסננו לפי מילת מפתח","feat_rss_default_query":"משרד האוצר","feat_synonyms_label":"חיפוש במילים נרדפות / מונחים קשורים: ","feat_facet":"פירוט התאמות הקטלוג ({n}) מארח: {hosts} סוג: {types} שנת עדכון: {years}","feat_match_reason":"סיבת ההתאמה: {reasons} *לא מסופק קטע מהטקסט בשל מגבלות גודל (ראו את ה-PDF המקורי)","feat_match_title":"\"{term}\" בכותרת","feat_match_meta":"\"{term}\" בקטגוריה/URL","feat_match_body":"תווי \"{term}\" בטקסט (הסמיכות אינה מובטחת)","feat_match_sep":", ","feat_api_label":"נתונים קריאים למכונה: ","feat_api_series":"API של סדרות","feat_api_codebook":"ספר קודים","feat_api_manifest":"מניפסט / הורדה מרוכזת","feat_api_delta":"שינויים יומיים","feat_api_feed":"RSS של פריטים חדשים","feat_api_history":"היסטוריית תיקונים ומחיקות","feat_api_trace":"מעקב אחר תהליך הכנת התקציב","feat_api_rs":"קישורי תוכניות / מקבלי תשלום","feat_citation_hit":"{title} {url} (מקור: משרד האוצר של יפן; נצפה ב-{date})"}}/*FEAT-I18N-END*/;
+function featLang(){
+ try{
+  const q=new URLSearchParams(location.search).get("lang");
+  if(FEAT_I18N[q])return q;
+  const saved=localStorage.getItem("mof-lang");
+  if(FEAT_I18N[saved])return saved;
+ }catch(e){/* file:// or test harness */}
+ return "ja";
+}
+function ft(key,vars){
+ if(window.MOF_I18N&&window.MOF_I18N.t)return window.MOF_I18N.t(key,vars);
+ const lang=featLang();
+ let str=(FEAT_I18N[lang]&&FEAT_I18N[lang][key])||(FEAT_I18N.ja&&FEAT_I18N.ja[key])||key;
+ if(vars)for(const k in vars)str=str.split("{"+k+"}").join(vars[k]);
+ return str;
+}
 const $id=id=>document.getElementById(id);
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
+function relabel(){
+ document.querySelectorAll("#feat-box [data-feat-i18n]").forEach(e=>{
+  e.textContent=ft(e.getAttribute("data-feat-i18n"));});
+}
 // --- panel injected into search tab ---
 function init(){
  const panel=$id("panel-search"); if(!panel||$id("feat-box"))return;
  const box=el("div",null,"g-card"); box.id="feat-box";
  box.innerHTML='<div id="syn-box" class="note"></div><div id="facet-box" class="note"></div>'+
  '<div class="note" style="margin-top:.5em">'+
- '<button id="feat-share">共有リンクをコピー</button> <button id="feat-embed">埋め込みコードをコピー</button> '+
- '<button id="feat-cite">引用をコピー</button> <button id="feat-rss">保存検索RSSをダウンロード</button></div>'+
- '<p class="note">機械可読データ: <a href="api/series.json">系列API</a> / <a href="api/codebook.md">コードブック</a> / '+
- '<a href="api/manifest.json">マニフェスト・一括DL</a> / <a href="api/delta-latest.json">日次差分</a> / '+
- '<a href="api/feed.xml">新着RSS</a> / <a href="api/history.json">改定・削除履歴</a> / '+
- '<a href="trace.json.gz.b64">編成過程トレース</a> / <a href="rs_links.json">事業・支出先リンク</a></p>';
+ '<button id="feat-share" data-feat-i18n="feat_share">共有リンクをコピー</button> <button id="feat-embed" data-feat-i18n="feat_embed">埋め込みコードをコピー</button> '+
+ '<button id="feat-cite" data-feat-i18n="feat_cite">引用をコピー</button> <button id="feat-rss" data-feat-i18n="feat_rss">保存検索RSSをダウンロード</button></div>'+
+ '<p class="note"><span data-feat-i18n="feat_api_label">機械可読データ: </span><a href="api/series.json" data-feat-i18n="feat_api_series">系列API</a> / <a href="api/codebook.md" data-feat-i18n="feat_api_codebook">コードブック</a> / '+
+ '<a href="api/manifest.json" data-feat-i18n="feat_api_manifest">マニフェスト・一括DL</a> / <a href="api/delta-latest.json" data-feat-i18n="feat_api_delta">日次差分</a> / '+
+ '<a href="api/feed.xml" data-feat-i18n="feat_api_feed">新着RSS</a> / <a href="api/history.json" data-feat-i18n="feat_api_history">改定・削除履歴</a> / '+
+ '<a href="trace.json.gz.b64" data-feat-i18n="feat_api_trace">編成過程トレース</a> / <a href="rs_links.json" data-feat-i18n="feat_api_rs">事業・支出先リンク</a></p>';
  panel.appendChild(box);
- const copy=async txt=>{try{await navigator.clipboard.writeText(txt);}catch(e){prompt("コピーしてください",txt);}};
+ relabel();
+ const copy=async txt=>{try{await navigator.clipboard.writeText(txt);}catch(e){prompt(ft("feat_copy_prompt"),txt);}};
+ const today=()=>new Date().toISOString().slice(0,10);
  $id("feat-share").onclick=()=>{saveURL();copy(location.href);};
  $id("feat-embed").onclick=()=>{saveURL();copy('<iframe src="'+location.href+'" width="100%" height="600" loading="lazy"></iframe>');};
- $id("feat-cite").onclick=()=>copy("財務省データ検索「"+($id("sq").value||"")+"」 "+location.href+" （出典: 財務省、アクセス日 "+new Date().toISOString().slice(0,10)+"）");
+ $id("feat-cite").onclick=()=>copy(ft("feat_citation",{title:ft("h1"),query:$id("sq").value||"",url:location.href,date:today()}));
  $id("feat-rss").onclick=()=>{
-   const q=$id("sq").value||"財務省";
-   const rss='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>保存検索: '+q+'</title><link>'+location.href.split("?")[0]+"?q="+encodeURIComponent(q)+'</link><description>日次差分は api/feed.xml を購読し、キーワードで絞り込んでください</description></channel></rss>';
+   const q=$id("sq").value||ft("feat_rss_default_query");
+   const rss='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>'+ft("feat_rss_title",{query:q})+'</title><link>'+location.href.split("?")[0]+"?q="+encodeURIComponent(q)+'</link><description>'+ft("feat_rss_desc")+'</description></channel></rss>';
    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rss],{type:"application/rss+xml"}));a.download="saved-search.xml";a.click();};
+ const langSel=$id("lang-select");
+ if(langSel)langSel.addEventListener("change",()=>{
+   relabel(); showSynonyms(); showFacets();
+   document.querySelectorAll("#search-results .match-reason,#search-results .cite-btn")
+     .forEach(e=>e.remove());
+   matchReasons();
+ });
  restoreURL();
 }
 function expansions(q){const out=[];for(const k in SYN)if(q.includes(k))for(const s of SYN[k])if(!out.includes(s))out.push(s);return out;}
 function showSynonyms(){
  const q=$id("sq").value, ex=expansions(q), b=$id("syn-box"); if(!b)return;
  b.innerHTML=""; if(!ex.length)return;
- b.appendChild(el("span","同義語・関連語で検索: "));
+ b.appendChild(el("span",ft("feat_synonyms_label")));
  for(const s of ex){const btn=el("button",s);btn.style.marginRight=".3em";
   btn.onclick=()=>{$id("sq").value=s;$id("ssearch").click();};b.appendChild(btn);}
 }
@@ -3862,7 +4021,7 @@ function showFacets(){
  for(const d of hits){byHost[d.h]=(byHost[d.h]||0)+1;byTy[d.ty]=(byTy[d.ty]||0)+1;
   const y=(d.lm||"").slice(0,4); if(y)byYear[y]=(byYear[y]||0)+1;}
  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+": "+v).join(" / ");
- b.textContent="カタログ一致の内訳（"+hits.length+"件） ホスト: "+top(byHost)+"　種別: "+top(byTy)+"　更新年: "+top(byYear);
+ b.textContent=ft("feat_facet",{n:hits.length,hosts:top(byHost),types:top(byTy),years:top(byYear)});
 }
 function matchReasons(){
  const q=$id("sq").value.trim(); if(!q)return;
@@ -3872,14 +4031,14 @@ function matchReasons(){
   const title=(h.querySelector("a")||{}).textContent||"";
   const meta=(h.querySelector(".meta")||{}).textContent||"";
   const reasons=[];
-  for(const t of terms){if(title.includes(t))reasons.push("タイトルに「"+t+"」");
-   else if(meta.includes(t))reasons.push("分類・URLに「"+t+"」");
-   else reasons.push("本文に「"+t+"」の構成文字（隣接は未保証）");}
-  const d=el("div","一致理由: "+reasons.join("、")+"　※本文抜粋は容量制約のため未提供（原典PDFで確認）","note match-reason");
+  for(const t of terms){if(title.includes(t))reasons.push(ft("feat_match_title",{term:t}));
+   else if(meta.includes(t))reasons.push(ft("feat_match_meta",{term:t}));
+   else reasons.push(ft("feat_match_body",{term:t}));}
+  const d=el("div",ft("feat_match_reason",{reasons:reasons.join(ft("feat_match_sep"))}),"note match-reason");
   h.appendChild(d);
   const a=h.querySelector("a");
-  if(a&&!h.querySelector(".cite-btn")){const btn=el("button","引用コピー","cite-btn");
-   btn.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(title+" "+a.href+" （出典: 財務省、アクセス日 "+new Date().toISOString().slice(0,10)+"）");
+  if(a&&!h.querySelector(".cite-btn")){const btn=el("button",ft("feat_cite"),"cite-btn");
+   btn.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(ft("feat_citation_hit",{title:title,url:a.href,date:new Date().toISOString().slice(0,10)}));
    h.appendChild(btn);}
  });
 }

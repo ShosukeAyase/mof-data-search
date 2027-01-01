@@ -578,9 +578,9 @@ GOOGLE_BODY = r"""<body>
         <h1 data-i18n="h1">財務省データ検索</h1>
       </div>
       <div class="langbar">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークモード切替">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト／ダークモード切替" data-i18n-aria="theme_toggle_aria">
           <span id="theme-icon" aria-hidden="true">🌙</span>
-          <span id="theme-label">ダーク</span>
+          <span id="theme-label" data-i18n="theme_dark">ダーク</span>
         </button>
         <label for="lang-select" data-i18n="language">言語</label>
         <select id="lang-select"></select>
@@ -715,16 +715,16 @@ GOOGLE_BODY = r"""<body>
       <div class="g-card">
         <div class="controls">
           <div class="field"><span data-i18n="km_file_label">歳入・歳出のどちらを見ますか</span><select id="km-file"><option value="__primary__" data-i18n="km_file_primary">歳出のみ（使い道の内訳）</option><option value="DL11001a.csv" data-i18n="km_file_revenue">歳入のみ（収入の内訳）</option><option value="" data-i18n="km_file_all">歳入・歳出の両方</option></select></div>
-          <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="" data-i18n="all">すべて</option></select></div>
           <div class="field"><span data-i18n="km_org_type_label">本省の部局か、外局か</span><select id="km-org-type">
-            <option value="">すべて</option>
-            <option value="内部部局">内部部局</option>
-            <option value="内部部局・官房">内部部局・官房</option>
-            <option value="外局">外局</option>
-            <option value="特別の機関">特別の機関</option>
-            <option value="その他">その他</option>
+            <option value="" data-i18n="all">すべて</option>
+            <option value="内部部局" data-i18n="km_org_internal">内部部局</option>
+            <option value="内部部局・官房" data-i18n="km_org_internal_secretariat">内部部局・官房</option>
+            <option value="外局" data-i18n="km_org_external">外局</option>
+            <option value="特別の機関" data-i18n="km_org_special">特別の機関</option>
+            <option value="その他" data-i18n="km_org_other">その他</option>
           </select></div>
-          <div class="field"><span data-i18n="km_org_label">部局・外局名（例：国税庁、金融庁）</span><select id="km-org"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_org_label">部局・外局名（例：国税庁、金融庁）</span><select id="km-org"><option value="" data-i18n="all">すべて</option></select></div>
           <div class="field"><span data-i18n="km_keyword_label">使い道の名前で検索（項・目・事業名）</span><input type="text" id="km-q" data-i18n-ph="km_keyword_ph" placeholder="例：税務、金融監督、給与"></div>
           <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="km-type">
             <option value="auto" data-i18n="type_auto">自動</option>
@@ -733,22 +733,22 @@ GOOGLE_BODY = r"""<body>
             <option value="stacked" data-i18n="type_stacked">積み上げ（構成項目）</option>
             <option value="log" data-i18n="type_log">対数折れ線</option>
           </select></div>
-          <button id="km-csv" type="button">CSVダウンロード</button>
+          <button id="km-csv" type="button" data-i18n="csv_download">CSVダウンロード</button>
         </div>
         <p class="note" data-i18n="km_note">予算書の歳出明細です。省庁（所管）→部局・外局（組織）→項→目の順に細かくなります。例えば財務省→国税庁→徴税費のように、省庁の予算が何にいくら使われるかを年度ごとに比べられます。出典：一般会計予算書（FY1971–FY2026）。</p>
         <p class="note" id="km-status" data-i18n="km_status_initial">「予算の中身の内訳」を選ぶと明細データを読み込みます。</p>
         <div class="controls" id="km-summary" style="gap:1.5em;font-size:0.9em;border-top:1px solid #eef0f3;padding-top:0.7em;margin-top:0.5em">
-          <span>一致件数: <strong id="km-count">0</strong> 件</span>
-          <span>合計要求・予算額: <strong id="km-total">0</strong> 千円</span>
+          <span><span data-i18n="km_match_count_label">一致件数: </span><strong id="km-count">0</strong> <span data-i18n="km_count_unit">件</span></span>
+          <span><span data-i18n="km_total_label">合計要求・予算額: </span><strong id="km-total">0</strong> <span data-i18n="km_unit_thousand_yen">千円</span></span>
         </div>
       </div>
 
       <div class="g-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em">
-          <strong id="km-chart-title" style="font-size:0.95em">上位12項目の年度推移</strong>
+          <strong id="km-chart-title" style="font-size:0.95em" data-i18n="km_chart_title">上位12項目の年度推移</strong>
           <span class="note" id="km-bar-legend" style="margin:0;display:none">
-            <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span>本年度額
-            <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span>前年度額
+            <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span><span data-i18n="km_legend_amount">本年度額</span>
+            <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span><span data-i18n="km_legend_prev">前年度額</span>
           </span>
         </div>
         <canvas id="km-chart" style="height:360px"></canvas>
@@ -759,16 +759,16 @@ GOOGLE_BODY = r"""<body>
           <table id="km-table">
             <thead>
               <tr>
-                <th>所管</th>
-                <th>組織</th>
-                <th>種別</th>
-                <th>項</th>
-                <th>目</th>
-                <th>目の細分・事業名</th>
-                <th class="num">本年度額（千円）</th>
-                <th class="num">前年度額（千円）</th>
-                <th class="num">増減率</th>
-                <th>出典</th>
+                <th data-i18n="km_th_agency">所管</th>
+                <th data-i18n="km_th_org">組織</th>
+                <th data-i18n="km_th_type">種別</th>
+                <th data-i18n="km_th_kou">項</th>
+                <th data-i18n="km_th_moku">目</th>
+                <th data-i18n="km_th_detail">目の細分・事業名</th>
+                <th class="num" data-i18n="km_th_amount">本年度額（千円）</th>
+                <th class="num" data-i18n="km_th_prev">前年度額（千円）</th>
+                <th class="num" data-i18n="km_th_change">増減率</th>
+                <th data-i18n="km_th_source">出典</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -963,7 +963,9 @@ def main() -> int:
     const isDark = mode === "dark";
     root.dataset.theme = isDark ? "dark" : "light";
     if (icon) icon.textContent = isDark ? "☀️" : "🌙";
-    if (label) label.textContent = isDark ? "ライト" : "ダーク";
+    const tt = (k, ja) => (window.MOF_I18N ? window.MOF_I18N.t(k) : ja);
+    if (label) label.textContent = isDark ? tt("theme_light", "ライト") : tt("theme_dark", "ダーク");
+    if (btn) btn.setAttribute("aria-label", tt("theme_toggle_aria", "ライト／ダークモード切替"));
     if (save) {
       try { localStorage.setItem("mof-theme", mode); } catch (_) {}
     }
@@ -986,6 +988,10 @@ def main() -> int:
       applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
+  const langSel = document.getElementById("lang-select");
+  if (langSel) langSel.addEventListener("change", function () {
+    applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+  });
 })();
 </script>
 <script>
@@ -999,6 +1005,31 @@ def main() -> int:
   let kmFts = null;
   let kmFiltered = [];
   let kmLoading = false;
+  let kmLoadState = "initial";  // initial | loading | loaded | error
+  let kmAgencies = [];
+  // i18n helpers: the main script exposes live t()/trLabel()/locale
+  // via window.MOF_I18N; the ja argument is only a fallback for when
+  // that script is absent (same pattern as the theme script's tt()).
+  const kmT = (key, vars, ja) => {
+    if (window.MOF_I18N && window.MOF_I18N.t)
+      return window.MOF_I18N.t(key, vars);
+    let s = ja || key;
+    if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
+  };
+  const kmTr = s => (window.MOF_I18N && window.MOF_I18N.trLabel)
+    ? window.MOF_I18N.trLabel(s) : s;
+  const kmLocale = () =>
+    (window.MOF_I18N && window.MOF_I18N.locale) || "ja-JP";
+  const kmNum = (v, opts) => v.toLocaleString(kmLocale(), opts);
+  const KM_ORG_TYPE_KEYS = {"内部部局": "km_org_internal",
+    "内部部局・官房": "km_org_internal_secretariat",
+    "外局": "km_org_external", "特別の機関": "km_org_special",
+    "その他": "km_org_other"};
+  const kmOrgTypeLabel = v => KM_ORG_TYPE_KEYS[v]
+    ? kmT(KM_ORG_TYPE_KEYS[v], null, v) : kmTr(v);
+  const kmLabelOf = r => [r.org, r.moku || r.kou || r.detail]
+    .filter(Boolean).map(kmTr).join(" / ");
 
   function toBigrams(text) {
     const s = String(text || "").toLowerCase().replace(/\s+/g, "");
@@ -1061,7 +1092,24 @@ def main() -> int:
   }
 
   function fmtNum(v) {
-    return (typeof v === "number" && isFinite(v)) ? v.toLocaleString("ja-JP") : "—";
+    return (typeof v === "number" && isFinite(v)) ? kmNum(v) : "—";
+  }
+
+  // #km-status / #km-chart-title are JS-owned once this script runs:
+  // drop data-i18n so applyI18n() on language switch cannot overwrite
+  // the loaded status / unit-suffixed title with the initial strings.
+  // The language-change handler below re-renders them instead.
+  const elKmTitle = document.getElementById("km-chart-title");
+  if (elStatus) elStatus.removeAttribute("data-i18n");
+  if (elKmTitle) elKmTitle.removeAttribute("data-i18n");
+  let kmStatusRender = () => kmT("km_status_initial", null,
+    "「予算の中身の内訳」を選ぶと明細データを読み込みます。");
+  function setKmStatus(key, vars, ja) {
+    // vars may be a function so numbers re-format in the new locale
+    // when the status is re-rendered on language switch.
+    kmStatusRender = () => kmT(key,
+      typeof vars === "function" ? vars() : vars, ja);
+    elStatus.textContent = kmStatusRender();
   }
 
   function formatSourceLink(src) {
@@ -1071,7 +1119,7 @@ def main() -> int:
     const url = parts[0];
     const member = parts[1] || "";
     if (/^https?:\/\//i.test(url)) {
-      const label = "出典（原典）";
+      const label = kmT("km_source_original", null, "出典（原典）");
       return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     }
     return esc(member || raw.split("/").pop() || raw);
@@ -1079,8 +1127,10 @@ def main() -> int:
 
   function fillSelect(sel, values) {
     const cur = sel.value;
-    sel.innerHTML = '<option value="">すべて</option>' +
-      values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    sel.innerHTML = '<option value="" data-i18n="all">' +
+      esc(kmT("all", null, "すべて")) + "</option>" +
+      values.map(v =>
+        `<option value="${esc(v)}">${esc(kmTr(v))}</option>`).join("");
     if (values.includes(cur)) sel.value = cur;
   }
 
@@ -1120,13 +1170,6 @@ def main() -> int:
       .sort((a, b) => b.amount_thousand_yen - a.amount_thousand_yen)
       .slice(0, 12);
 
-    if (!top.length) {
-      ctx.fillStyle = subColor;
-      ctx.font = "13px Inter, Noto Sans JP, sans-serif";
-      ctx.fillText("グラフに表示できる金額データがありません。", 20, 40);
-      return;
-    }
-
     // Same chart-type selector as other items （自動/折れ線/棒/積み上げ/対数）.
     // 科目別 data is multi-year (amounts[] aligned to __kmYears);
     // line/log draw one line per top item over all years, stacked stacks
@@ -1137,17 +1180,27 @@ def main() -> int:
     // unit: amounts are thousand yen; display 兆円 (>=1兆) else 億円
     const kmMaxAll = Math.max(...top.map(r=>Math.max(r.amount_thousand_yen||0, r.prev_amount_thousand_yen||0,
       ...(Array.isArray(r.amounts)?r.amounts.filter(v=>typeof v==="number"):[]))), 1);
-    const kmUnit = kmMaxAll >= 1e9 ? {div:1e9, name:"兆円"} : {div:1e5, name:"億円"};
-    const kmFmt = v => { const u=v/kmUnit.div; return (Math.abs(u)>=100?Math.round(u):Math.round(u*10)/10).toLocaleString("ja-JP"); };
-    if (kmTitleEl) kmTitleEl.textContent =
+    const kmUnit = kmMaxAll >= 1e9 ? {div:1e9, name:kmT("unit_trillion", null, "兆円")} : {div:1e5, name:kmT("unit_100m", null, "億円")};
+    const kmFmt = v => { const u=v/kmUnit.div; return kmNum(Math.abs(u)>=100?Math.round(u):Math.round(u*10)/10); };
+    if (kmTitleEl) kmTitleEl.textContent = kmT("km_chart_title_unit",
+      {title: kmT(kmType==="bar" ? "km_chart_title_bar" : "km_chart_title", null,
+                  kmType==="bar" ? "上位12項目の本年度額と前年度額" : "上位12項目の年度推移"),
+       unit: kmUnit.name},
       (kmType==="bar" ? "上位12項目の本年度額と前年度額" : "上位12項目の年度推移") +
-      "（単位：" + kmUnit.name + "）";
+      "（単位：" + kmUnit.name + "）");
     const kmBarLegend = document.getElementById("km-bar-legend");
     if (kmBarLegend) kmBarLegend.style.display = kmType === "bar" ? "" : "none";
+    if (!top.length) {
+      ctx.fillStyle = subColor;
+      ctx.font = "13px Inter, Noto Sans JP, sans-serif";
+      ctx.fillText(kmT("km_chart_no_data", null,
+        "グラフに表示できる金額データがありません。"), 20, 40);
+      return;
+    }
     if (kmType !== "bar") {
       const palette = ["#1a73e8","#d93025","#188038","#f29900","#9334e6","#12a5af",
                        "#e37400","#b06000","#5f6368","#c2185b","#00897b","#3949ab"];
-      const labelOf = r => [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const labelOf = kmLabelOf;
       let padL2 = 70, padR2 = Math.min(300, Math.max(170, W * 0.34));
       const padT2 = 18, padB2 = 34;
       let plotW2 = Math.max(80, W - padL2 - padR2);
@@ -1206,8 +1259,10 @@ def main() -> int:
             ctx.fillStyle = palette[i % palette.length];
             ctx.fillRect(xOf(yi) - bw / 2, padT2 + plotH2 - acc - h, bw, h);
             if (h > 0) kmHits.push({x: xOf(yi), y: padT2 + plotH2 - acc - h / 2,
-              text: labelOf(r) + "\n" + kmYears[yi] + "年度：" +
-                    kmFmt(seriesOf(r)[yi]) + " " + kmUnit.name});
+              text: labelOf(r) + "\n" + kmT("km_tip_year_amount",
+                    {year: kmYears[yi], value: kmFmt(seriesOf(r)[yi]),
+                     unit: kmUnit.name},
+                    "{year}年度：{value} {unit}")});
             acc += h;
           });
         });
@@ -1230,8 +1285,9 @@ def main() -> int:
             ctx.fillStyle = "#f29900"; ctx.fill();
             ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.stroke();
             kmHits.push({x: xOf(yi), y: yOf(v),
-              text: labelOf(r) + "\n" + kmYears[yi] + "年度：" +
-                    kmFmt(v) + " " + kmUnit.name});
+              text: labelOf(r) + "\n" + kmT("km_tip_year_amount",
+                    {year: kmYears[yi], value: kmFmt(v), unit: kmUnit.name},
+                    "{year}年度：{value} {unit}")});
           });
         });
       }
@@ -1292,7 +1348,7 @@ def main() -> int:
 
     top.forEach((r, idx) => {
       const yMid = padT + rowH * (idx + 0.5);
-      const rawLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const rawLabel = kmLabelOf(r);
       const label = rawLabel.length > 28 ? rawLabel.slice(0, 27) + "…" : rawLabel;
 
       ctx.fillStyle = txtColor;
@@ -1307,16 +1363,20 @@ def main() -> int:
       const wPrev = (Math.max(0, r.prev_amount_thousand_yen || 0) / maxVal) * plotW;
       ctx.fillStyle = barPrev;
       ctx.fillRect(padL, yMid + 1, wPrev, bh);
-      const kmLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      const kmLabel = kmLabelOf(r);
       kmHits.push({x: padL + wCurr / 2, y: yMid - bh / 2 - 1,
-        text: kmLabel + "\n本年度額：" + kmFmt(r.amount_thousand_yen || 0) + " " + kmUnit.name});
+        text: kmLabel + "\n" + kmT("km_tip_current",
+          {value: kmFmt(r.amount_thousand_yen || 0), unit: kmUnit.name},
+          "本年度額：{value} {unit}")});
       kmHits.push({x: padL + wPrev / 2, y: yMid + bh / 2 + 1,
-        text: kmLabel + "\n前年度額：" + kmFmt(r.prev_amount_thousand_yen || 0) + " " + kmUnit.name});
+        text: kmLabel + "\n" + kmT("km_tip_prev",
+          {value: kmFmt(r.prev_amount_thousand_yen || 0), unit: kmUnit.name},
+          "前年度額：{value} {unit}")});
 
       ctx.fillStyle = subColor;
       ctx.textAlign = "left";
       ctx.font = "10.5px Inter, Noto Sans JP, sans-serif";
-      ctx.fillText((r.amount_thousand_yen || 0).toLocaleString("ja-JP"), padL + wCurr + 6, yMid - 1);
+      ctx.fillText(kmNum(r.amount_thousand_yen || 0), padL + wCurr + 6, yMid - 1);
     });
   }
 
@@ -1421,24 +1481,28 @@ def main() -> int:
     });
 
     const total = kmFiltered.reduce((acc, r) => acc + (typeof r._amt === "number" ? r._amt : 0), 0);
-    const oku = (total / 100000).toLocaleString("ja-JP", { maximumFractionDigits: 1 });
-    elCount.textContent = kmFiltered.length.toLocaleString("ja-JP");
-    elTotal.textContent = `${Math.round(total).toLocaleString("ja-JP")}（約 ${oku} 億円）`;
+    const oku = kmNum(total / 100000, { maximumFractionDigits: 1 });
+    elCount.textContent = kmNum(kmFiltered.length);
+    elTotal.textContent = kmT("km_total_approx",
+      {total: kmNum(Math.round(total)), oku,
+       unit: kmT("unit_100m", null, "億円")},
+      "{total}（約 {oku} {unit}）");
 
     const limit = 300;
     const slice = kmFiltered.slice(0, limit);
     elBody.innerHTML = slice.map(r => {
       const diffPct = (typeof r._amt === "number" && typeof r._prev === "number" && r._prev !== 0)
-        ? (((r._amt - r._prev) / Math.abs(r._prev)) * 100).toFixed(1) + "%"
+        ? kmNum(((r._amt - r._prev) / Math.abs(r._prev)) * 100,
+            {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%"
         : "—";
       return `
         <tr>
-          <td>${esc(r.agency)}</td>
-          <td>${esc(r.org)}</td>
-          <td><span class="badge badge-cat" style="margin:0">${esc(r.org_type)}</span></td>
-          <td>${esc(r.kou)}</td>
-          <td>${esc(r.moku)}</td>
-          <td>${esc(r.detail || "—")}</td>
+          <td>${esc(kmTr(r.agency))}</td>
+          <td>${esc(kmTr(r.org))}</td>
+          <td><span class="badge badge-cat" style="margin:0">${esc(kmOrgTypeLabel(r.org_type))}</span></td>
+          <td>${esc(kmTr(r.kou))}</td>
+          <td>${esc(kmTr(r.moku))}</td>
+          <td>${esc(kmTr(r.detail || "—"))}</td>
           <td class="num">${fmtNum(r._amt)}</td>
           <td class="num">${fmtNum(r._prev)}</td>
           <td class="num">${diffPct}</td>
@@ -1448,15 +1512,25 @@ def main() -> int:
     }).join("");
 
     const modeTag = (fSel === "__primary__")
-      ? "歳出のみ・集計行除外"
-      : (fSel ? (/a\.csv$/i.test(fSel) ? "歳入のみ" : "歳出のみ")
-              : "歳入・歳出の両方");
+      ? kmT("km_mode_primary_tag", null, "歳出のみ・集計行除外")
+      : (fSel ? (/a\.csv$/i.test(fSel)
+            ? kmT("km_mode_revenue_tag", null, "歳入のみ")
+            : kmT("km_mode_expenditure_tag", null, "歳出のみ"))
+              : kmT("km_file_all", null, "歳入・歳出の両方"));
     const ftsTag = q
-      ? (ftsIds !== null ? ` / 全文検索(2-gram)一致: ${kmFiltered.length.toLocaleString("ja-JP")}件` : ` / 部分一致: ${kmFiltered.length.toLocaleString("ja-JP")}件`)
+      ? (ftsIds !== null
+          ? kmT("km_fts_match_n", {n: kmNum(kmFiltered.length)},
+                " / 全文検索(2-gram)一致: {n}件")
+          : kmT("km_partial_match_n", {n: kmNum(kmFiltered.length)},
+                " / 部分一致: {n}件"))
       : "";
     elNote.textContent = (kmFiltered.length > limit
-      ? `上位 ${limit.toLocaleString("ja-JP")} 件を表示中（全 ${kmFiltered.length.toLocaleString("ja-JP")} 件・${modeTag}）`
-      : `表示件数：${kmFiltered.length.toLocaleString("ja-JP")} 件（${modeTag}）`) + ftsTag;
+      ? kmT("km_showing_top",
+          {limit: kmNum(limit), n: kmNum(kmFiltered.length), mode: modeTag},
+          "上位 {limit} 件を表示中（全 {n} 件・{mode}）")
+      : kmT("km_showing_n",
+          {n: kmNum(kmFiltered.length), mode: modeTag},
+          "表示件数：{n} 件（{mode}）")) + ftsTag;
 
     drawKamokuChart(kmFiltered.map(r => ({
       ...r,
@@ -1468,7 +1542,8 @@ def main() -> int:
   async function ensureKamokuLoaded() {
     if (kmData !== null || kmLoading) return;
     kmLoading = true;
-    elStatus.textContent = "科目別内訳データを読み込み中…";
+    kmLoadState = "loading";
+    setKmStatus("km_loading", null, "科目別内訳データを読み込み中…");
     try {
       const [resp, ftsResp] = await Promise.all([
         fetch("./kamoku_breakdown.json.gz.b64", { cache: "no-store" }),
@@ -1491,39 +1566,59 @@ def main() -> int:
           prev_amount_thousand_yen: it.amounts[yi - 1],
           source_file: it.table_level === "revenue" ? "DL11001a.csv" : "DL11001b.csv",
         }));
-      } else throw new Error("JSON形式が不正です");
+      } else throw new Error(kmT("km_bad_json", null, "JSON形式が不正です"));
       kmNorm = dedupeNormalized(kmData.map(normalizeRow));
       kmPrimaryFile = pickPrimaryFile(kmNorm);
 
       if (elFile) {
         const files = [...new Set(kmNorm.map(r => r._file).filter(Boolean))].sort();
-        const fileLabel = f => /a\.csv$/i.test(f) ? "歳入のみ（収入の内訳）"
-          : /b\.csv$/i.test(f) ? "歳出のみ（使い道の内訳）" : "明細のみ";
+        const fileLabelKey = f => /a\.csv$/i.test(f) ? "km_file_revenue"
+          : /b\.csv$/i.test(f) ? "km_file_primary" : "km_file_detail_only";
+        const fileLabelJa = {km_file_revenue: "歳入のみ（収入の内訳）",
+          km_file_primary: "歳出のみ（使い道の内訳）",
+          km_file_detail_only: "明細のみ"};
+        // Keep data-i18n on rebuilt options so applyI18n() retranslates
+        // them on language switch instead of losing the attribute.
+        const fileOption = (value, key) =>
+          `<option value="${esc(value)}" data-i18n="${key}">` +
+          `${esc(kmT(key, null, fileLabelJa[key]))}</option>`;
         elFile.innerHTML =
-          `<option value="__primary__">歳出のみ（使い道の内訳）</option>` +
+          fileOption("__primary__", "km_file_primary") +
           files.filter(f => f !== kmPrimaryFile)
-            .map(f => `<option value="${esc(f)}">${fileLabel(f)}</option>`).join("") +
-          `<option value="">歳入・歳出の両方</option>`;
+            .map(f => fileOption(f, fileLabelKey(f))).join("") +
+          fileOption("", "km_file_all");
       }
 
       if (ftsResp && ftsResp.ok) {
         try { kmFts = await ftsResp.json(); } catch (_) { kmFts = null; }
       }
       const agencies = [...new Set(kmNorm.map(r => r.agency).filter(Boolean))].sort();
+      kmAgencies = agencies;
       fillSelect(elAgency, agencies);
       syncOrgOptions();
-      const ftsInfo = (kmFts && kmFts.term_count)
-        ? ` / 全文検索インデックス有効（${kmFts.term_count.toLocaleString("ja-JP")}語）`
-        : " / 全文検索インデックス未配置（部分一致フォールバック）";
+      const ftsInfo = () => (kmFts && kmFts.term_count)
+        ? kmT("km_fts_on", {n: kmNum(kmFts.term_count)},
+              " / 全文検索インデックス有効（{n}語）")
+        : kmT("km_fts_off", null,
+              " / 全文検索インデックス未配置（部分一致フォールバック）");
       const droppedN = kmData.length - kmNorm.length;
-      elStatus.textContent = kmData.length
-        ? `読み込み完了：生データ ${kmData.length.toLocaleString("ja-JP")} 件 → 重複除外後 ${kmNorm.length.toLocaleString("ja-JP")} 件（除外 ${droppedN.toLocaleString("ja-JP")} 件・所管 ${agencies.length} 区分）${ftsInfo}`
-        : "科目別内訳データが空です。";
+      kmLoadState = "loaded";
+      if (kmData.length) {
+        setKmStatus("km_loaded", () => ({
+          raw: kmNum(kmData.length), dedup: kmNum(kmNorm.length),
+          dropped: kmNum(droppedN), agencies: kmNum(agencies.length),
+          fts: ftsInfo()}),
+          "読み込み完了：生データ {raw} 件 → 重複除外後 {dedup} 件（除外 {dropped} 件・所管 {agencies} 区分）{fts}");
+      } else {
+        setKmStatus("km_empty", null, "科目別内訳データが空です。");
+      }
       renderKamoku();
     } catch (err) {
       kmData = [];
       kmNorm = [];
-      elStatus.textContent = "科目別内訳データがまだ配置されていません。";
+      kmLoadState = "error";
+      setKmStatus("km_not_deployed", null,
+        "科目別内訳データがまだ配置されていません。");
       elBody.innerHTML = "";
     } finally {
       kmLoading = false;
@@ -1541,6 +1636,23 @@ def main() -> int:
     }
   });
 
+  const kmLangSel = document.getElementById("lang-select");
+  if (kmLangSel) kmLangSel.addEventListener("change", () => {
+    // The main script's onchange (registered first) has already
+    // updated LANG and run applyI18n() for static data-i18n nodes
+    // (incl. km-file / km-org-type options). Re-render everything
+    // JS-owned here: status, agency/org option labels, count/total/
+    // note, table cells, and the chart (title, labels, tooltips).
+    elStatus.textContent = kmStatusRender();
+    if (kmLoadState === "loaded") {
+      fillSelect(elAgency, kmAgencies);
+      syncOrgOptions();
+      renderKamoku();
+    } else if (elKmTitle) {
+      elKmTitle.textContent = kmT("km_chart_title", null,
+        "上位12項目の年度推移");
+    }
+  });
   window.addEventListener("resize", () => {
     if (modeSelect.value === "kamoku" && kmFiltered.length) {
       drawKamokuChart(kmFiltered.map(r => ({...r, amount_thousand_yen: r._amt !== undefined ? r._amt : r.amount_thousand_yen, prev_amount_thousand_yen: r._prev !== undefined ? r._prev : r.prev_amount_thousand_yen})));
@@ -1575,7 +1687,13 @@ def main() -> int:
     if (!kmFiltered.length) return;
     const NL = String.fromCharCode(10);
     const BOM = String.fromCharCode(0xFEFF);
-    const header = "所管,組織,種別,項,目,目の細分・事業名,本年度額(千円),前年度額(千円),出典" + NL;
+    const header = [["km_th_agency", "所管"], ["km_th_org", "組織"],
+      ["km_th_type", "種別"], ["km_th_kou", "項"], ["km_th_moku", "目"],
+      ["km_th_detail", "目の細分・事業名"],
+      ["km_th_amount", "本年度額（千円）"],
+      ["km_th_prev", "前年度額（千円）"], ["km_th_source", "出典"]]
+      .map(([k, ja]) =>
+        `"${kmT(k, null, ja).replace(/"/g, '""')}"`).join(",") + NL;
     const rows = kmFiltered.map(r => [
       r.agency, r.org, r.org_type, r.kou, r.moku, r.detail ?? "",
       r._amt ?? r.amount_thousand_yen ?? "", r._prev ?? r.prev_amount_thousand_yen ?? "", r.source ?? ""
