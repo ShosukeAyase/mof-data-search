@@ -1,0 +1,142 @@
+# Daily sync for the MOF search platform.
+#
+# Cadence is DAILY by user decision (2026-12-26: 「5－15分毎ではなく
+# 1日ごと」).  Do not tighten this cron to minutes: worst-case
+# detection delay of ~1 day is the accepted trade-off, and it keeps
+# load on mof.go.jp negligible.  A second, weekly schedule runs the
+# full-catalog HEAD sweep (--weekly).
+#
+# Assumed repo layout (see sync/README.md):
+#   mof_pdf_metadata.tsv / mof_sheet_metadata.tsv   (catalogs, repo root)
+#   extract_merged.tsv.gz.b64 (base64 text; expanded in CI),
+#   build_static_site.py
+#   docs/                                           (generated site; GitHub Pages source)
+#   sync/sync_daily.py, sync/sync_state.json
+name: mof-daily-sync
+
+on:
+  schedule:
+    - cron: "17 12 * * *"   # daily 21:17 JST (after MOF daytime updates)
+    - cron: "47 13 * * 6"   # weekly Sat 22:47 JST: full HEAD sweep
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: "Run the weekly full-catalog HEAD sweep instead of daily"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run (fetch + diff, write/commit nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mof-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    # Weekly sweep: ~46k HEADs at 5 req/s/host ~= 2.6 h worst case.
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4.2.2
+
+      - uses: actions/setup-python@v5.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Decide mode
+        id: mode
+        run: |
+          if [ "${{ github.event.schedule }}" = "47 13 * * 6" ] || \
+             [ "${{ inputs.weekly }}" = "true" ]; then
+            echo "args=--weekly --resume" >> "$GITHUB_OUTPUT"
+          else
+            echo "args=" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "dry=--dry-run" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry=" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Stdlib only: no pip install needed.  Exit 3 = rate-limited
+      # stop (429): fail the run visibly, commit nothing.
+      - name: Expand catalogs (committed as gzip+base64 text)
+        run: |
+          base64 -d mof_pdf_metadata.tsv.gz.b64 | gunzip > mof_pdf_metadata.tsv
+          base64 -d mof_sheet_metadata.tsv.gz.b64 | gunzip > mof_sheet_metadata.tsv
+
+      - name: Sync catalogs (RSS + section indexes, or weekly HEAD sweep)
+        run: |
+          python3 sync/sync_daily.py \
+            --catalog-dir . \
+            --state sync/sync_state.json \
+            --report sync/last_report.json \
+            ${{ steps.mode.outputs.args }} \
+            ${{ steps.mode.outputs.dry }} \
+            | tee sync/last_report_stdout.json
+
+      # Series re-extraction that can run in Actions:
+      #   extract_property_geppo.py -- pure file-in/file-out (openpyxl/
+      #     xlrd); runs only if 財政金融統計月報 sheet files are present
+      #     in geppo/ in the repo.  Downloading new sheets is NOT done
+      #     here (sync_daily never downloads document bodies).
+      # Everything else is PC-only (needs the D:\mof-pdf mirror and/or
+      # D:\mof-corpus\corpus.sqlite): extract_trial.py, extract_trial2.py,
+      # extract_ministry.py, extract_property.py, extract_requests.py,
+      # ingest_sheets.py, build_corpus*.py, ocr_corpus.py.
+      # extract_history.py has hard-coded /tmp/audit paths: runnable
+      # nowhere as-is.  See sync/README.md for the full table.
+      - name: Re-extract series (Actions-runnable extractors only)
+        if: inputs.dry_run != true
+        run: |
+          if ls geppo/*.xlsx geppo/*.xls >/dev/null 2>&1; then
+            python3 -m pip install --quiet "openpyxl==3.1.5" "xlrd==2.0.1"
+            python3 extract_property_geppo.py extract_property_geppo.tsv geppo/*.xlsx geppo/*.xls
+          else
+            echo "No geppo/ sheet files in repo; skipping extract_property_geppo.py."
+            echo "Series TSVs are refreshed on the PC and committed; see sync/README.md."
+          fi
+
+      # extract_merged.tsv is committed only as gzip+base64 text
+      # (.gz.b64: snapshot push accepts UTF-8 text only); expand it
+      # for the generator. Series re-extraction itself stays on the
+      # PC: update extract_merged.tsv.gz.b64 there
+      # and commit it when series data changes.
+      - name: Regenerate static site
+        if: inputs.dry_run != true
+        run: |
+          if [ ! -f extract_merged.tsv ]; then
+            cat extract_merged.tsv.gz.b64.part* | base64 -d | gunzip > extract_merged.tsv
+          fi
+          python3 build_static_site.py --out docs
+
+      # Static API (series/codebook/manifest/delta/RSS/history) must be
+      # regenerated after the site, from this run's sync/last_report.json.
+      # Without this step docs/api/delta-latest.json, feed.xml and
+      # history.json stay frozen at their first generation while the
+      # catalog keeps moving.  Stdlib only, no network.
+      - name: Regenerate static API (delta/RSS/history)
+        if: inputs.dry_run != true
+        run: python3 build_api.py
+
+      - name: Commit if changed
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "mof-sync[bot]"
+          git config user.email "mof-sync[bot]@users.noreply.github.com"
+          gzip -9 -c mof_pdf_metadata.tsv | base64 -w0 > mof_pdf_metadata.tsv.gz.b64
+          gzip -9 -c mof_sheet_metadata.tsv | base64 -w0 > mof_sheet_metadata.tsv.gz.b64
+          git add mof_pdf_metadata.tsv.gz.b64 mof_sheet_metadata.tsv.gz.b64 \
+                  sync/sync_state.json sync/last_report.json \
+                  extract_property_geppo.tsv docs
+          if git diff --cached --quiet; then
+            echo "No changes; nothing to commit."
+          else
+            git commit -m "sync: $(date -u +%F) catalog/site update"
+            git push
+          fi
