@@ -1,0 +1,610 @@
+{
+ "run_at": "2027-01-01T01:41:03.240389+00:00",
+ "mode": "daily",
+ "dry_run": false,
+ "rate_per_sec_host": 5.0,
+ "catalog_rows": 45992,
+ "rss": {
+  "url": "https://www.mof.go.jp/news.rss",
+  "items": 100,
+  "truncated_transfer": false,
+  "unseen_items": 100
+ },
+ "sections": {
+  "予算": {
+   "url": "https://www.mof.go.jp/policy/budget/index.html",
+   "doc_links": 2,
+   "truncated_transfer": false
+  },
+  "予算・歳入歳出報告": {
+   "url": "https://www.mof.go.jp/policy/budget/report/revenue_and_expenditure/",
+   "doc_links": 37,
+   "truncated_transfer": false
+  },
+  "国債": {
+   "url": "https://www.mof.go.jp/jgbs/index.html",
+   "doc_links": 0,
+   "truncated_transfer": false
+  },
+  "国債・告示": {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "doc_links": 511,
+   "truncated_transfer": false
+  },
+  "税制": {
+   "url": "https://www.mof.go.jp/tax_policy/index.html",
+   "doc_links": 0,
+   "truncated_transfer": false
+  },
+  "税制・租税及印紙収入": {
+   "url": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm",
+   "doc_links": 106,
+   "truncated_transfer": false
+  },
+  "財政統計": {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "doc_links": 36,
+   "truncated_transfer": false
+  },
+  "理財局国有財産": {
+   "url": "https://www.mof.go.jp/policy/national_property/index.html",
+   "doc_links": 1,
+   "truncated_transfer": false
+  },
+  "国有財産・報告": {
+   "url": "https://www.mof.go.jp/policy/national_property/publication/report/index.htm",
+   "doc_links": 10,
+   "truncated_transfer": false
+  },
+  "対外資産関係": {
+   "url": "https://www.mof.go.jp/policy/international_policy/index.html",
+   "doc_links": 3,
+   "truncated_transfer": false
+  },
+  "対外・国際収支": {
+   "url": "https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/notice/index.htm",
+   "doc_links": 24,
+   "truncated_transfer": false
+  },
+  "対外資産残高IIP": {
+   "url": "https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm",
+   "doc_links": 40,
+   "truncated_transfer": false
+  }
+ },
+ "candidate_links": 1211,
+ "counts": {
+  "new": 4,
+  "changed": 44,
+  "dead": 0,
+  "unchanged": 1163,
+  "unverified": 0
+ },
+ "new": [
+  {
+   "url": "https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_zaiyudensankisyorisystem_kaisyuugyoumutou.pdf",
+   "title": "意見及び対応(PDF:121KB)",
+   "referrer": "https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/index.htm",
+   "kind": "pdf",
+   "last_modified": "Mon, 28 Dec 2026 00:00:52 GMT",
+   "size": 124077
+  },
+  {
+   "url": "https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_rizaikyokujyouhousystem_hoseioyobiijikanri.pdf",
+   "title": "意見及び対応(PDF:92KB)",
+   "referrer": "https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/index.htm",
+   "kind": "pdf",
+   "last_modified": "Mon, 28 Dec 2026 00:00:52 GMT",
+   "size": 94897
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/26.pdf",
+   "title": "(PDF:496KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+   "kind": "pdf",
+   "last_modified": "Mon, 28 Dec 2026 02:47:04 GMT",
+   "size": 508053
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/27.pdf",
+   "title": "国土交通省・公共事業関係予算(PDF:5442KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+   "kind": "pdf",
+   "last_modified": "Mon, 28 Dec 2026 02:47:04 GMT",
+   "size": 5572761
+  }
+ ],
+ "changed": [
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
+   "title": "国債金利情報(令和8年12月25日)",
+   "referrer": "https://www.mof.go.jp/news.rss",
+   "kind": "sheet",
+   "old_last_modified": "Thu, 24 Dec 2026 23:30:14 GMT",
+   "new_last_modified": "Sun, 27 Dec 2026 23:30:14 GMT",
+   "old_size": null,
+   "new_size": 2139,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf",
+   "title": "我が国の財政事情(PDF:974KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+   "kind": "pdf",
+   "old_last_modified": "Fri, 25 Dec 2026 00:19:18 GMT",
+   "new_last_modified": "Fri, 25 Dec 2026 00:19:17 GMT",
+   "old_size": null,
+   "new_size": 998209,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf",
+   "title": "内閣、デジタル、復興、外務・経済協力係関係予算(PDF:7096KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+   "kind": "pdf",
+   "old_last_modified": "Fri, 25 Dec 2026 00:19:19 GMT",
+   "new_last_modified": "Fri, 25 Dec 2026 00:19:18 GMT",
+   "old_size": null,
+   "new_size": 7266980,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/07.pdf",
+   "title": "経済産業、環境、司法・警察係予算(PDF:834KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
+   "kind": "pdf",
+   "old_last_modified": "Fri, 25 Dec 2026 00:19:21 GMT",
+   "new_last_modified": "Fri, 25 Dec 2026 00:19:19 GMT",
+   "old_size": null,
+   "new_size": 854484,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/tab_salt/topics/20250430_kouriteikahenkou_1.pdf",
+   "title": "・製造たばこ小売定価（令和7年4月30日変更認可）(PDF:43KB)",
+   "referrer": "https://www.mof.go.jp/policy/tab_salt/topics/kouriteika.html",
+   "kind": "pdf",
+   "old_last_modified": "Thu, 01 May 2025 02:00:24 GMT",
+   "new_last_modified": "Thu, 01 May 2025 02:00:23 GMT",
+   "old_size": null,
+   "new_size": 44912,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/public_relations/finance/202612/pdf/202612p.pdf",
+   "title": "PDF(171KB)",
+   "referrer": "https://www.mof.go.jp/public_relations/finance/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Fri, 18 Dec 2026 05:31:19 GMT",
+   "new_last_modified": "Fri, 18 Dec 2026 05:31:20 GMT",
+   "old_size": null,
+   "new_size": 175053,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218/bessi.pdf",
+   "title": "別紙(PDF:270KB)",
+   "referrer": "https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218_toushin.html",
+   "kind": "pdf",
+   "old_last_modified": "Fri, 18 Dec 2026 07:17:30 GMT",
+   "new_last_modified": "Fri, 18 Dec 2026 07:17:31 GMT",
+   "old_size": null,
+   "new_size": 277437,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20261111-0309-14.pdf",
+   "title": "同309(PDF:73KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Tue, 17 Nov 2026 00:00:17 GMT",
+   "new_last_modified": "Tue, 17 Nov 2026 00:00:18 GMT",
+   "old_size": null,
+   "new_size": 75077,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260610-0164-14.pdf",
+   "title": "同164(PDF:76KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Tue, 16 Jun 2026 00:00:14 GMT",
+   "new_last_modified": "Tue, 16 Jun 2026 00:00:15 GMT",
+   "old_size": null,
+   "new_size": 78713,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260409-0115-14.pdf",
+   "title": "同115(PDF:77KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Wed, 15 Apr 2026 00:00:16 GMT",
+   "new_last_modified": "Wed, 15 Apr 2026 00:00:14 GMT",
+   "old_size": null,
+   "new_size": 79009,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20251009-0270-14.pdf",
+   "title": "同270(PDF:65KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Thu, 16 Oct 2025 00:00:16 GMT",
+   "new_last_modified": "Thu, 16 Oct 2025 00:00:17 GMT",
+   "old_size": null,
+   "new_size": 67420,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0131-14.pdf",
+   "title": "同131(PDF:98KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Thu, 15 May 2025 00:00:19 GMT",
+   "new_last_modified": "Thu, 15 May 2025 00:00:20 GMT",
+   "old_size": null,
+   "new_size": 100511,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0132-14.pdf",
+   "title": "同132(PDF:97KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Thu, 15 May 2025 00:00:22 GMT",
+   "new_last_modified": "Thu, 15 May 2025 00:00:21 GMT",
+   "old_size": null,
+   "new_size": 99701,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0107-14.pdf",
+   "title": "同107(PDF:65KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Wed, 16 Apr 2025 00:00:15 GMT",
+   "new_last_modified": "Wed, 16 Apr 2025 00:00:14 GMT",
+   "old_size": null,
+   "new_size": 67512,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0110-14.pdf",
+   "title": "同110(PDF:77KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Wed, 16 Apr 2025 00:00:16 GMT",
+   "new_last_modified": "Wed, 16 Apr 2025 00:00:17 GMT",
+   "old_size": null,
+   "new_size": 79748,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0060-14.pdf",
+   "title": "財務60(PDF:80KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 17 Mar 2025 00:00:15 GMT",
+   "new_last_modified": "Mon, 17 Mar 2025 00:00:16 GMT",
+   "old_size": null,
+   "new_size": 82549,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0062-14.pdf",
+   "title": "同62(PDF:77KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 17 Mar 2025 00:00:17 GMT",
+   "new_last_modified": "Mon, 17 Mar 2025 00:00:18 GMT",
+   "old_size": null,
+   "new_size": 79579,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0071-14.pdf",
+   "title": "同71(PDF:77KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 17 Mar 2025 00:00:21 GMT",
+   "new_last_modified": "Mon, 17 Mar 2025 00:00:20 GMT",
+   "old_size": null,
+   "new_size": 79471,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240709-0181-14.pdf",
+   "title": "同181(PDF:72KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Tue, 16 Jul 2024 00:00:24 GMT",
+   "new_last_modified": "Tue, 16 Jul 2024 00:00:26 GMT",
+   "old_size": null,
+   "new_size": 74314,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240611-0167-14.pdf",
+   "title": "同167(PDF:80KB)",
+   "referrer": "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 17 Jun 2024 00:00:17 GMT",
+   "new_last_modified": "Mon, 17 Jun 2024 00:00:19 GMT",
+   "old_size": null,
+   "new_size": 82661,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202504s.pdf",
+   "title": "PDF(PDF:64KB)",
+   "referrer": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 02 Jun 2025 05:30:15 GMT",
+   "new_last_modified": "Mon, 02 Jun 2025 05:30:14 GMT",
+   "old_size": null,
+   "new_size": 66078,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202501.xls",
+   "title": "Excel(Excel:34KB)",
+   "referrer": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Mon, 03 Mar 2025 05:30:08 GMT",
+   "new_last_modified": "Mon, 03 Mar 2025 05:30:07 GMT",
+   "old_size": null,
+   "new_size": 35328,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202402.pdf",
+   "title": "PDF(PDF:66KB)",
+   "referrer": "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 01 Apr 2024 05:30:11 GMT",
+   "new_last_modified": "Mon, 01 Apr 2024 05:30:12 GMT",
+   "old_size": null,
+   "new_size": 67958,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/01.xlsx",
+   "title": "第１表　　明治初年度以降一般会計歳入歳出予算決算(Excel:87KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 17 Jun 2026 00:00:07 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:08 GMT",
+   "old_size": null,
+   "new_size": 89726,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/02.xlsx",
+   "title": "第２表　　昭和38年度以降一般会計歳入歳出現計(Excel:27KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:55 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:09 GMT",
+   "old_size": null,
+   "new_size": 28390,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx",
+   "title": "第４表　　昭和57年度以降一般会計歳入主要科目別決算(Excel:26KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:55 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:09 GMT",
+   "old_size": null,
+   "new_size": 26901,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/06.xlsx",
+   "title": "第６表　　明治初年度以降一般会計歳出所管別決算(Excel:87KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:56 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:09 GMT",
+   "old_size": null,
+   "new_size": 90020,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/07.xlsx",
+   "title": "第７表　　昭和５年度以降一般会計剰余金(Excel:44KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:56 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:09 GMT",
+   "old_size": null,
+   "new_size": 45902,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/08.xlsx",
+   "title": "第８表　　明治23年度以降特別会計別歳入歳出決算(Excel:230KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:56 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:10 GMT",
+   "old_size": null,
+   "new_size": 236402,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/09.xlsx",
+   "title": "第９表　　平成15年度以降特別会計項別歳入歳出決算、予算(Excel:488KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 17 Jun 2026 00:00:08 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:10 GMT",
+   "old_size": null,
+   "new_size": 500064,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/10.xlsx",
+   "title": "第10表　　昭和53年度以降政府関係機関別収入支出決算(Excel:45KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:57 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:10 GMT",
+   "old_size": null,
+   "new_size": 46448,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/11.xlsx",
+   "title": "第11表　　平成15年度以降政府関係機関項別収入支出決算、予算(Excel:88KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 17 Jun 2026 00:00:09 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:11 GMT",
+   "old_size": null,
+   "new_size": 91128,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/12.xlsx",
+   "title": "第12表　　平成８年度以降一般会計及び特別会計四半期別収納支出状況(Excel:32KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:57 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:11 GMT",
+   "old_size": null,
+   "new_size": 32978,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/13.xlsx",
+   "title": "第13表　　平成８年度以降一般会計歳入科目別四半期別収納状況(Excel:49KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:57 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:11 GMT",
+   "old_size": null,
+   "new_size": 50219,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/14.xlsx",
+   "title": "第14表　　平成８年度以降一般会計歳出目的別支出済歳出額、繰越額及び不用額(Excel:32KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:58 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:11 GMT",
+   "old_size": null,
+   "new_size": 33360,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx",
+   "title": "第15表　　平成８年度以降一般会計予備費使用状況(Excel:22KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:58 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:12 GMT",
+   "old_size": null,
+   "new_size": 23455,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx",
+   "title": "第20表　　昭和42年度以降主要経費別分類による一般会計歳出予算現額及び決算額(Excel:275KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:59 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:12 GMT",
+   "old_size": null,
+   "new_size": 282515,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/22.xlsx",
+   "title": "第22表　　平成20年度以降主要経費別分類による特別会計歳出予算現額及び決算額(Excel:92KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:59 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:13 GMT",
+   "old_size": null,
+   "new_size": 94834,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/24.xlsx",
+   "title": "第24表　　平成９年度以降一般会計歳出決算目的別分類(Excel:37KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:00:59 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:13 GMT",
+   "old_size": null,
+   "new_size": 37968,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/budget/reference/statistics/26.xlsx",
+   "title": "第26表　　平成20年度以降特別会計歳出決算目的別分類(Excel:27KB)",
+   "referrer": "https://www.mof.go.jp/policy/budget/reference/statistics/data.htm",
+   "kind": "sheet",
+   "old_last_modified": "Wed, 01 Apr 2026 00:01:00 GMT",
+   "new_last_modified": "Mon, 28 Dec 2026 00:00:13 GMT",
+   "old_size": null,
+   "new_size": 27819,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/national_property/kokuyuzaisan-genzaigaku.pdf",
+   "title": "国有財産の現在額(PDF:449KB)",
+   "referrer": "https://www.mof.go.jp/policy/national_property/index.html",
+   "kind": "pdf",
+   "old_last_modified": "Fri, 20 Nov 2026 05:58:44 GMT",
+   "new_last_modified": "Fri, 20 Nov 2026 05:58:45 GMT",
+   "old_size": null,
+   "new_size": 460453,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/international_policy/reference/iip/rdip_all2023.xls",
+   "title": "End of CY2023(Excel:80KB)",
+   "referrer": "https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm",
+   "kind": "sheet",
+   "old_last_modified": "Tue, 27 May 2025 00:22:56 GMT",
+   "new_last_modified": "Tue, 27 May 2025 00:22:55 GMT",
+   "old_size": null,
+   "new_size": 81920,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/international_policy/reference/iip/202612b.pdf",
+   "title": "Preliminary Estimate",
+   "referrer": "https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm",
+   "kind": "pdf",
+   "old_last_modified": "Mon, 07 Dec 2026 22:50:59 GMT",
+   "new_last_modified": "Mon, 07 Dec 2026 22:50:58 GMT",
+   "old_size": null,
+   "new_size": 129162,
+   "reason": "last-modified"
+  },
+  {
+   "url": "https://www.mof.go.jp/policy/international_policy/reference/iip/EALB6.xls",
+   "title": "Excel(Excel:79KB)",
+   "referrer": "https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm",
+   "kind": "sheet",
+   "old_last_modified": "Mon, 07 Dec 2026 22:50:57 GMT",
+   "new_last_modified": "Mon, 07 Dec 2026 22:50:55 GMT",
+   "old_size": null,
+   "new_size": 80896,
+   "reason": "last-modified"
+  }
+ ],
+ "dead": [],
+ "unverified": [],
+ "written": {
+  "appended_pdf": 4,
+  "appended_sheet": 0,
+  "lm_updated": 44
+ }
+}
