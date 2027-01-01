@@ -1,0 +1,260 @@
+{
+ "generated_at": "2027-01-01T02:47:44+00:00",
+ "as_of": "2027-01-01",
+ "license": "出典：財務省（*.mof.go.jp）。財務省ウェブサイトのコンテンツは特段の注記がない限り公共データ利用規約（第1.0版）PDL1.0 の下で利用可能。利用時は出典表示（「出典：財務省」）を行うこと。",
+ "counts": {
+  "series_published": 401,
+  "points_published": 324919,
+  "rows_extract": 325890,
+  "catalog_documents": 45996,
+  "search_documents": 50439,
+  "search_total_chars": 895502270
+ },
+ "catalog": {
+  "available": true,
+  "documents": 45996,
+  "by_type": {
+   "pdf": 39813,
+   "sheet": 6183
+  },
+  "by_host": {
+   "lfb.mof.go.jp": 10554,
+   "www.bb.mof.go.jp": 1190,
+   "www.kokuyuzaisan.mof.go.jp": 1,
+   "www.mof.go.jp": 34251
+  }
+ },
+ "search_index": {
+  "manifest": {
+   "path": "search/manifest.json",
+   "bytes": 475,
+   "sha256": "56026302ec12ab38ba3c9805486f39d476fa0063c6ede28f049f4067471351d0"
+  },
+  "files": 4494,
+  "total_bytes": 106771107,
+  "built": "2026-12-30",
+  "note": "シャード個別のハッシュは載せず件数・総量のみ（search/manifest.json が正）。"
+ },
+ "data_files": [
+  {
+   "path": "data/series_10_0.json.gz.b64",
+   "bytes": 468809,
+   "sha256": "272b555e3aca9e85293aed1a92c8dc5ed188f3605ed9602cd7af886d15b7738a",
+   "note": "大分類：その他統計",
+   "gz_bytes": 347038,
+   "raw_bytes": 9466565,
+   "points": 22485
+  },
+  {
+   "path": "data/series_00_0.json.gz.b64",
+   "bytes": 903287,
+   "sha256": "f1d3af792c9fad1fa2e1d7b265640440f32de4e24ba59abf1eb235a118da1e50",
+   "note": "大分類：一般会計",
+   "gz_bytes": 668667,
+   "raw_bytes": 12379575,
+   "points": 38868
+  },
+  {
+   "path": "data/series_08_0.json.gz.b64",
+   "bytes": 630647,
+   "sha256": "d6f4b7c63cf559c37c85fe95511e0d39d0552e7f98bc685d44d1c7c0d4d9a9b7",
+   "note": "大分類：国の財務書類",
+   "gz_bytes": 466842,
+   "raw_bytes": 14044924,
+   "points": 41227
+  },
+  {
+   "path": "data/series_05_0.json.gz.b64",
+   "bytes": 285901,
+   "sha256": "4cc4b82a56bbc6af91d4face93d57ad521009a57a24c977857b300c2f094f743",
+   "note": "大分類：国債・債務・国庫",
+   "gz_bytes": 211639,
+   "raw_bytes": 4712794,
+   "points": 14900
+  },
+  {
+   "path": "data/series_04_0.json.gz.b64",
+   "bytes": 207175,
+   "sha256": "f0c2cd7659e3771bfe759ff6fd4df4d89551584e11f300619e65576bf59036e0",
+   "note": "大分類：国有財産",
+   "gz_bytes": 153361,
+   "raw_bytes": 4212320,
+   "points": 10279
+  },
+  {
+   "path": "data/series_06_0.json.gz.b64",
+   "bytes": 1104205,
+   "sha256": "58b2af4f0fd2f7d0b682f1bbdc7c46e228ef460035d21a60461e9d7b522f92fc",
+   "note": "大分類：国際収支・対外資産",
+   "gz_bytes": 817396,
+   "raw_bytes": 18880010,
+   "points": 55282
+  },
+  {
+   "path": "data/series_06_1.json.gz.b64",
+   "bytes": 740688,
+   "sha256": "1e047119c03cf12900ede9403cf12a88c1fdb6e42a002888a4f235e9c7072bd2",
+   "note": "大分類：国際収支・対外資産",
+   "gz_bytes": 548300,
+   "raw_bytes": 20708996,
+   "points": 54418
+  },
+  {
+   "path": "data/series_06_2.json.gz.b64",
+   "bytes": 398350,
+   "sha256": "b6d583083c44f471a327806ee8554da6ecfd45acd22a3615172c72c33fe148b5",
+   "note": "大分類：国際収支・対外資産",
+   "gz_bytes": 294882,
+   "raw_bytes": 7454865,
+   "points": 22294
+  },
+  {
+   "path": "data/series_02_0.json.gz.b64",
+   "bytes": 113195,
+   "sha256": "ba6a983a5d50a8233db4f1c423c895d169820ee22216fad02246977a8e02dfae",
+   "note": "大分類：政府関係機関",
+   "gz_bytes": 83792,
+   "raw_bytes": 1838153,
+   "points": 4877
+  },
+  {
+   "path": "data/series_01_0.json.gz.b64",
+   "bytes": 909269,
+   "sha256": "7587dd71bb170eabe9e87d102e27c3fba67c9557c5927572044b2850a3d99942",
+   "note": "大分類：特別会計",
+   "gz_bytes": 673093,
+   "raw_bytes": 14360244,
+   "points": 41076
+  },
+  {
+   "path": "data/series_07_0.json.gz.b64",
+   "bytes": 196176,
+   "sha256": "bfbe3059a2348a6b4db32296032f6642196fd7cd064af1eef78aafa678b37c58",
+   "note": "大分類：税収・租税",
+   "gz_bytes": 145220,
+   "raw_bytes": 3701788,
+   "points": 10633
+  },
+  {
+   "path": "data/series_03_0.json.gz.b64",
+   "bytes": 95959,
+   "sha256": "72fa5b4c20ad52bd825d7de01e6c6789400b1cf48e9a207574001c761e9ead4d",
+   "note": "大分類：純計・全体",
+   "gz_bytes": 71034,
+   "raw_bytes": 1466094,
+   "points": 3966
+  },
+  {
+   "path": "data/series_09_0.json.gz.b64",
+   "bytes": 73037,
+   "sha256": "bf81f0ca35f809a23e0b9040488f72b6b39e8f41877f1835084892b58976386f",
+   "note": "大分類：財政投融資・地方財政",
+   "gz_bytes": 54066,
+   "raw_bytes": 1506600,
+   "points": 4614
+  }
+ ],
+ "site_files": [
+  {
+   "path": "catalog.json.gz.b64",
+   "bytes": 1120257,
+   "sha256": "aa616cfd18f0c2b80a26d8de6fbcbd8ce712c6a6cefb9624491db0187faa3fa2"
+  },
+  {
+   "path": "kamoku_breakdown.json.gz.b64",
+   "bytes": 3081076,
+   "sha256": "660fb838f045f7a247a894853f0901a2725fd0922a0850663cf0c8c85c894b7a"
+  },
+  {
+   "path": "category_map.json",
+   "bytes": 35810,
+   "sha256": "d10b9da3c20149e814da93a8b799c91708c60713dc11a7d710f16c12a24ccef9"
+  },
+  {
+   "path": "reference_data.json",
+   "bytes": 13142,
+   "sha256": "29f5f607026fc05bd5e017b1a52be9021eb439e30b7763f0b0b596025c0022eb"
+  },
+  {
+   "path": "data/manifest.json",
+   "bytes": 123195,
+   "sha256": "d40def34d8828801f7d6a2591d69fe009adb0de56ba7c430cea354be5845a2d9"
+  }
+ ],
+ "api_files": [
+  {
+   "path": "api/series.json",
+   "bytes": 178656,
+   "sha256": "812b3579cabe38a4c8c34234a31333d558567fa68b589f58d4f860d02ceb92b3"
+  },
+  {
+   "path": "api/codebook.json",
+   "bytes": 586057,
+   "sha256": "ebd18656636f24c225f46d3e8d5484990167e014ebf1ecab0b77452df67e1b44"
+  },
+  {
+   "path": "api/codebook.md",
+   "bytes": 264970,
+   "sha256": "2af132b585c01c7988c834f337e941e3e14bc1c7ff8a5136275263dd95b60ca7"
+  },
+  {
+   "path": "api/delta-latest.json",
+   "bytes": 21951,
+   "sha256": "aa624e67d9d853791cb34e712d9bf67a969cd894390f0dda0754e2bacd47b760"
+  },
+  {
+   "path": "api/feed.xml",
+   "bytes": 25414,
+   "sha256": "dbde3a4b5a90778d886aa3656713e9cdce54e8fa63bf14ab45b0bcc6bf91c408"
+  },
+  {
+   "path": "api/history.json",
+   "bytes": 4997,
+   "sha256": "5c9cf8cbc4c906aaefb8e54c92b6d83093dab5037c5b4efe5b8fb088ce9458e2"
+  },
+  {
+   "path": "history.json",
+   "bytes": 4997,
+   "sha256": "5c9cf8cbc4c906aaefb8e54c92b6d83093dab5037c5b4efe5b8fb088ce9458e2"
+  }
+ ],
+ "bulk_downloads": [
+  {
+   "repo_path": "extract_merged.tsv.gz.b64",
+   "bytes": 5619023,
+   "sha256": "6918b6454d61b23f03ff542c061b0590280796c1e6d361eb376cbbd6b9689b1e",
+   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
+  },
+  {
+   "repo_path": "extract_merged.tsv.gz.b64.part00",
+   "bytes": 2700000,
+   "sha256": "04e6c50d641dc6d512fec60ac9be335c1eba1974fcbe803692c7c373662a540c",
+   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
+  },
+  {
+   "repo_path": "extract_merged.tsv.gz.b64.part01",
+   "bytes": 2700000,
+   "sha256": "020d210171b40970892ff9b314698ae3eca7da41f9c8188960dd3c67fcdc4398",
+   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
+  },
+  {
+   "repo_path": "extract_merged.tsv.gz.b64.part02",
+   "bytes": 219023,
+   "sha256": "740123d8de683ce6a2eb9b2c444e4aec4c1988ef2a976f0dde8e4e927b8ab2dc",
+   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
+  },
+  {
+   "repo_path": "mof_pdf_metadata.tsv.gz.b64",
+   "bytes": 1034828,
+   "sha256": "0871628bda9ba2dd9a40dde9686cc131ee6a1d96211c0fef02458dc1ec101710",
+   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
+  },
+  {
+   "repo_path": "mof_sheet_metadata.tsv.gz.b64",
+   "bytes": 187800,
+   "sha256": "50e7622488bbde6279a5d0cd57b73412cbf33d3541c09e523223627918e8c603",
+   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
+  }
+ ],
+ "note": "manifest.json 自身のハッシュは含まない。api_files は生成時点の値。"
+}

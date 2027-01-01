@@ -1,0 +1,85 @@
+{
+ "generated_at": "2027-01-01T02:47:44+00:00",
+ "note": "改定・削除履歴。baseline 以前は未保持のため遡れない。build_api.py を同期後に実行するたび sync イベントが追記される（同一 run_at は重複しない）。",
+ "baseline": {
+  "date": "2027-01-01",
+  "type": "baseline",
+  "note": "履歴記録の開始点。これ以前の改定・削除履歴は保持されていない（現行スナップショットのみ）。過去の値がどう変わったかは不明。",
+  "series_published": 401,
+  "points_published": 324919,
+  "catalog_documents": 45992
+ },
+ "events": [
+  {
+   "run_at": "2027-01-01T01:41:03.240389+00:00",
+   "type": "sync",
+   "counts": {
+    "new": 4,
+    "changed": 44,
+    "dead": 0,
+    "unchanged": 1163,
+    "unverified": 0
+   },
+   "written": {
+    "appended_pdf": 4,
+    "appended_sheet": 0,
+    "lm_updated": 44
+   },
+   "catalog_rows": 45992,
+   "new_urls": [
+    "https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_zaiyudensankisyorisystem_kaisyuugyoumutou.pdf",
+    "https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_rizaikyokujyouhousystem_hoseioyobiijikanri.pdf",
+    "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/26.pdf",
+    "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/27.pdf"
+   ],
+   "changed_urls": [
+    "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
+    "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf",
+    "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf",
+    "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/07.pdf",
+    "https://www.mof.go.jp/policy/tab_salt/topics/20250430_kouriteikahenkou_1.pdf",
+    "https://www.mof.go.jp/public_relations/finance/202612/pdf/202612p.pdf",
+    "https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218/bessi.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20261111-0309-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260610-0164-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260409-0115-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20251009-0270-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0131-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0132-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0107-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0110-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0060-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0062-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0071-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240709-0181-14.pdf",
+    "https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240611-0167-14.pdf",
+    "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202504s.pdf",
+    "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202501.xls",
+    "https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202402.pdf",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/01.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/02.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/06.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/07.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/08.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/09.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/10.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/11.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/12.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/13.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/14.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/22.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/24.xlsx",
+    "https://www.mof.go.jp/policy/budget/reference/statistics/26.xlsx",
+    "https://www.mof.go.jp/policy/national_property/kokuyuzaisan-genzaigaku.pdf",
+    "https://www.mof.go.jp/policy/international_policy/reference/iip/rdip_all2023.xls",
+    "https://www.mof.go.jp/policy/international_policy/reference/iip/202612b.pdf",
+    "https://www.mof.go.jp/policy/international_policy/reference/iip/EALB6.xls"
+   ],
+   "dead_urls": [],
+   "note": "dead は報告のみでカタログ行は削除されない。"
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>財務省データ検索 更新フィード</title>
+  <link>../index.html</link>
+  <description>日次同期で検知した新規・変更・消失文書（直近1回分）。出典：財務省。</description>
+  <lastBuildDate>Fri, 01 Jan 2027 02:47:49 +0000</lastBuildDate>
+  <item>
+    <title>[新規] 意見及び対応(PDF:121KB)</title>
+    <link>https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_zaiyudensankisyorisystem_kaisyuugyoumutou.pdf</link>
+    <guid isPermaLink="false">new:https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_zaiyudensankisyorisystem_kaisyuugyoumutou.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:52 +0000</pubDate>
+    <description>新規文書。参照元: https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/index.htm</description>
+  </item>
+  <item>
+    <title>[新規] 意見及び対応(PDF:92KB)</title>
+    <link>https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_rizaikyokujyouhousystem_hoseioyobiijikanri.pdf</link>
+    <guid isPermaLink="false">new:https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_rizaikyokujyouhousystem_hoseioyobiijikanri.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:52 +0000</pubDate>
+    <description>新規文書。参照元: https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/index.htm</description>
+  </item>
+  <item>
+    <title>[新規] (PDF:496KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/26.pdf</link>
+    <guid isPermaLink="false">new:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/26.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 02:47:04 +0000</pubDate>
+    <description>新規文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+  </item>
+  <item>
+    <title>[新規] 国土交通省・公共事業関係予算(PDF:5442KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/27.pdf</link>
+    <guid isPermaLink="false">new:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/27.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 02:47:04 +0000</pubDate>
+    <description>新規文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+  </item>
+  <item>
+    <title>[変更] 国債金利情報(令和8年12月25日)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Sun, 27 Dec 2026 23:30:14 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/news.rss</description>
+  </item>
+  <item>
+    <title>[変更] 我が国の財政事情(PDF:974KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Fri, 25 Dec 2026 00:19:17 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+  </item>
+  <item>
+    <title>[変更] 内閣、デジタル、復興、外務・経済協力係関係予算(PDF:7096KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Fri, 25 Dec 2026 00:19:18 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+  </item>
+  <item>
+    <title>[変更] 経済産業、環境、司法・警察係予算(PDF:834KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/07.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/07.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Fri, 25 Dec 2026 00:19:19 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+  </item>
+  <item>
+    <title>[変更] ・製造たばこ小売定価（令和7年4月30日変更認可）(PDF:43KB)</title>
+    <link>https://www.mof.go.jp/policy/tab_salt/topics/20250430_kouriteikahenkou_1.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/tab_salt/topics/20250430_kouriteikahenkou_1.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Thu, 01 May 2025 02:00:23 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/tab_salt/topics/kouriteika.html</description>
+  </item>
+  <item>
+    <title>[変更] PDF(171KB)</title>
+    <link>https://www.mof.go.jp/public_relations/finance/202612/pdf/202612p.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/public_relations/finance/202612/pdf/202612p.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Fri, 18 Dec 2026 05:31:20 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/public_relations/finance/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 別紙(PDF:270KB)</title>
+    <link>https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218/bessi.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218/bessi.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Fri, 18 Dec 2026 07:17:31 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218_toushin.html</description>
+  </item>
+  <item>
+    <title>[変更] 同309(PDF:73KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20261111-0309-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20261111-0309-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Tue, 17 Nov 2026 00:00:18 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同164(PDF:76KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260610-0164-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260610-0164-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Tue, 16 Jun 2026 00:00:15 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同115(PDF:77KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260409-0115-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260409-0115-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Wed, 15 Apr 2026 00:00:14 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同270(PDF:65KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20251009-0270-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20251009-0270-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Thu, 16 Oct 2025 00:00:17 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同131(PDF:98KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0131-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0131-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Thu, 15 May 2025 00:00:20 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同132(PDF:97KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0132-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0132-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Thu, 15 May 2025 00:00:21 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同107(PDF:65KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0107-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0107-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Wed, 16 Apr 2025 00:00:14 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同110(PDF:77KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0110-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0110-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Wed, 16 Apr 2025 00:00:17 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 財務60(PDF:80KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0060-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0060-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 17 Mar 2025 00:00:16 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同62(PDF:77KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0062-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0062-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 17 Mar 2025 00:00:18 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同71(PDF:77KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0071-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0071-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 17 Mar 2025 00:00:20 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同181(PDF:72KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240709-0181-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240709-0181-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Tue, 16 Jul 2024 00:00:26 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] 同167(PDF:80KB)</title>
+    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240611-0167-14.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240611-0167-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 17 Jun 2024 00:00:19 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] PDF(PDF:64KB)</title>
+    <link>https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202504s.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202504s.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 02 Jun 2025 05:30:14 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] Excel(Excel:34KB)</title>
+    <link>https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202501.xls</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202501.xls:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 03 Mar 2025 05:30:07 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] PDF(PDF:66KB)</title>
+    <link>https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202402.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202402.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 01 Apr 2024 05:30:12 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第１表　　明治初年度以降一般会計歳入歳出予算決算(Excel:87KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/01.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/01.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第２表　　昭和38年度以降一般会計歳入歳出現計(Excel:27KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/02.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/02.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第４表　　昭和57年度以降一般会計歳入主要科目別決算(Excel:26KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第６表　　明治初年度以降一般会計歳出所管別決算(Excel:87KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/06.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/06.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第７表　　昭和５年度以降一般会計剰余金(Excel:44KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/07.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/07.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第８表　　明治23年度以降特別会計別歳入歳出決算(Excel:230KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/08.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/08.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第９表　　平成15年度以降特別会計項別歳入歳出決算、予算(Excel:488KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/09.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/09.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第10表　　昭和53年度以降政府関係機関別収入支出決算(Excel:45KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/10.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/10.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第11表　　平成15年度以降政府関係機関項別収入支出決算、予算(Excel:88KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/11.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/11.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第12表　　平成８年度以降一般会計及び特別会計四半期別収納支出状況(Excel:32KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/12.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/12.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第13表　　平成８年度以降一般会計歳入科目別四半期別収納状況(Excel:49KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/13.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/13.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第14表　　平成８年度以降一般会計歳出目的別支出済歳出額、繰越額及び不用額(Excel:32KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/14.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/14.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第15表　　平成８年度以降一般会計予備費使用状況(Excel:22KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第20表　　昭和42年度以降主要経費別分類による一般会計歳出予算現額及び決算額(Excel:275KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第22表　　平成20年度以降主要経費別分類による特別会計歳出予算現額及び決算額(Excel:92KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/22.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/22.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:13 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第24表　　平成９年度以降一般会計歳出決算目的別分類(Excel:37KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/24.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/24.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:13 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第26表　　平成20年度以降特別会計歳出決算目的別分類(Excel:27KB)</title>
+    <link>https://www.mof.go.jp/policy/budget/reference/statistics/26.xlsx</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/26.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:13 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+  </item>
+  <item>
+    <title>[変更] 国有財産の現在額(PDF:449KB)</title>
+    <link>https://www.mof.go.jp/policy/national_property/kokuyuzaisan-genzaigaku.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/national_property/kokuyuzaisan-genzaigaku.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Fri, 20 Nov 2026 05:58:45 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/policy/national_property/index.html</description>
+  </item>
+  <item>
+    <title>[変更] End of CY2023(Excel:80KB)</title>
+    <link>https://www.mof.go.jp/policy/international_policy/reference/iip/rdip_all2023.xls</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/international_policy/reference/iip/rdip_all2023.xls:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Tue, 27 May 2025 00:22:55 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] Preliminary Estimate</title>
+    <link>https://www.mof.go.jp/policy/international_policy/reference/iip/202612b.pdf</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/international_policy/reference/iip/202612b.pdf:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 07 Dec 2026 22:50:58 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm</description>
+  </item>
+  <item>
+    <title>[変更] Excel(Excel:79KB)</title>
+    <link>https://www.mof.go.jp/policy/international_policy/reference/iip/EALB6.xls</link>
+    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/international_policy/reference/iip/EALB6.xls:2027-01-01T01:41:03.240389+00:00</guid>
+    <pubDate>Mon, 07 Dec 2026 22:50:55 +0000</pubDate>
+    <description>変更文書。参照元: https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm</description>
+  </item>
+</channel></rss>
