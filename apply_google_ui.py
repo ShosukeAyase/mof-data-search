@@ -1101,9 +1101,9 @@ def main() -> int:
     }
 
     // Same chart-type selector as other items （自動/折れ線/棒/積み上げ/対数）.
-    // 科目別 data has 前年度額・本年度額 per item, so line/log draw one
-    // 前年度→本年度 line per top item; stacked stacks the top items into
-    // 前年度/本年度 bars; bar keeps the horizontal comparison. 自動=折れ線.
+    // 科目別 data is multi-year (amounts[] aligned to __kmYears);
+    // line/log draw one line per top item over all years, stacked stacks
+    // per year, bar keeps latest-vs-prev horizontal comparison. 自動=折れ線.
     const kmTypeEl = document.getElementById("km-type");
     const kmType = kmTypeEl ? kmTypeEl.value : "auto";
     if (kmType !== "bar") {
@@ -1114,7 +1114,10 @@ def main() -> int:
       const padT2 = 18, padB2 = 34;
       const plotW2 = Math.max(80, W - padL2 - padR2);
       const plotH2 = H - padT2 - padB2;
-      const vals = top.flatMap(r => [r.amount_thousand_yen, r.prev_amount_thousand_yen])
+      const kmYears = window.__kmYears || [0, 1];
+      const seriesOf = r => Array.isArray(r.amounts) ? r.amounts
+        : [r.prev_amount_thousand_yen, r.amount_thousand_yen];
+      const vals = top.flatMap(r => seriesOf(r))
                       .filter(v => typeof v === "number" && v > 0);
       const maxV = Math.max(...vals, 1);
       const minV = Math.min(...vals, maxV);
@@ -1141,34 +1144,40 @@ def main() -> int:
       }
       ctx.save();
       ctx.beginPath(); ctx.rect(padL2, padT2, plotW2, plotH2); ctx.clip();
+      const xOf = i => padL2 + plotW2 * (kmYears.length === 1 ? 0.5
+        : i / (kmYears.length - 1));
       if (kmType === "stacked") {
-        const totalPrev = top.reduce((a, r) => a + Math.max(0, r.prev_amount_thousand_yen || 0), 0);
-        const totalCurr = top.reduce((a, r) => a + Math.max(0, r.amount_thousand_yen || 0), 0);
-        const scale = plotH2 / Math.max(totalPrev, totalCurr, 1);
-        [[padL2 + plotW2 * 0.28, "prev_amount_thousand_yen"],
-         [padL2 + plotW2 * 0.72, "amount_thousand_yen"]].forEach(([cx, key]) => {
+        const totals = kmYears.map((_, yi) =>
+          top.reduce((a, r) => a + Math.max(0, seriesOf(r)[yi] || 0), 0));
+        const scale = plotH2 / Math.max(...totals, 1);
+        const bw = Math.max(4, Math.min(36, plotW2 / kmYears.length * 0.7));
+        kmYears.forEach((_, yi) => {
           let acc = 0;
           top.forEach((r, i) => {
-            const h = Math.max(0, r[key] || 0) * scale;
+            const h = Math.max(0, seriesOf(r)[yi] || 0) * scale;
             ctx.fillStyle = palette[i % palette.length];
-            ctx.fillRect(cx - 45, padT2 + plotH2 - acc - h, 90, h);
+            ctx.fillRect(xOf(yi) - bw / 2, padT2 + plotH2 - acc - h, bw, h);
             acc += h;
           });
         });
       } else {
-        const xPrev = padL2 + plotW2 * 0.18, xCurr = padL2 + plotW2 * 0.82;
         top.forEach((r, i) => {
           const c = palette[i % palette.length];
-          const pv = r.prev_amount_thousand_yen, cv = r.amount_thousand_yen;
-          if (typeof pv === "number" && pv > 0 && typeof cv === "number" && cv > 0) {
-            ctx.strokeStyle = c; ctx.lineWidth = 2.6;
-            ctx.beginPath(); ctx.moveTo(xPrev, yOf(pv)); ctx.lineTo(xCurr, yOf(cv)); ctx.stroke();
-          }
-          [[xPrev, pv], [xCurr, cv]].forEach(([x, v]) => {
+          const s = seriesOf(r);
+          ctx.strokeStyle = c; ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          let pen = false;
+          s.forEach((v, yi) => {
+            if (typeof v !== "number" || v <= 0) { pen = false; return; }
+            if (!pen) { ctx.moveTo(xOf(yi), yOf(v)); pen = true; }
+            else ctx.lineTo(xOf(yi), yOf(v));
+          });
+          ctx.stroke();
+          s.forEach((v, yi) => {
             if (typeof v !== "number" || v <= 0) return;
-            ctx.beginPath(); ctx.arc(x, yOf(v), 4.5, 0, Math.PI * 2);
+            ctx.beginPath(); ctx.arc(xOf(yi), yOf(v), 3.5, 0, Math.PI * 2);
             ctx.fillStyle = "#f29900"; ctx.fill();
-            ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.stroke();
+            ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.stroke();
           });
         });
       }
@@ -1176,13 +1185,10 @@ def main() -> int:
       // x labels
       ctx.fillStyle = txtColor; ctx.textAlign = "center";
       ctx.font = "12px Inter, Noto Sans JP, sans-serif";
-      if (kmType === "stacked") {
-        ctx.fillText("前年度額", padL2 + plotW2 * 0.28, H - 12);
-        ctx.fillText("本年度額", padL2 + plotW2 * 0.72, H - 12);
-      } else {
-        ctx.fillText("前年度額", padL2 + plotW2 * 0.18, H - 12);
-        ctx.fillText("本年度額", padL2 + plotW2 * 0.82, H - 12);
-      }
+      kmYears.forEach((yr, yi) => {
+        if (kmYears.length > 2 && yi % 2 === 1 && yi !== kmYears.length - 1) return;
+        ctx.fillText(String(yr), xOf(yi), H - 12);
+      });
       // legend (right)
       ctx.textAlign = "left"; ctx.font = "11px Inter, Noto Sans JP, sans-serif";
       top.forEach((r, i) => {
@@ -1403,13 +1409,27 @@ def main() -> int:
     elStatus.textContent = "科目別データ（kamoku_breakdown.json）を読み込み中…";
     try {
       const [resp, ftsResp] = await Promise.all([
-        fetch("./kamoku_breakdown.json", { cache: "no-store" }),
+        fetch("./kamoku_breakdown.json.gz.b64", { cache: "no-store" }),
         fetch("./kamoku_fts_index.json", { cache: "no-store" }).catch(() => null),
       ]);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const json = await resp.json();
-      if (!Array.isArray(json)) throw new Error("JSON配列ではありません");
-      kmData = json;
+      const b64 = (await resp.text()).replace(/\s/g, "");
+      const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const ds = new DecompressionStream("gzip");
+      const json = await new Response(
+        new Blob([bin]).stream().pipeThrough(ds)).json();
+      if (Array.isArray(json)) { kmData = json; }
+      else if (json && Array.isArray(json.items)) {
+        // Multi-year form: {years:[...], items:[{...,amounts:[...]}]}
+        window.__kmYears = json.years;
+        const yi = json.years.length - 1;
+        kmData = json.items.map(it => ({
+          ...it,
+          amount_thousand_yen: it.amounts[yi],
+          prev_amount_thousand_yen: it.amounts[yi - 1],
+          source_file: it.table_level === "revenue" ? "DL11001a.csv" : "DL11001b.csv",
+        }));
+      } else throw new Error("JSON形式が不正です");
       kmNorm = dedupeNormalized(kmData.map(normalizeRow));
       kmPrimaryFile = pickPrimaryFile(kmNorm);
 
