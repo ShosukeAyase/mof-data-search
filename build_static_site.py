@@ -764,13 +764,13 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
     <div class="g-card" style="padding:0.75em 1.2em">
       <div class="controls" style="margin:0">
         <div class="field" style="min-width:280px">
-          <span>表示モード（省庁別）</span>
+          <span data-i18n="km_mode_label">何を見ますか（省庁別タブ）</span>
           <select id="min-view-mode">
-            <option value="series">時系列推移（省庁別・所管別）</option>
-            <option value="kamoku">科目別内訳（内閣官房・金融庁・国税庁等の内局・外局）</option>
+            <option value="series" data-i18n="km_mode_series">省庁ごとの総額の年度推移</option>
+            <option value="kamoku" data-i18n="km_mode_kamoku">予算の中身の内訳（部局・外局ごと、項・目レベル）</option>
           </select>
         </div>
-        <span class="note" style="margin:0">年度推移と、所管・組織・項・目レベルの要求内訳を切り替えられます。</span>
+        <span class="note" style="margin:0" data-i18n="km_mode_note">「総額の推移」は省庁全体の金額、「予算の中身の内訳」はその金額が何に使われるかの明細です。</span>
       </div>
     </div>
 
@@ -824,9 +824,9 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
     <div id="min-mode-kamoku" style="display:none">
       <div class="g-card">
         <div class="controls">
-          <div class="field"><span>対象ファイル（予算区分）</span><select id="km-file"><option value="__primary__">主要明細（重複除外・b.csv）</option><option value="">全ファイル</option></select></div>
-          <div class="field"><span>所管（省庁）</span><select id="km-agency"><option value="">すべて</option></select></div>
-          <div class="field"><span>組織種別</span><select id="km-org-type">
+          <div class="field"><span data-i18n="km_file_label">重複する明細ファイルの扱い</span><select id="km-file"><option value="__primary__" data-i18n="km_file_primary">主要明細のみ（重複を除く）</option><option value="" data-i18n="km_file_all">全ファイル（重複を含む）</option></select></div>
+          <div class="field"><span data-i18n="km_agency_label">省庁で絞り込む</span><select id="km-agency"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_org_type_label">本省の部局か、外局か</span><select id="km-org-type">
             <option value="">すべて</option>
             <option value="内部部局">内部部局</option>
             <option value="内部部局・官房">内部部局・官房</option>
@@ -834,8 +834,8 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
             <option value="特別の機関">特別の機関</option>
             <option value="その他">その他</option>
           </select></div>
-          <div class="field"><span>組織（内閣官房・金融庁・国税庁等）</span><select id="km-org"><option value="">すべて</option></select></div>
-          <div class="field"><span>項・目・事業名 キーワード</span><input type="text" id="km-q" placeholder="例：税務、金融監督、給与"></div>
+          <div class="field"><span data-i18n="km_org_label">部局・外局名（例：国税庁、金融庁）</span><select id="km-org"><option value="">すべて</option></select></div>
+          <div class="field"><span data-i18n="km_keyword_label">使い道の名前で検索（項・目・事業名）</span><input type="text" id="km-q" data-i18n-ph="km_keyword_ph" placeholder="例：税務、金融監督、給与"></div>
           <div class="field"><span data-i18n="chart_type">グラフ形式</span><select id="km-type">
             <option value="auto" data-i18n="type_auto">自動</option>
             <option value="line" data-i18n="type_line">折れ線</option>
@@ -845,7 +845,8 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
           </select></div>
           <button id="km-csv" type="button">CSVダウンロード</button>
         </div>
-        <p class="note" id="km-status">科目別内訳モードを選択すると docs/kamoku_breakdown.json を読み込みます。</p>
+        <p class="note" data-i18n="km_note">予算書の歳出明細です。省庁（所管）→部局・外局（組織）→項→目の順に細かくなります。例えば財務省→国税庁→徴税費のように、省庁の予算が何にいくら使われるかを年度ごとに比べられます。出典：一般会計予算書（FY1971–FY2026）。</p>
+        <p class="note" id="km-status" data-i18n="km_status_initial">「予算の中身の内訳」を選ぶと明細データを読み込みます。</p>
         <div class="controls" id="km-summary" style="gap:1.5em;font-size:0.9em;border-top:1px solid #eef0f3;padding-top:0.7em;margin-top:0.5em">
           <span>一致件数: <strong id="km-count">0</strong> 件</span>
           <span>合計要求・予算額: <strong id="km-total">0</strong> 千円</span>
