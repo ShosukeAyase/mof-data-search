@@ -437,6 +437,15 @@ canvas {
   margin: 0.3em 0;
 }
 
+
+.chart-tooltip {
+  position: absolute; pointer-events: none; z-index: 30;
+  background: rgba(32,33,36,0.94); color: #e8eaed;
+  border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
+  line-height: 1.45; max-width: 420px; white-space: pre-line;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35); display: none;
+}
+
 .g-table-wrap {
   overflow-x: auto;
   border-radius: 12px;
@@ -856,7 +865,7 @@ mark { background: #fef08a; border-radius: 3px; padding: 0 2px; }
       <div class="g-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em">
           <strong id="km-chart-title" style="font-size:0.95em">上位12項目の年度推移</strong>
-          <span class="note" style="margin:0">
+          <span class="note" id="km-bar-legend" style="margin:0;display:none">
             <span style="display:inline-block;width:10px;height:10px;background:#1a73e8;border-radius:2px;margin-right:4px"></span>本年度額
             <span style="display:inline-block;width:10px;height:10px;background:#9aa0a6;border-radius:2px;margin:0 4px 0 10px"></span>前年度額
           </span>
@@ -1733,8 +1742,32 @@ const $ = id => document.getElementById(id);
 const LINE_COLOR = "#1a73e8";
 const POINT_FILL = "#f29900";
 const POINT_EDGE = "#ffffff";
+
+// Cursor tooltip shared by every chart （資料別/省庁別/科目別内訳）.
+function chartTooltip(cv) {
+  const host = cv.parentElement;
+  if (getComputedStyle(host).position === "static") host.style.position = "relative";
+  const tip = document.createElement("div");
+  tip.className = "chart-tooltip";
+  host.appendChild(tip);
+  return {
+    show(text, clientX, clientY) {
+      tip.textContent = text;
+      tip.style.display = "block";
+      const hr = host.getBoundingClientRect();
+      let x = clientX - hr.left + 14, y = clientY - hr.top + 14;
+      x = Math.min(x, Math.max(0, hr.width - tip.offsetWidth - 4));
+      y = Math.min(y, Math.max(0, hr.height - tip.offsetHeight - 4));
+      tip.style.left = Math.max(0, x) + "px";
+      tip.style.top = Math.max(0, y) + "px";
+    },
+    hide() { tip.style.display = "none"; },
+  };
+}
+
 function makeChart(canvasId, readoutId) {
   const cv = $(canvasId), readout = $(readoutId);
+  const tip = chartTooltip(cv);
   let pts = [], view = {resolvedType: "line"}, geom = null, hover = null;
   const xOf = y => y >= 100000 ? Math.floor(y / 100) + (y % 100 - 1) / 12 : y;
   function refSuffix(p) {
@@ -2084,7 +2117,7 @@ function makeChart(canvasId, readoutId) {
       if (d < bestD) { bestD = d; best = p; }
     }
     hover = best;
-    if (!best) { readout.textContent = ""; draw(); return; }
+    if (!best) { readout.textContent = ""; tip.hide(); draw(); return; }
     const yearLabel = best.y >= 100000
       ? t("year_month", {y: Math.floor(best.y / 100), m: best.y % 100})
       : t("fiscal_year_one", {y: best.y});
@@ -2108,9 +2141,11 @@ function makeChart(canvasId, readoutId) {
           ? `（${t("net_debt_colon", {sign: netDebtSign()})}）` : "") +
         `（${t("raw_label", {raw: displayRaw(best)})}）` + refSuffix(best);
     }
+    tip.show((view.seriesName ? trLabel(view.seriesName) + "\n" : "") +
+             readout.textContent, e.clientX, e.clientY);
     draw();
   });
-  cv.addEventListener("mouseleave", () => { hover = null; readout.textContent = ""; draw(); });
+  cv.addEventListener("mouseleave", () => { hover = null; readout.textContent = ""; tip.hide(); draw(); });
   return {
     set(points, v) {
       pts = points; view = v || {resolvedType: "line"};
@@ -3225,6 +3260,22 @@ function applyI18n() {
   const elBody = document.querySelector("#km-table tbody");
   const elNote = document.getElementById("km-note");
   const elCanvas = document.getElementById("km-chart");
+  const kmTip = elCanvas ? chartTooltip(elCanvas) : null;
+  let kmHits = [];  // {x,y,text} in CSS px, rebuilt every draw
+  if (elCanvas) {
+    elCanvas.addEventListener("mousemove", e => {
+      const rect = elCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let best = null, bestD = 48 * 48;
+      for (const h of kmHits) {
+        const d = (h.x - mx) ** 2 + (h.y - my) ** 2;
+        if (d < bestD) { bestD = d; best = h; }
+      }
+      if (best) kmTip.show(best.text, e.clientX, e.clientY);
+      else kmTip.hide();
+    });
+    elCanvas.addEventListener("mouseleave", () => kmTip && kmTip.hide());
+  }
 
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({
@@ -3285,6 +3336,7 @@ function applyI18n() {
     const barPrev = isDark ? "#5f6368" : "#bdc1c6";
 
     ctx.clearRect(0, 0, W, H);
+    kmHits = [];
 
     const top = [...rows]
       .filter(r => typeof r.amount_thousand_yen === "number" && r.amount_thousand_yen > 0)
@@ -3313,6 +3365,8 @@ function applyI18n() {
     if (kmTitleEl) kmTitleEl.textContent =
       (kmType==="bar" ? "上位12項目の本年度額と前年度額" : "上位12項目の年度推移") +
       "（単位：" + kmUnit.name + "）";
+    const kmBarLegend = document.getElementById("km-bar-legend");
+    if (kmBarLegend) kmBarLegend.style.display = kmType === "bar" ? "" : "none";
     if (kmType !== "bar") {
       const palette = ["#1a73e8","#d93025","#188038","#f29900","#9334e6","#12a5af",
                        "#e37400","#b06000","#5f6368","#c2185b","#00897b","#3949ab"];
@@ -3374,6 +3428,9 @@ function applyI18n() {
             const h = Math.max(0, seriesOf(r)[yi] || 0) * scale;
             ctx.fillStyle = palette[i % palette.length];
             ctx.fillRect(xOf(yi) - bw / 2, padT2 + plotH2 - acc - h, bw, h);
+            if (h > 0) kmHits.push({x: xOf(yi), y: padT2 + plotH2 - acc - h / 2,
+              text: labelOf(r) + "\n" + kmYears[yi] + "年度：" +
+                    kmFmt(seriesOf(r)[yi]) + " " + kmUnit.name});
             acc += h;
           });
         });
@@ -3395,6 +3452,9 @@ function applyI18n() {
             ctx.beginPath(); ctx.arc(xOf(yi), yOf(v), 3.5, 0, Math.PI * 2);
             ctx.fillStyle = "#f29900"; ctx.fill();
             ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.stroke();
+            kmHits.push({x: xOf(yi), y: yOf(v),
+              text: labelOf(r) + "\n" + kmYears[yi] + "年度：" +
+                    kmFmt(v) + " " + kmUnit.name});
           });
         });
       }
@@ -3470,6 +3530,11 @@ function applyI18n() {
       const wPrev = (Math.max(0, r.prev_amount_thousand_yen || 0) / maxVal) * plotW;
       ctx.fillStyle = barPrev;
       ctx.fillRect(padL, yMid + 1, wPrev, bh);
+      const kmLabel = [r.org, r.moku || r.kou || r.detail].filter(Boolean).join(" / ");
+      kmHits.push({x: padL + wCurr / 2, y: yMid - bh / 2 - 1,
+        text: kmLabel + "\n本年度額：" + kmFmt(r.amount_thousand_yen || 0) + " " + kmUnit.name});
+      kmHits.push({x: padL + wPrev / 2, y: yMid + bh / 2 + 1,
+        text: kmLabel + "\n前年度額：" + kmFmt(r.prev_amount_thousand_yen || 0) + " " + kmUnit.name});
 
       ctx.fillStyle = subColor;
       ctx.textAlign = "left";
