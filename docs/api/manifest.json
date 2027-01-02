@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T02:47:44+00:00",
+ "generated_at": "2027-01-02T11:04:32+00:00",
  "as_of": "2027-01-01",
  "license": "出典：財務省（*.mof.go.jp）。財務省ウェブサイトのコンテンツは特段の注記がない限り公共データ利用規約（第1.0版）PDL1.0 の下で利用可能。利用時は出典表示（「出典：財務省」）を行うこと。",
  "counts": {
@@ -157,8 +157,8 @@
  "site_files": [
   {
    "path": "catalog.json.gz.b64",
-   "bytes": 1120257,
-   "sha256": "aa616cfd18f0c2b80a26d8de6fbcbd8ce712c6a6cefb9624491db0187faa3fa2"
+   "bytes": 1120326,
+   "sha256": "07b4d014cf031cdee522e4a717bedbd41b148071af550819d40c4e50999035fe"
   },
   {
    "path": "kamoku_breakdown.json.gz.b64",
@@ -185,46 +185,40 @@
   {
    "path": "api/series.json",
    "bytes": 178656,
-   "sha256": "812b3579cabe38a4c8c34234a31333d558567fa68b589f58d4f860d02ceb92b3"
+   "sha256": "9da5595218c9790940b9956a4828312a603c0ec343ad34b47c39fbe22d4af3fc"
   },
   {
    "path": "api/codebook.json",
    "bytes": 586057,
-   "sha256": "ebd18656636f24c225f46d3e8d5484990167e014ebf1ecab0b77452df67e1b44"
+   "sha256": "ddad3c018a02e83bc03613f70fd944fc3fa92bdde88fe868cff6e288a0552928"
   },
   {
    "path": "api/codebook.md",
    "bytes": 264970,
-   "sha256": "2af132b585c01c7988c834f337e941e3e14bc1c7ff8a5136275263dd95b60ca7"
+   "sha256": "662ae29c59f0e64f7b0eba8fbce846d423d35e82046d826c199490e58a3409eb"
   },
   {
    "path": "api/delta-latest.json",
-   "bytes": 21951,
-   "sha256": "aa624e67d9d853791cb34e712d9bf67a969cd894390f0dda0754e2bacd47b760"
+   "bytes": 703607,
+   "sha256": "fb946b423aaecc2393cbd0cab2a208d27583ebc5853db8007864ca5277c97f89"
   },
   {
    "path": "api/feed.xml",
-   "bytes": 25414,
-   "sha256": "dbde3a4b5a90778d886aa3656713e9cdce54e8fa63bf14ab45b0bcc6bf91c408"
+   "bytes": 189948,
+   "sha256": "18c78f897669af670cea25ab7109c7456f129345b529432f6bd00f97e550c72f"
   },
   {
    "path": "api/history.json",
-   "bytes": 4997,
-   "sha256": "5c9cf8cbc4c906aaefb8e54c92b6d83093dab5037c5b4efe5b8fb088ce9458e2"
+   "bytes": 176564,
+   "sha256": "f2a09300faebdeb2fc267bc1e842f5b97ef9f5b7148f659ab1a9b2ecbe711663"
   },
   {
    "path": "history.json",
-   "bytes": 4997,
-   "sha256": "5c9cf8cbc4c906aaefb8e54c92b6d83093dab5037c5b4efe5b8fb088ce9458e2"
+   "bytes": 176564,
+   "sha256": "f2a09300faebdeb2fc267bc1e842f5b97ef9f5b7148f659ab1a9b2ecbe711663"
   }
  ],
  "bulk_downloads": [
-  {
-   "repo_path": "extract_merged.tsv.gz.b64",
-   "bytes": 5619023,
-   "sha256": "6918b6454d61b23f03ff542c061b0590280796c1e6d361eb376cbbd6b9689b1e",
-   "note": "リポジトリ直下（Pages対象外）。part00…を連結→base64復号→gzip展開でTSVになる。"
-  },
   {
    "repo_path": "extract_merged.tsv.gz.b64.part00",
    "bytes": 2700000,

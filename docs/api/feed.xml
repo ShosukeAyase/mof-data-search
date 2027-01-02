@@ -3,341 +3,2805 @@
   <title>財務省データ検索 更新フィード</title>
   <link>../index.html</link>
   <description>日次同期で検知した新規・変更・消失文書（直近1回分）。出典：財務省。</description>
-  <lastBuildDate>Fri, 01 Jan 2027 02:47:49 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 11:04:35 +0000</lastBuildDate>
   <item>
-    <title>[新規] 意見及び対応(PDF:121KB)</title>
-    <link>https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_zaiyudensankisyorisystem_kaisyuugyoumutou.pdf</link>
-    <guid isPermaLink="false">new:https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_zaiyudensankisyorisystem_kaisyuugyoumutou.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:52 +0000</pubDate>
-    <description>新規文書。参照元: https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/index.htm</description>
+    <title>[変更] 中国財務局の地域連携事例集（令和7年度）（PDF形式：6,422KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/chiiki/2025jireisyu.chugoku.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/chiiki/2025jireisyu.chugoku.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 24 Jun 2026 02:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/chiiki/chiikirenkeijireisyu.html</description>
   </item>
   <item>
-    <title>[新規] 意見及び対応(PDF:92KB)</title>
-    <link>https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_rizaikyokujyouhousystem_hoseioyobiijikanri.pdf</link>
-    <guid isPermaLink="false">new:https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/20261228_rizaikyokujyouhousystem_hoseioyobiijikanri.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:52 +0000</pubDate>
-    <description>新規文書。参照元: https://www.mof.go.jp/application-contact/procurement/seihuchoutatsu/index.htm</description>
+    <title>[変更] 要望受付中の物件一覧（PDF形式：137KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/content/000282453.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/content/000282453.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 29 May 2026 02:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/kanzai/riyoukenntou.html</description>
   </item>
   <item>
-    <title>[新規] (PDF:496KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/26.pdf</link>
-    <guid isPermaLink="false">new:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/26.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 02:47:04 +0000</pubDate>
-    <description>新規文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+    <title>[変更] 令和8年1月調査（令和8年1月29日公表）（PDF形式：712.4KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/content/20260129jouseichugoku.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/content/20260129jouseichugoku.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Jan 2026 04:00:16 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/chousatoukei/keichou/keizaijyousei/jouseitop.htm</description>
   </item>
   <item>
-    <title>[新規] 国土交通省・公共事業関係予算(PDF:5442KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/27.pdf</link>
-    <guid isPermaLink="false">new:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/27.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 02:47:04 +0000</pubDate>
-    <description>新規文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+    <title>[変更] 令和8年1月（令和8年1月29日公表）（PDF形式：1,492.2KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/content/20260129jouseiokayama.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/content/20260129jouseiokayama.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Jan 2026 04:00:16 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/okayama/chousatoukei/keizaijyousei/jyouseitop.htm</description>
   </item>
   <item>
-    <title>[変更] 国債金利情報(令和8年12月25日)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Sun, 27 Dec 2026 23:30:14 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/news.rss</description>
+    <title>[変更] （PDF形式：17,575.9KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/content/guidance2026r.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/content/guidance2026r.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 13 Mar 2026 08:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/soumu/shinkisaiyousyokuin.html</description>
   </item>
   <item>
-    <title>[変更] 我が国の財政事情(PDF:974KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/04.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Fri, 25 Dec 2026 00:19:17 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+    <title>[変更] 岡山県備前市穂浪字鵜ノ羽 2603番外2筆（PDF形式：1,239.3KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/content/okayamahonami2603ban.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/content/okayamahonami2603ban.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 02 Apr 2025 07:00:03 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/kanzai/itiziriyoukanou.html</description>
   </item>
   <item>
-    <title>[変更] 内閣、デジタル、復興、外務・経済協力係関係予算(PDF:7096KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/05.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Fri, 25 Dec 2026 00:19:18 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+    <title>[変更] パンフレット「地域に貢献する国有財産行政」（PDF形式：9,687KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/content/tiikikouken.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/content/tiikikouken.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 25 Jun 2026 00:30:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/kanzai/gaiyou.html</description>
   </item>
   <item>
-    <title>[変更] 経済産業、環境、司法・警察係予算(PDF:834KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/07.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/07.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Fri, 25 Dec 2026 00:19:19 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html</description>
+    <title>[変更] 学校教育における金融経済教育（PDF形式：9,862.9KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/kinyusyouken/kinchou/shinpo/250309kougisiryoukyouinn.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/kinyusyouken/kinchou/shinpo/250309kougisiryoukyouinn.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 27 Mar 2025 07:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/kinyusyouken/kinchou/shinpo/pagetg_cnt_20250309001.html</description>
   </item>
   <item>
-    <title>[変更] ・製造たばこ小売定価（令和7年4月30日変更認可）(PDF:43KB)</title>
-    <link>https://www.mof.go.jp/policy/tab_salt/topics/20250430_kouriteikahenkou_1.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/tab_salt/topics/20250430_kouriteikahenkou_1.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Thu, 01 May 2025 02:00:23 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/tab_salt/topics/kouriteika.html</description>
+    <title>[変更] 【資料4】信金中央金庫説明資料（PDF形式：4,028.4KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/syoutori/20250207_4shinkinchukin.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/syoutori/20250207_4shinkinchukin.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 15 Mar 2025 08:49:28 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/syoutori/sustainablefinancekyougikai.html</description>
   </item>
   <item>
-    <title>[変更] PDF(171KB)</title>
-    <link>https://www.mof.go.jp/public_relations/finance/202612/pdf/202612p.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/public_relations/finance/202612/pdf/202612p.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Fri, 18 Dec 2026 05:31:20 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/public_relations/finance/index.htm</description>
+    <title>[変更] 【資料5】福岡ひびき信用金庫説明資料（PDF形式：3,082.5KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/syoutori/20250207_5hukuokahibiki.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/syoutori/20250207_5hukuokahibiki.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 15 Mar 2025 08:49:29 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/syoutori/sustainablefinancekyougikai.html</description>
   </item>
   <item>
-    <title>[変更] 別紙(PDF:270KB)</title>
-    <link>https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218/bessi.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218/bessi.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Fri, 18 Dec 2026 07:17:31 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/about_mof/councils/customs_foreign_exchange/sub-of_customs/report/20261218_toushin.html</description>
+    <title>[変更] 【資料1】中国経済産業局説明資料（PDF形式：4.68MB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/syoutori/setumeisiryou1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/syoutori/setumeisiryou1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 08:44:39 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/syoutori/sustainablefinancekyougikai.html</description>
   </item>
   <item>
-    <title>[変更] 同309(PDF:73KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20261111-0309-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20261111-0309-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Tue, 17 Nov 2026 00:00:18 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 落札（PDF形式：104KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/tyoutatsu/buppinkoukoku/7haisuikekka.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/tyoutatsu/buppinkoukoku/7haisuikekka.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 08 Aug 2025 02:00:03 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/tyoutatsu/kouhou/buppinnyuraku.htm</description>
   </item>
   <item>
-    <title>[変更] 同164(PDF:76KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260610-0164-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260610-0164-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Tue, 16 Jun 2026 00:00:15 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 落札（PDF形式：32KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/tyoutatsu/yamaguchi2026sougoukanrikekka.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/tyoutatsu/yamaguchi2026sougoukanrikekka.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 24 Jun 2026 02:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/tyoutatsu/kouhou/seihu.htm</description>
   </item>
   <item>
-    <title>[変更] 同115(PDF:77KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260409-0115-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20260409-0115-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Wed, 15 Apr 2026 00:00:14 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 令和7年の災害復旧事業費（中国財務局管内分）について（PDF形式：278.7KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/zaisei/r07saigaijigyouhi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/chugoku/zaisei/r07saigaijigyouhi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 30 Sep 2026 07:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/chugoku/rizai/saigai-fukkyu.html</description>
   </item>
   <item>
-    <title>[変更] 同270(PDF:65KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20251009-0270-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20251009-0270-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Thu, 16 Oct 2025 00:00:17 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 令和8年1月判断[令和8年1月29日公表]（PDF形式：1,291.2KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/007/0704jousei.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/007/0704jousei.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Jan 2026 04:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/koho/pagefkhp00100008.html</description>
   </item>
   <item>
-    <title>[変更] 同131(PDF:98KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0131-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0131-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Thu, 15 May 2025 00:00:20 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 令和8年9月（福岡財務支局管内の経済・産業構造）（PDF形式：450.8KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/007/0802sekijyo.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/007/0802sekijyo.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 02 Sep 2026 06:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/koho/pagefkhp00100007.html</description>
   </item>
   <item>
-    <title>[変更] 同132(PDF:97KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0132-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250509-0132-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Thu, 15 May 2025 00:00:21 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] R8_1102（PDF形式：2,080.9KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/R8_1102.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/R8_1102.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 14 Oct 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukkenichiran.html</description>
   </item>
   <item>
-    <title>[変更] 同107(PDF:65KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0107-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0107-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Wed, 16 Apr 2025 00:00:14 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] R8_1103（PDF形式：1,685.5KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/R8_1103.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/R8_1103.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 14 Oct 2026 00:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukkenichiran.html</description>
   </item>
   <item>
-    <title>[変更] 同110(PDF:77KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0110-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250410-0110-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Wed, 16 Apr 2025 00:00:17 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 佐賀県（令和6年7月26日掲載）（PDF形式：2,550.9KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/akispace_saga_R60726.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/akispace_saga_R60726.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 08:54:43 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/tyousyatounoakispace.html</description>
   </item>
   <item>
-    <title>[変更] 財務60(PDF:80KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0060-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0060-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 17 Mar 2025 00:00:16 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 福岡県北九州市八幡東区東台良町219番11（PDF形式：985.5KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/kokura_higashidaira_21911_R51026.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/kokura_higashidaira_21911_R51026.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 08:54:54 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukken_shousai.html</description>
   </item>
   <item>
-    <title>[変更] 同62(PDF:77KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0062-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0062-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 17 Mar 2025 00:00:18 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 福岡県北九州市門司区広石1丁目680番5外2筆（PDF形式：740.9KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/kokura_hiroishi_R71226.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/kokura_hiroishi_R71226.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukken_shousai.html</description>
   </item>
   <item>
-    <title>[変更] 同71(PDF:77KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0071-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20250311-0071-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 17 Mar 2025 00:00:20 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 地域に貢献する国有財産行政（福岡財務支局）（PDF形式：5,794.8KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/kokuyu_pamphlet.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/kokuyu_pamphlet.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 24 Jun 2026 00:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefkhp00300002.html</description>
   </item>
   <item>
-    <title>[変更] 同181(PDF:72KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240709-0181-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240709-0181-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Tue, 16 Jul 2024 00:00:26 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 佐賀県武雄市武雄町大字武雄字高名畑1735番38（PDF形式：627.6KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/saga_takeo_173538.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/saga_takeo_173538.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 27 Oct 2026 00:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukken_shousai.html</description>
   </item>
   <item>
-    <title>[変更] 同167(PDF:80KB)</title>
-    <link>https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240611-0167-14.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/KO-20240611-0167-14.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 17 Jun 2024 00:00:19 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/jgbs/reference/kokuji_jgbs/index.htm</description>
+    <title>[変更] 長崎県佐世保市祇園町115番4外1筆（PDF形式：750.1KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/sasebo_gion_11541.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/sasebo_gion_11541.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 24 Apr 2026 00:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukken_shousai.html</description>
   </item>
   <item>
-    <title>[変更] PDF(PDF:64KB)</title>
-    <link>https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202504s.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202504s.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 02 Jun 2025 05:30:14 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm</description>
+    <title>[変更] 長崎県佐世保市東山町41番38（PDF形式：923.6KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/sasebo_higashiyama_4138.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/content/018/sasebo_higashiyama_4138.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 24 Jun 2026 00:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/bukken_shousai.html</description>
   </item>
   <item>
-    <title>[変更] Excel(Excel:34KB)</title>
-    <link>https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202501.xls</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202501.xls:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 03 Mar 2025 05:30:07 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm</description>
+    <title>[変更] (「財務局長・経済産業局長合同会議」報告資料(一部抜粋)）（PDF形式：2,611KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/html/kinyu/osirase/goudou.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/fukuoka/html/kinyu/osirase/goudou.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 08:54:38 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/fukuoka/html/kinyu/osirase/pagefukuokahp017000001_061014.html</description>
   </item>
   <item>
-    <title>[変更] PDF(PDF:66KB)</title>
-    <link>https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202402.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/202402.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 01 Apr 2024 05:30:12 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/tax_policy/reference/taxes_and_stamp_revenues/data.htm</description>
+    <title>[変更] 北海道財務局のご案内（簡易版）（PDF形式：6,886.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/001/2026_leaflet.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/001/2026_leaflet.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 16 Nov 2026 00:09:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/soumu/pagehkhp00300001.html</description>
   </item>
   <item>
-    <title>[変更] 第１表　　明治初年度以降一般会計歳入歳出予算決算(Excel:87KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/01.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/01.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:08 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 北海道財務局業務案内（全体版）（PDF形式：29,283.3KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/001/2026_pamphlet.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/001/2026_pamphlet.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 16 Nov 2026 00:09:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/soumu/pagehkhp00300001.html</description>
   </item>
   <item>
-    <title>[変更] 第２表　　昭和38年度以降一般会計歳入歳出現計(Excel:27KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/02.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/02.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 北海道財務局機構図（PDF形式：118.6KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/004/202507_kikouzu.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/004/202507_kikouzu.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 10 Jul 2025 00:00:03 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/annai/annai_8.html</description>
   </item>
   <item>
-    <title>[変更] 第４表　　昭和57年度以降一般会計歳入主要科目別決算(Excel:26KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/04.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 令和5年度説明会・セミナー実施一覧はこちら（PDF形式：42.3KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/005/r5_gyomusetsumeikaijisshiichiran.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/005/r5_gyomusetsumeikaijisshiichiran.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:53:55 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/soumu/pagehkhp005000024.html</description>
   </item>
   <item>
-    <title>[変更] 第６表　　明治初年度以降一般会計歳出所管別決算(Excel:87KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/06.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/06.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 随意契約（PDF形式：86KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r7sinnbunnkoudoku.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r7sinnbunnkoudoku.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Jun 2025 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp001000153.html</description>
   </item>
   <item>
-    <title>[変更] 第７表　　昭和５年度以降一般会計剰余金(Excel:44KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/07.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/07.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:09 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 落札（PDF形式：75KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8dennkikuutyousyoubou.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8dennkikuutyousyoubou.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 15 May 2026 00:00:14 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp_goods2026.html</description>
   </item>
   <item>
-    <title>[変更] 第８表　　明治23年度以降特別会計別歳入歳出決算(Excel:230KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/08.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/08.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:10 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 落札（PDF形式：71KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8kotonigaihekikannri.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8kotonigaihekikannri.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 22 May 2026 00:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp_consultant2026.html</description>
   </item>
   <item>
-    <title>[変更] 第９表　　平成15年度以降特別会計項別歳入歳出決算、予算(Excel:488KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/09.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/09.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:10 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 落札（PDF形式：77KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8kuutyou.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8kuutyou.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 15 May 2026 00:00:13 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp_goods2026.html</description>
   </item>
   <item>
-    <title>[変更] 第10表　　昭和53年度以降政府関係機関別収入支出決算(Excel:45KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/10.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/10.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:10 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 落札（PDF形式：93KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8syunnkougaihekikouzi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8syunnkougaihekikouzi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 16 Jul 2026 00:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp_construction2026.html</description>
   </item>
   <item>
-    <title>[変更] 第11表　　平成15年度以降政府関係機関項別収入支出決算、予算(Excel:88KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/11.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/11.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 落札（PDF形式：76KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8tyuuoukannsi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8tyuuoukannsi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 15 May 2026 00:00:13 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp_goods2026.html</description>
   </item>
   <item>
-    <title>[変更] 第12表　　平成８年度以降一般会計及び特別会計四半期別収納支出状況(Excel:32KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/12.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/12.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 落札（PDF形式：90KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8yasiroeakonnkouzi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/006/kekka_r8yasiroeakonnkouzi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/koho/pagehkhp_construction2026.html</description>
   </item>
   <item>
-    <title>[変更] 第13表　　平成８年度以降一般会計歳入科目別四半期別収納状況(Excel:49KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/13.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/13.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 法人企業景気予測調査結果（令和8年4月から6月期）（PDF形式：1,382.1KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/007/080611_business_outlook.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/007/080611_business_outlook.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 11 Jun 2026 02:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/toukei/yosoku/gaiyou_080611.html</description>
   </item>
   <item>
-    <title>[変更] 第14表　　平成８年度以降一般会計歳出目的別支出済歳出額、繰越額及び不用額(Excel:32KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/14.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/14.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:11 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 管内経済情勢報告 令和8年1月判断（PDF形式：1,620.7KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/007/20260129_report-on-the-economic-status.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/007/20260129_report-on-the-economic-status.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Jan 2026 04:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/toukei/jyousei/jyousei0801.html</description>
   </item>
   <item>
-    <title>[変更] 第15表　　平成８年度以降一般会計予備費使用状況(Excel:22KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/15.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:12 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 令和6年の繰越申請様式改定について（PDF形式：6,897.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/009/20261026_r8_kurikosisyouninyousikikaitei.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/009/20261026_r8_kurikosisyouninyousikikaitei.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/zaisei/kurikosi/pagehk_cnt_20251015001.html</description>
   </item>
   <item>
-    <title>[変更] 第20表　　昭和42年度以降主要経費別分類による一般会計歳出予算現額及び決算額(Excel:275KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/20.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:12 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] パンフレット「地域に貢献する国有財産行政（北海道財務局）」（PDF形式：4,028.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/017/kokuyupamphlet_r8.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/017/kokuyupamphlet_r8.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Jun 2026 00:30:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/kokuyuu/pagehkhp017000071.html</description>
   </item>
   <item>
-    <title>[変更] 第22表　　平成20年度以降主要経費別分類による特別会計歳出予算現額及び決算額(Excel:92KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/22.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/22.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:13 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 説明資料（PDF形式：10,195.5KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/017/shingikai_shiryo260518.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/017/shingikai_shiryo260518.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 18 May 2026 08:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/kanzai/pagehk_cnt_20260508001.html</description>
   </item>
   <item>
-    <title>[変更] 第24表　　平成９年度以降一般会計歳出決算目的別分類(Excel:37KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/24.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/24.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:13 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 説明資料（PDF形式：33,782.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/017/shingikai_shiryo261120.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/017/shingikai_shiryo261120.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Nov 2026 05:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/kanzai/pagehk_cnt_20261113001.html</description>
   </item>
   <item>
-    <title>[変更] 第26表　　平成20年度以降特別会計歳出決算目的別分類(Excel:27KB)</title>
-    <link>https://www.mof.go.jp/policy/budget/reference/statistics/26.xlsx</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/budget/reference/statistics/26.xlsx:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 28 Dec 2026 00:00:13 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/budget/reference/statistics/data.htm</description>
+    <title>[変更] 帯広市（令和8年3月6日掲載）（PDF形式：2,357.7KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/019/obihirosi_20260306.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/019/obihirosi_20260306.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 06 Mar 2026 00:30:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/kokuyuu/pagehk_cnt_20240717001.html</description>
   </item>
   <item>
-    <title>[変更] 国有財産の現在額(PDF:449KB)</title>
-    <link>https://www.mof.go.jp/policy/national_property/kokuyuzaisan-genzaigaku.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/national_property/kokuyuzaisan-genzaigaku.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Fri, 20 Nov 2026 05:58:45 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/policy/national_property/index.html</description>
+    <title>[変更] 入札案内書（一括ダウンロード）（PDF形式：3,897.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/022/00.annaisho261023.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/022/00.annaisho261023.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 23 Oct 2026 00:30:21 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/kokuyuu/kikannyuusatsu/index_00002.html</description>
   </item>
   <item>
-    <title>[変更] End of CY2023(Excel:80KB)</title>
-    <link>https://www.mof.go.jp/policy/international_policy/reference/iip/rdip_all2023.xls</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/international_policy/reference/iip/rdip_all2023.xls:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Tue, 27 May 2025 00:22:55 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm</description>
+    <title>[変更] 物件調書・写真（PDF形式：841.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/honkyoku/022/08_1_058.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/honkyoku/022/08_1_058.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 23 Oct 2026 00:30:20 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/kokuyuu/kikannyuusatsu/index_00002.html</description>
   </item>
   <item>
-    <title>[変更] Preliminary Estimate</title>
-    <link>https://www.mof.go.jp/policy/international_policy/reference/iip/202612b.pdf</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/international_policy/reference/iip/202612b.pdf:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 07 Dec 2026 22:50:58 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm</description>
+    <title>[変更] 第6回青函みらい会議リーフレット（PDF形式：1,214.6KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/kakusyo/024/20260526_seikanmiraikaigi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/kakusyo/024/20260526_seikanmiraikaigi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 30 Jun 2026 03:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/hakodate/pagehk_cnt_20260528001.html</description>
   </item>
   <item>
-    <title>[変更] Excel(Excel:79KB)</title>
-    <link>https://www.mof.go.jp/policy/international_policy/reference/iip/EALB6.xls</link>
-    <guid isPermaLink="false">changed:https://www.mof.go.jp/policy/international_policy/reference/iip/EALB6.xls:2027-01-01T01:41:03.240389+00:00</guid>
-    <pubDate>Mon, 07 Dec 2026 22:50:55 +0000</pubDate>
-    <description>変更文書。参照元: https://www.mof.go.jp/english/policy/international_policy/reference/iip/index.htm</description>
+    <title>[変更] 取組紹介資料 美馬 のゆり 氏（PDF形式：3,075.7KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/kakusyo/024/mima.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/kakusyo/024/mima.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 30 Jun 2026 03:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/hakodate/pagehk_cnt_20260528001.html</description>
+  </item>
+  <item>
+    <title>[変更] 取組紹介資料 庄司 健人 氏（PDF形式：3,312.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/kakusyo/024/shoji.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/kakusyo/024/shoji.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 30 Jun 2026 03:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/hakodate/pagehk_cnt_20260528001.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和7年度旭川財務事務所管内の地方公共団体に対する財政融資資金の貸付状況について（PDF形式：2,220.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokkaido/content/kakusyo/029/20260828_kohyo.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokkaido/content/kakusyo/029/20260828_kohyo.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 28 Aug 2026 01:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokkaido/asahikawa/pagehk_cnt_20260828.html</description>
+  </item>
+  <item>
+    <title>[変更] 資料（PDF形式：1,510.2KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/003/2023052505.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/003/2023052505.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 20 Aug 2026 00:30:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehokurikuhp003000046_230518.html</description>
+  </item>
+  <item>
+    <title>[変更] 挨拶（PDF形式：69.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/003/2023120805.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/003/2023120805.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 20 Aug 2026 00:30:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehokurikuhp003000046_231124.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和7・8年度競争参加資格者名簿（測量等）（令和8年9月30日現在）（PDF形式：6,425.1KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/005/2026103002.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/005/2026103002.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Oct 2026 23:30:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/procurement/pagehr_cnt_20261023001.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和8年1月（PDF形式：3,123.4KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/006/2026012902.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/006/2026012902.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Jan 2026 04:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/keizai/keizai_jyousei.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和8年7月から9月期（PDF形式：3,118.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/006/2026091101.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/006/2026091101.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 11 Sep 2026 02:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/keizai/keizai_houjinkeiki.html</description>
+  </item>
+  <item>
+    <title>[変更] 資料（PDF形式：8,140.9KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/013/2024032210.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/013/2024032210.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:27:01 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehr_cnt_20240228001.html</description>
+  </item>
+  <item>
+    <title>[変更] 資料（PDF形式：3,233KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/013/2025032808.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/013/2025032808.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 02 Jun 2025 08:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/content/013/pagehr_cnt_20250324001.html</description>
+  </item>
+  <item>
+    <title>[変更] 【全体版】事業承継関係機関ガイドブック（石川県版：令和8年4月1日現在）（PDF形式：20,532.6KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/013/2026061201.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/013/2026061201.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 12 Jun 2026 01:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehr_cnt_20230224001-2.html</description>
+  </item>
+  <item>
+    <title>[変更] 石川県信用保証協会（PDF形式：290.5KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/013/2026061205.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/013/2026061205.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 12 Jun 2026 01:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehr_cnt_20230224001-2.html</description>
+  </item>
+  <item>
+    <title>[変更] 詳細確認用資料（入札案内書）（PDF形式：7,672KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/015/2026121505.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/015/2026121505.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 23:30:14 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/senchaku_ishikawa_202612.html</description>
+  </item>
+  <item>
+    <title>[変更] 調書等（PDF形式：6,261.2KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/015/20261215108.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/015/20261215108.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 23:30:16 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/senchaku_ishikawa_202612.html</description>
+  </item>
+  <item>
+    <title>[変更] 売買契約書（案）（PDF形式：3,534.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/015/2026121513.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/015/2026121513.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 23:30:24 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/senchaku_fukui_202612.html</description>
+  </item>
+  <item>
+    <title>[変更] 詳細確認用資料（入札案内書）（PDF形式：7,672KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/015/2026121515.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/015/2026121515.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 23:30:27 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/senchaku_fukui_202612.html</description>
+  </item>
+  <item>
+    <title>[変更] 調書等（PDF形式：49,617KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/015/20261215203.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/015/20261215203.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 23:30:27 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/senchaku_toyama_202612.html</description>
+  </item>
+  <item>
+    <title>[変更] 調書等（PDF形式：29,861.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/015/20261215207.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/015/20261215207.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 23:30:22 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/senchaku_toyama_202612.html</description>
+  </item>
+  <item>
+    <title>[変更] 石川県（令和6年8月29日掲載）（PDF形式：14,094.8KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/017/2024082901.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/017/2024082901.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:26:48 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/kanzai/pagehokurikuhp0150000829.html</description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/hokuriku/content/018/2025100207.pdf</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/018/2025100207.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/018/2025100207.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Oct 2025 23:30:15 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/hokuriku/content/018/2025100209.pdf</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/018/2025100209.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/018/2025100209.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Oct 2025 23:30:20 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/hokuriku/content/018/2025100211.pdf</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/018/2025100211.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/018/2025100211.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Oct 2025 23:30:17 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/hokuriku/content/018/2025100212.pdf</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/018/2025100212.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/018/2025100212.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Oct 2025 23:30:19 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/hokuriku/content/018/2025100213.pdf</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/018/2025100213.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/018/2025100213.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Oct 2025 23:30:22 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] 日本政策金融公庫 富山支店（PDF形式：2,551.6KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/022/2026061208.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/022/2026061208.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 12 Jun 2026 01:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehr_cnt_20260612001.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和8年10月（PDF形式：1,455.6KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/025/2026110501.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/025/2026110501.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 05 Nov 2026 04:00:11 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/fukui/pagehrhp03000004.html</description>
+  </item>
+  <item>
+    <title>[変更] 【全体版】事業承継関係機関ガイドブック（福井県版：令和8年4月1日現在）（PDF形式：17,302.3KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/026/2026062601.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/026/2026062601.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Jun 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehr_cnt_20260622001.html</description>
+  </item>
+  <item>
+    <title>[変更] 福井県事業承継・引継ぎ支援センター（PDF形式：663.1KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/content/026/2026062604.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/content/026/2026062604.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Jun 2026 00:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/chiiki/pagehr_cnt_20260622001.html</description>
+  </item>
+  <item>
+    <title>[変更] 北陸財務局財務専門官採用パンフレット（PDF形式：14,246.2KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/saiyou/20260128.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/saiyou/20260128.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 05 Oct 2026 02:31:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/saiyou/saiyou_shinki.html</description>
+  </item>
+  <item>
+    <title>[変更] 志望カード（建築区分）（PDF形式：92.5KB）</title>
+    <link>https://lfb.mof.go.jp/hokuriku/soumu/20260529-1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/hokuriku/soumu/20260529-1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sun, 31 May 2026 23:30:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/hokuriku/saiyou/20250601-1.html</description>
+  </item>
+  <item>
+    <title>[変更] 「関東財務局 地域連携事例集（令和7年度）」（PDF形式：5,109.2KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/chiiki/kanto_chiikirenkei_jireisyu_R7.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/chiiki/kanto_chiikirenkei_jireisyu_R7.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 19 Jun 2026 00:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/chiiki/jireisyuu.html</description>
+  </item>
+  <item>
+    <title>[変更] リーフレット（神奈川県）（PDF形式：936.4KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/07yokohama-saimu.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/07yokohama-saimu.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 02 Apr 2026 05:49:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/information/5222_200407/madaguchi.htm</description>
+  </item>
+  <item>
+    <title>[変更] 長野財務事務所パンフレット（PDF形式：2,884.6KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/08nagano.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/08nagano.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Apr 2026 00:00:15 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/information/pamphlet.htm</description>
+  </item>
+  <item>
+    <title>[変更] 法人企業景気予測調査 令和8年1月から3月期（千葉県分）（PDF形式：4,591.8KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20260312_yosoku_chiba.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20260312_yosoku_chiba.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 12 Mar 2026 06:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/chiba/pageknthp074000027.html</description>
+  </item>
+  <item>
+    <title>[変更] 法人企業景気予測調査 令和8年1月から3月期（神奈川県分）（PDF形式：4,570.3KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20260312_yosoku_kanagawa.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20260312_yosoku_kanagawa.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 12 Mar 2026 04:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/yokohama/pageknthp104000084.html</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：26KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20260424gouchou3.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20260424gouchou3.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 24 Apr 2026 00:00:15 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tyoutatsu/nyuusatsu/bpn_nyu-raku.htm</description>
+  </item>
+  <item>
+    <title>[変更] 法人企業景気予測調査 令和8年4月から6月期（千葉県分） （PDF形式：4,450.9KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20260611_yosoku_chiba.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20260611_yosoku_chiba.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 11 Jun 2026 06:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/chiba/pageknthp074000009.html</description>
+  </item>
+  <item>
+    <title>[変更] 法人企業景気予測調査 令和8年4月から6月期（茨城県分）（PDF形式：4,249.6KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20260611_yosoku_mito.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20260611_yosoku_mito.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 11 Jun 2026 04:30:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/mito/pageknthp059000120.html</description>
+  </item>
+  <item>
+    <title>[変更] 法人企業景気予測調査 令和8年4月から6月期（埼玉県分）（PDF形式：4,478.3KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20260611_yosoku_saitama.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20260611_yosoku_saitama.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 11 Jun 2026 03:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/keichou/pagekthp011000011.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和8年12月18日（PDF形式：53KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20261218gouchou1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20261218gouchou1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/koho/pagekthp00100016.htm</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：36KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20261223rakusatukekka_ups.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/20261223rakusatukekka_ups.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tyoutatsu/nyuusatsu/kouji_nyu-raku1.htm</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：27KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/6rakusatu.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/6rakusatu.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 16 Apr 2026 00:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tyoutatsu/nyuusatsu/bpn_nyu-raku.htm</description>
+  </item>
+  <item>
+    <title>[変更] 物件調書（PDF形式：326.8KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/7tou_r80527bukkentyousyo-0031.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/7tou_r80527bukkentyousyo-0031.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 09 Sep 2026 00:00:21 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/content/pagekt_cnt_20260909001.html</description>
+  </item>
+  <item>
+    <title>[変更] 物件調書（PDF形式：281.9KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/7tou_r80527bukkentyousyo-0048.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/7tou_r80527bukkentyousyo-0048.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 09 Sep 2026 00:00:23 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/content/pagekt_cnt_20260909001.html</description>
+  </item>
+  <item>
+    <title>[変更] 写真（PDF形式：408.8KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/7tou_r80527buukengazou-0024.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/7tou_r80527buukengazou-0024.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 09 Sep 2026 00:00:23 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/content/pagekt_cnt_20260909001.html</description>
+  </item>
+  <item>
+    <title>[変更] 写真（PDF形式：483.6KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/7tou_r80527buukengazou-0042.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/7tou_r80527buukengazou-0042.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 09 Sep 2026 00:00:24 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/content/pagekt_cnt_20260909001.html</description>
+  </item>
+  <item>
+    <title>[変更] 物件調書（PDF形式：5,596.3KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/7tou_r81214bukkentyousyo-0049.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/7tou_r81214bukkentyousyo-0049.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:17 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/r81214_bukkenitiranhyou_tatemono.html</description>
+  </item>
+  <item>
+    <title>[変更] 神奈川県の経済情勢報告 令和8年4月（PDF形式：4,235KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/kanagawa-keizai8.4.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/kanagawa-keizai8.4.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 22 Apr 2026 04:00:23 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/yokohama/pageknthp104000086.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和7年度分（PDF形式：5,445KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/kouhyousiryour7.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/kouhyousiryour7.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 05 Aug 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/yokohama/pageknthp104000012.html</description>
+  </item>
+  <item>
+    <title>[変更] 新潟県の経済情勢報告 令和8年4月（PDF形式：811KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/niigata-keizai8.4.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/niigata-keizai8.4.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 22 Apr 2026 04:00:24 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/niigata/pageknthp116000032.html</description>
+  </item>
+  <item>
+    <title>[変更] 横浜第2合同庁舎の管理・運営業務における民間競争入札実施要項（電気・機械・監視制御設備点検等業務、執務環境測定等業務）（PDF形式：12,949.6KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/r7-9youkou_setsubi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/r7-9youkou_setsubi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 27 Jun 2025 00:00:13 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/procurement/pagekthp008000021.html</description>
+  </item>
+  <item>
+    <title>[変更] 佐藤 洋彰 様 講演資料（PDF形式：6,091.8KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/shinshu_salon3-1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/shinshu_salon3-1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 31 Jul 2026 00:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/nagano/pagekt_cnt_20260618001.html</description>
+  </item>
+  <item>
+    <title>[変更] 東京都の経済情勢報告 令和8年10月（PDF形式：502.3KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/tokyo-keizai8.10.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/tokyo-keizai8.10.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 05 Nov 2026 04:00:22 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tokyo/pageknthp083000094.html</description>
+  </item>
+  <item>
+    <title>[変更] 低入価格調査の概要（PDF形式：138KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/tsukuba_20260722-1_teinyuutyousa.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/tsukuba_20260722-1_teinyuutyousa.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 22 Jul 2026 00:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tyoutatsu/nyuusatsu/bpn_nyu-raku.htm</description>
+  </item>
+  <item>
+    <title>[変更] 報道発表資料（PDF形式：842.8KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/zaiseiyuushiniigatakouhyou_r8.8.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/content/zaiseiyuushiniigatakouhyou_r8.8.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 05 Aug 2026 04:00:20 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/niigata/pageknthp116000007.html</description>
+  </item>
+  <item>
+    <title>[変更] さいたま新都心合同庁舎1号館への入館案内について（PDF形式：565.5KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/information/saitamanyukanannai.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/information/saitamanyukanannai.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/information/saitamamap.htm</description>
+  </item>
+  <item>
+    <title>[変更] 公表資料（PDF形式：1.14MB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/274kouhyousiryou.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/274kouhyousiryou.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:21:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/pagekthp03500017411.html</description>
+  </item>
+  <item>
+    <title>[変更] 群馬県（PDF形式：5,136.5KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu2/2604akisupe-su_gunma.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu2/2604akisupe-su_gunma.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 24 Apr 2026 00:00:20 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/katsu2/pagekt_cnt_20240404001.html</description>
+  </item>
+  <item>
+    <title>[変更] 東京都（23区）（PDF形式：98,782.2KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu2/2604akisupe-su_tokyo23ku.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu2/2604akisupe-su_tokyo23ku.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 24 Apr 2026 00:00:30 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/katsu2/pagekt_cnt_20240404001.html</description>
+  </item>
+  <item>
+    <title>[変更] 山梨県（PDF形式：3,764.2KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu2/2604akisupe-su_yamanashi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu2/2604akisupe-su_yamanashi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 24 Apr 2026 00:00:20 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/katsu2/pagekt_cnt_20240404001.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和7年12月契約分（PDF形式：48.9KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/2601kashi.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/2601kashi.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 21 Jan 2026 00:00:19 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/pagekthp035000118.html</description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/01saitama/saitama-063.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/01saitama/saitama-063.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/01saitama/saitama-063.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 02 Feb 2026 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/02tokyo/tokyo-056.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/02tokyo/tokyo-056.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/02tokyo/tokyo-056.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 25 Dec 2026 00:17:10 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-052.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-052.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-052.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:20:14 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-053.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-053.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-053.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:20:14 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-054.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-054.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-054.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:20:14 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-086.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-086.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-086.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:20:17 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-088.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-088.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/03kanagawa/kanagawa-088.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:20:16 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-028.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-028.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-028.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:30:09 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-031.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-031.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-031.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:30:09 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-032.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-032.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-032.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:30:10 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-064.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-064.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-064.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:30:12 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-077.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-077.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-077.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 05 Jan 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-078.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-078.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/04chiba/chiba-078.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 05 Jan 2026 00:00:08 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/05ibaraki/ibaraki-049.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/05ibaraki/ibaraki-049.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/05ibaraki/ibaraki-049.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:40:11 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-001.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-001.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:50:08 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-031.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-031.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-031.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:50:11 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-032.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-032.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-032.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:50:11 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-034.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-034.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-034.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:50:12 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-069.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-069.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/06tochigi/tochigi-069.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 00:50:15 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/07gunma/gunma-010.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/07gunma/gunma-010.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/07gunma/gunma-010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 01:00:07 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/07gunma/gunma-045.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/07gunma/gunma-045.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/07gunma/gunma-045.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 01:00:10 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/08yamanashi/yamanashi-025.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/08yamanashi/yamanashi-025.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/08yamanashi/yamanashi-025.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 25 Dec 2026 00:17:10 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/09nagano/nagano-030.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/09nagano/nagano-030.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/09nagano/nagano-030.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 02 Feb 2026 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-017.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-017.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-017.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 01:30:09 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-018.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-018.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-018.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 01:30:08 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-048.pdf</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-048.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/katsu3/bukken/10niigata/niigata-048.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 26 Dec 2025 01:30:12 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] 資料5 維持管理業務に関する要求水準書【案】（追加）（PDF形式：613.2KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/pfi/09kosuge-shiryou5ijikannri1120.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/pfi/09kosuge-shiryou5ijikannri1120.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Nov 2026 00:00:09 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/pfi/pagekt_cnt_20240718002.html</description>
+  </item>
+  <item>
+    <title>[変更] 実施方針（変更版）（PDF形式：281.2KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/pfi/kiri-20250502new-pfipolicy.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/pfi/kiri-20250502new-pfipolicy.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 02 May 2025 00:00:02 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/pfi/pagekt_cnt_20250116001.html</description>
+  </item>
+  <item>
+    <title>[変更] 第44回旧軍港市国有財産処理審議会の開催結果について（PDF形式：2.69MB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/singikai/44houdouhappyousiryou.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/singikai/44houdouhappyousiryou.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:21:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/singikai/pagekthp035000121_000141.html</description>
+  </item>
+  <item>
+    <title>[変更] 第286回議事録（PDF形式：467KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/singikai/gijiroku286.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/singikai/gijiroku286.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 23 Dec 2026 07:38:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/soutenken/mokuji_00003.htm</description>
+  </item>
+  <item>
+    <title>[変更] 第283回国有財産関東地方審議会・説明資料（PDF形式：5.23MB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kanzai/singikai/setsumeisiryou283.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kanzai/singikai/setsumeisiryou283.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 16 Dec 2025 08:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kanzai/pagekt_cnt_20251208001.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和8年1月（最近の関東財務局管内の経済情勢、地域におけるAI活用を巡る現状、特徴的なAI企業の事例紹介）（PDF形式：890.9KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/keichou/kyokutyoukaigishiryou8.1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/keichou/kyokutyoukaigishiryou8.1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 29 Jan 2026 04:00:24 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/keichou/pagekthp011000058.html</description>
+  </item>
+  <item>
+    <title>[変更] 第13回「経済財政に関する山梨コンファレンス」開催結果（PDF形式：40,516.6KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kofu/13.yamanashi_conference.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kofu/13.yamanashi_conference.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 14 Jul 2025 00:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kofu/pageknthp20250001.html</description>
+  </item>
+  <item>
+    <title>[変更] 講演資料（キャップクラウド株式会社）（PDF形式：8,508.9KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/kofu/kouenshiryou_02.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/kofu/kouenshiryou_02.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:21:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/kofu/pageknthp120000087.html</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：40KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/procurement/20251029matunoki-kekka.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/procurement/20251029matunoki-kekka.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Apr 2026 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tyoutatsu/nyuusatsu/kouji_nyu-raku1.htm</description>
+  </item>
+  <item>
+    <title>[変更] 変更契約（PDF形式：36KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/procurement/20260622matsu3-2senmen-henkou.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/procurement/20260622matsu3-2senmen-henkou.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 22 Jun 2026 00:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tyoutatsu/nyuusatsu/kouji_nyu-raku1.htm</description>
+  </item>
+  <item>
+    <title>[変更] 関東信越国税局契約一覧表（PDF形式：449KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/procurement/kokuzei2026-1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/procurement/kokuzei2026-1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:12 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/procurement/pagekt_cnt_20261027003.html</description>
+  </item>
+  <item>
+    <title>[変更] 様式（PDF形式：105.9KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/rizai/14_000127347.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/rizai/14_000127347.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 21 Jan 2026 00:00:18 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/rizai/pagekthp032000818.html</description>
+  </item>
+  <item>
+    <title>[変更] （令和8年5月29日公表分）（PDF形式：278.1KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/tabaco_etc/shinki20260529.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kantou/tabaco_etc/shinki20260529.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 29 May 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kantou/tabaco_etc/pagekthp020000010.html</description>
+  </item>
+  <item>
+    <title>[変更] ◯近畿財務局における地域連携（令和2年度）（PDF形式：2,933.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600008.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600008.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:43 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000037.html</description>
+  </item>
+  <item>
+    <title>[変更] ◯近畿財務局における地域連携（令和3年度）（PDF形式：2,392.5KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600035.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600035.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:43 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000037.html</description>
+  </item>
+  <item>
+    <title>[変更] ●女性活躍支援の取組（令和4年6月30日 VOL.92）（PDF形式：988KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600036.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600036.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:51 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] ●～こんなケースにも使える！～中小企業向け補助金等活用セミナー（令和4年10月18日 VOL.100）（PDF形式：1,240.6KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600049.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600049.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:52 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] ◯近畿財務局における地域連携（令和4年度）（PDF形式：4,180.4KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600064.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600064.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:45 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000037.html</description>
+  </item>
+  <item>
+    <title>[変更] ●地域金融機関の経営トップ等への脱炭素関連インタビュー（令和6年5月30日 VOL.126）（PDF形式：2,311.8KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600094.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600094.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:42:09 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] ◯近畿財務局における地域連携（令和5年度）（PDF形式：4,664.5KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600095.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600095.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 15 Mar 2025 08:46:16 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000037.html</description>
+  </item>
+  <item>
+    <title>[変更] ●「守山市 地域未来ミーティング」を開催！（令和7年3月13日 VOL.137）（PDF形式：555.6KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600117.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600117.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:42:26 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] ●第4回関西交通ネットワーク大商談会（令和7年4月17日 VOL.138）（PDF形式：5,701.2KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600118.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600118.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 17 Apr 2025 01:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] ●女性のための起業セミナー第二弾“「好き」をかたちにする方法”を開催（同志社女子大）（令和7年6月12日 VOL.143）（PDF形式：3,064.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600126.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600126.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 12 Jun 2025 01:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] ●双方向の県内就職支援活動にTRY！（令和7年6月30日 VOL.148）（PDF形式：864.4KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/006/00600135.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/006/00600135.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 30 Jun 2025 01:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/soumu/pagekinkihp006000073.html</description>
+  </item>
+  <item>
+    <title>[変更] 近畿財務局説明会・セミナー一覧（令和8年12月3日時点）（PDF形式：465.4KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/007/00700230.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/007/00700230.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 03 Dec 2026 01:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/explain-zaimisenmonkan.html</description>
+  </item>
+  <item>
+    <title>[変更] 令和8年10月から12月期調査（令和8年12月10日公表）（PDF形式：1,351.7KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/011/01100150.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/011/01100150.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 10 Dec 2026 02:30:10 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/476_00001.html</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：84KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/013/01300069.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/013/01300069.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 15 Mar 2025 08:46:20 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/buppin6koukoku_nyusatsu.html</description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kinki/content/016/01600035.pdf</title>
+    <link>https://lfb.mof.go.jp/kinki/content/016/01600035.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/016/01600035.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 01 Oct 2025 00:00:08 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] 製造たばこ小売販売業営業所移転許可者一覧（PDF形式：84.8KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/019/01900134.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/019/01900134.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 27 Feb 2026 01:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/rizai/pagekk_cnt_20260218001.html</description>
+  </item>
+  <item>
+    <title>[変更] 報告書様式（PDF形式：83.8KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/026/02600029.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/026/02600029.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:42:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/file/rizai/pagekinkihp026000063.html</description>
+  </item>
+  <item>
+    <title>[変更] 3 別冊：実地監査・財務状況把握編（PDF形式：11,968.8KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/028/02800042.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/028/02800042.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 27 Nov 2026 01:00:08 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/175.html</description>
+  </item>
+  <item>
+    <title>[変更] パンフレット「地域に貢献する国有財産行政（近畿財務局）」（PDF形式：4.5MB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/029/02900016.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/029/02900016.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 22 Jun 2026 00:30:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp029000122.html</description>
+  </item>
+  <item>
+    <title>[変更] 開催結果（PDF形式：6,087.9KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/029/02900188.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/029/02900188.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 19 May 2026 08:00:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekk_cnt_20260517001.html</description>
+  </item>
+  <item>
+    <title>[変更] 大阪府（令和7年2月12日更新）（PDF形式：4,902.9KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/030/03000014.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/030/03000014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 10 Dec 2025 08:35:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp030000129.html</description>
+  </item>
+  <item>
+    <title>[変更] 変更契約（PDF形式：41KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/031/03100525.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/031/03100525.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 28 Mar 2025 07:59:03 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/kouji6koukoku_nyusatsu.html</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：74KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/031/03100578.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/031/03100578.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sun, 28 Sep 2025 23:41:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/kouji7koukoku_nyusatsu.html</description>
+  </item>
+  <item>
+    <title>[変更] 変更契約（PDF形式：44KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/031/03100606.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/031/03100606.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 12 Mar 2026 08:29:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/buppin7koukoku_nyusatsu.html</description>
+  </item>
+  <item>
+    <title>[変更] 落札（PDF形式：76KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/031/03100619.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/031/03100619.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 31 Mar 2026 03:56:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/kouji7koukoku_nyusatsu.html</description>
+  </item>
+  <item>
+    <title>[変更] 建設工事 （令和8年9月30日時点）（PDF形式：16,877.9KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/031/03100684.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/031/03100684.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 26 Oct 2026 00:00:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp031000180.html</description>
+  </item>
+  <item>
+    <title>[変更] 兵庫県神戸市垂水区上高丸3丁目2252-1863 外3筆（PDF形式：1,919.6KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500044.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500044.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:41 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp029000125.html</description>
+  </item>
+  <item>
+    <title>[変更] 京都府京都市上京区西洞院通椹木町上る東裏辻町418番1 外1筆（PDF形式：641.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500088.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500088.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:43 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp029000125.html</description>
+  </item>
+  <item>
+    <title>[変更] 利用方針説明資料（PDF形式：1,214KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500089.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500089.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 08 Apr 2025 09:40:42 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp029000125.html</description>
+  </item>
+  <item>
+    <title>[変更] 京都府舞鶴市字余部上小字余部上634番21（PDF形式：354.4KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500284.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500284.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 16 Oct 2026 07:44:28 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/content/035/pagekk_cnt_20251006001.html</description>
+  </item>
+  <item>
+    <title>[変更] 兵庫県佐用郡佐用町大垣内字宮地102番（PDF形式：673.2KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500319.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500319.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 16 Oct 2026 07:44:29 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/content/035/pagekk_cnt_20251006001.html</description>
+  </item>
+  <item>
+    <title>[変更] 和歌山県和歌山市中之島字東垣内1999番2（PDF形式：705.5KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500351.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500351.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 16 Oct 2026 07:44:32 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/content/035/pagekk_cnt_20251006001.html</description>
+  </item>
+  <item>
+    <title>[変更] 滋賀県東近江市宮川町字小倉谷657番139（PDF形式：565.2KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500374.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500374.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 16 Oct 2026 07:44:33 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/content/035/pagekk_cnt_20251006001.html</description>
+  </item>
+  <item>
+    <title>[変更] 滋賀県甲賀市信楽町中野字南垣外641番100（PDF形式：444.5KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500376.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500376.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 16 Oct 2026 07:44:34 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/content/035/pagekk_cnt_20251006001.html</description>
+  </item>
+  <item>
+    <title>[変更] 滋賀県高島市安曇川町中野字臼谷1244番1060（PDF形式：613.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500387.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500387.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 16 Oct 2026 07:44:35 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/content/035/pagekk_cnt_20251006001.html</description>
+  </item>
+  <item>
+    <title>[変更] 管理処分の方向性を検討中及び個別に活用方針を定めるとした物件（PDF形式：49.2KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/035/03500457.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/035/03500457.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 03 Aug 2026 01:00:07 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp029000124.html</description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kinki/content/038/03801360.pdf</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801360.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/038/03801360.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 10 Feb 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kinki/content/038/03801361.pdf</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801361.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/038/03801361.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 10 Feb 2026 00:00:10 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] https://lfb.mof.go.jp/kinki/content/038/03801363.pdf</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801363.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/038/03801363.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Tue, 10 Feb 2026 00:00:11 +0000</pubDate>
+    <description>変更文書。参照元: </description>
+  </item>
+  <item>
+    <title>[変更] 【2304】の詳細はこちら（PDF形式：1,379.8KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801726.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/038/03801726.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:29 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/0802bukkenn.html</description>
+  </item>
+  <item>
+    <title>[変更] 「兵庫県内の地方公共団体に対する財政融資資金の貸付状況(令和7年度)」を掲載しました。（PDF形式：1.9MB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/053/05300055.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/053/05300055.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 20 Aug 2026 04:00:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/index_new2026.html</description>
+  </item>
+  <item>
+    <title>[変更] 「法人企業景気予測調査（令和8年1月から3月期）」を掲載しました。（PDF形式：257KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/068/06800057.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/068/06800057.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 09 Dec 2026 08:41:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/index_new2026.html</description>
+  </item>
+  <item>
+    <title>[変更] 「法人企業景気予測調査（令和8年4月から6月期）」を掲載しました。（PDF形式：255KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/068/06800059.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kinki/content/068/06800059.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Wed, 09 Dec 2026 08:41:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kinki/koho/index_new2026.html</description>
+  </item>
+  <item>
+    <title>[変更] 講演資料（株式会社日本総合研究所）（PDF形式：3,687.5KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/forum05-1.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/forum05-1.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 27 Jun 2025 00:33:04 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/kagoshima/kagoshima_forum_20220428.html</description>
+  </item>
+  <item>
+    <title>[変更] 金融機関等へのご相談について（各金融機関相談窓口のご案内）（PDF形式：9,148.6KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/001/kinyusoudanmadoguchi20260826.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/001/kinyusoudanmadoguchi20260826.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Thu, 27 Aug 2026 01:06:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/r8kumamotoearthquake.html</description>
+  </item>
+  <item>
+    <title>[変更] 講演資料（アマビズ）（PDF形式：10,119.3KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/000229713.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/000229713.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Jun 2025 08:18:14 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/kumamoto_forum_20190220.html</description>
+  </item>
+  <item>
+    <title>[変更] 講演資料（熊本県商工観光労働部）（PDF形式：1,260.5KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/000237236.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/000237236.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Jun 2025 08:18:14 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/kumamoto_forum_20190604.html</description>
+  </item>
+  <item>
+    <title>[変更] 発表資料（一般社団法人Work Design Lab）（PDF形式：8,179.1KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/000256924.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/000256924.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Jun 2025 08:18:16 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/kumamoto_forum_20200124.html</description>
+  </item>
+  <item>
+    <title>[変更] 講演資料（熊本大学）（PDF形式：13,524KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/20220128.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/20220128.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Jun 2025 08:18:18 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/kumamoto_forum_20211129.html</description>
+  </item>
+  <item>
+    <title>[変更] オープンセミナー大分（PDF形式：574.2KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/open_oita_20270122.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/open_oita_20270122.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sun, 06 Dec 2026 23:30:06 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/pagekyusyuhp004000144.html</description>
+  </item>
+  <item>
+    <title>[変更] 「財務専門官 九州財務局 採用案内パンフレット」（PDF形式：14,209.6KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/pamphlet2025.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/pamphlet2025.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sun, 14 Dec 2025 23:30:05 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/recruit/saiyo.html</description>
+  </item>
+  <item>
+    <title>[変更] 講演資料（株式会社三松）（PDF形式：6,286.3KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/004/r5sannmatu.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/004/r5sannmatu.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Fri, 20 Jun 2025 08:18:17 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/kumamoto_forum_20230517.html</description>
+  </item>
+  <item>
+    <title>[変更] 結果（PDF形式：37KB）</title>
+    <link>https://lfb.mof.go.jp/kyusyu/content/list/005/r080630_gouchou_denki.pdf</link>
+    <guid isPermaLink="false">changed:https://lfb.mof.go.jp/kyusyu/content/list/005/r080630_gouchou_denki.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Mon, 29 Jun 2026 23:30:15 +0000</pubDate>
+    <description>変更文書。参照元: https://lfb.mof.go.jp/kyusyu/soumu/seifu.html</description>
+  </item>
+  <item>
+    <title>[消失] 志望カード（PDF）（PDF形式：76.9KB）</title>
+    <link>https://lfb.mof.go.jp/chugoku/annai/jinji/syokuinbosyu/shiboukado2026.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/chugoku/annai/jinji/syokuinbosyu/shiboukado2026.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/chugoku/annai/jinji/syokuinbosyu/keikensyasaiyousshiken20261030.html</description>
+  </item>
+  <item>
+    <title>[消失] 志望カード（経験者採用試験）（PDF形式：216.5KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/004/siboukado_2026.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/004/siboukado_2026.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/html/saiyou/keikensyasaiyou.html</description>
+  </item>
+  <item>
+    <title>[消失] 誓約書（PDF形式：49.6KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/baikai_seiyakusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/baikai_seiyakusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 一般媒介契約書（案）（PDF形式：119.5KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/baikaikeiyakusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/baikaikeiyakusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産媒介申込書（PDF形式：42.6KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/baikaimousikomisyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/baikaimousikomisyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 業務仕様書（PDF形式：48.5KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/gyoumusiyousyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/gyoumusiyousyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産媒介公告書（小倉出張所）（PDF形式：83.8KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/kokura_baikaikoukokusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/kokura_baikaikoukokusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産媒介公告書（福岡財務支局）（PDF形式：82.9KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/kyoku_baikaikoukokusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/kyoku_baikaikoukokusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産媒介公告書（長崎財務事務所）（PDF形式：85.2KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/nagasaki_baikaikoukokusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/nagasaki_baikaikoukokusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産媒介公告書（佐賀財務事務所）（PDF形式：84.3KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/saga_baikaikoukokusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/saga_baikaikoukokusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産媒介公告書（佐世保出張所）（PDF形式：79.4KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/sasebo_baikaikoukokusyo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/sasebo_baikaikoukokusyo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] 役員等名簿（PDF形式：22.4KB）</title>
+    <link>https://lfb.mof.go.jp/fukuoka/content/018/yakuintoumeibo_R81014.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/fukuoka/content/018/yakuintoumeibo_R81014.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/fukuoka/kanzai/pagefukuokahp018000103.html</description>
+  </item>
+  <item>
+    <title>[消失] エリアエキスパート選定方式に関する公告（不動産鑑定評価業務（価格）：東京都目黒区）（PDF形式：99KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/content/20261211tou61.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kantou/content/20261211tou61.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kantou/new2026.html</description>
+  </item>
+  <item>
+    <title>[消失] 一般競争入札公告（複合機の賃貸借及び保守業務）（PDF形式：230KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/procurement/20251226koukoku.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kantou/procurement/20251226koukoku.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kantou/new_nyuusatsu.htm</description>
+  </item>
+  <item>
+    <title>[消失] エリアエキスパート選定方式に関する公告（不動産鑑定評価業務（価格）：東京都町田市）（PDF形式：138KB）</title>
+    <link>https://lfb.mof.go.jp/kantou/procurement/koukoku-eria-machida.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kantou/procurement/koukoku-eria-machida.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kantou/new2026.html</description>
+  </item>
+  <item>
+    <title>[消失] 製造たばこ小売販売業許可者一覧（PDF形式：223.6KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/019/01900129.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/019/01900129.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/file/rizai/pagekk_cnt_20260213001.html</description>
+  </item>
+  <item>
+    <title>[消失] 製造たばこ小売販売業営業所移転許可者一覧（PDF形式：120.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/019/01900130.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/019/01900130.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/file/rizai/pagekk_cnt_20260213001.html</description>
+  </item>
+  <item>
+    <title>[消失] 普通財産売払申請書（PDF形式：101.9KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03800079.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03800079.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 誓約書（PDF形式：43KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03800080.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03800080.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 公表にかかる同意書（PDF形式：80.1KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03800081.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03800081.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 普通財産売払申請書（他省庁所管の物件）（PDF形式：75.1KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03800256.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03800256.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 役員一覧（PDF形式：25.2KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03800619.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03800619.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 委任状（PDF形式：22.1KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03800620.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03800620.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 国有財産の一般競争入札のご案内（PDF形式：876.6KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801513.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801513.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 入札要領・関係法令（抄）・契約書（案）（PDF形式：685.1KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801514.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801514.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 物件調書補足説明等（PDF形式：534.6KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801516.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801516.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/soon/index_00001.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081203】の物件調書はこちら（PDF形式：2,626.9KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801526.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801526.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081401】の物件調書はこちら（PDF形式：1,250.1KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801527.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801527.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081402】の物件調書はこちら（PDF形式：2,799.4KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801528.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801528.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081403】の物件調書はこちら（PDF形式：1,034.5KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801529.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801529.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081601】の物件調書はこちら（PDF形式：1,735.1KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801531.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801531.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081602】の物件調書はこちら（PDF形式：1,442.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801532.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801532.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081603】の物件調書はこちら（PDF形式：2,363.2KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801533.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801533.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081604】の物件調書はこちら（PDF形式：1,979.7KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801534.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801534.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081605】の物件調書はこちら（PDF形式：2,335.3KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801535.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801535.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081606】の物件調書はこちら（PDF形式：2,324.9KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801536.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801536.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 【081607】の物件調書はこちら（PDF形式：2,299KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801537.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801537.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 令和8年度第1回すぐに購入できる物件一覧の印刷用データ（PDF形式：52.4KB）</title>
+    <link>https://lfb.mof.go.jp/kinki/content/038/03801553.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/kinki/content/038/03801553.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/kinki/kanzai/pagekinkihp0380801.html</description>
+  </item>
+  <item>
+    <title>[消失] 公用・公共用の取得等要望を受け付ける物件（高知県）（PDF形式：108.7KB）</title>
+    <link>https://lfb.mof.go.jp/shikoku/content/033/03300237.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/shikoku/content/033/03300237.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/shikoku/kouchi/3040104.html</description>
+  </item>
+  <item>
+    <title>[消失] 出前講座のチラシはこちらをご覧ください。（PDF形式：531.1KB）</title>
+    <link>https://lfb.mof.go.jp/tohoku/fukushima/soumu/demaekouza.pdf</link>
+    <guid isPermaLink="false">dead:https://lfb.mof.go.jp/tohoku/fukushima/soumu/demaekouza.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://lfb.mof.go.jp/tohoku/fukushima/fk-20210428-00001.html</description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/data/s60/img/e1-01-x/cov/pdf/s60-e1-01-x-cov.pdf</title>
+    <link>https://www.bb.mof.go.jp/data/s60/img/e1-01-x/cov/pdf/s60-e1-01-x-cov.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/data/s60/img/e1-01-x/cov/pdf/s60-e1-01-x-cov.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] 製本と異なる字形で表示する箇所（PDF／100KB）</title>
+    <link>https://www.bb.mof.go.jp/help/reference.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/help/reference.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://www.bb.mof.go.jp/help/</description>
+  </item>
+  <item>
+    <title>[消失] 検索操作マニュアル（PDF／100KB）</title>
+    <link>https://www.bb.mof.go.jp/manual/manual.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/manual/manual.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: https://www.bb.mof.go.jp/help/</description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL196972001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL196972001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL196972001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL196973001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL196973001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL196973001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL196975001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL196975001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL196975001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL196976001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL196976001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL196976001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL196977001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL196977001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL196977001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL196978001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL196978001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL196978001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/dlpdf/DL19697C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1969/pdf/196977001000090.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1969/pdf/196977001000090.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1969/pdf/196977001000090.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197012001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197012001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197012001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197013001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197013001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197013001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197014001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197014001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197014001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197021001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197021001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197021001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197022001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197022001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197022001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197023001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197023001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197023001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197031001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197031001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197031001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197032001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197032001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197032001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197033001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197033001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197033001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197072001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197072001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197072001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197073001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197073001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197073001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197075001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197075001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197075001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197076001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197076001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197076001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197077001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197077001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197077001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL197078001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL197078001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL197078001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1970/dlpdf/DL19707C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197111001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197111001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197111001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197112001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197112001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197112001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197113001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197113001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197113001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197114001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197114001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197114001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197121001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197121001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197121001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197122001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197122001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197122001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1971/dlpdf/DL197123001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1971/dlpdf/DL197123001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1971/dlpdf/DL197123001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197211001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197211001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197211001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197212001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197212001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197212001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197213001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197213001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197213001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197214001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197214001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197214001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197221001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197221001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197221001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197222001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197222001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197222001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197223001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197223001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197223001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197231001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197231001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197231001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197232001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197232001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197232001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197233001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197233001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197233001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197272001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197272001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197272001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197273001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197273001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197273001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197275001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197275001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197275001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197276001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197276001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197276001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197277001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197277001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197277001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL197278001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL197278001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL197278001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1972/dlpdf/DL19727C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197311001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197311001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197311001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197312001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197312001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197312001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197313001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197313001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197313001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197314001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197314001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197314001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197321001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197321001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197321001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197322001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197322001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197322001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197323001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197323001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197323001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197331001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197331001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197331001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197332001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197332001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197332001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197333001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197333001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197333001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197372001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197372001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197372001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197373001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197373001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197373001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197375001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197375001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197375001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197376001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197376001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197376001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197377001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197377001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197377001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL197378001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL197378001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL197378001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1973/dlpdf/DL19737C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197411001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197411001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197411001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197412001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197412001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197412001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197413001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197413001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197413001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197414001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197414001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197414001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197421001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197421001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197421001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197422001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197422001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197422001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197423001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197423001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197423001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197431001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197431001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197431001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197432001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197432001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197432001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197433001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197433001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197433001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197472001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197472001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197472001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197473001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197473001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197473001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197475001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197475001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197475001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197476001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197476001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197476001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197477001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197477001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197477001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL197478001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL197478001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL197478001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1974/dlpdf/DL19747C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL197572001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL197572001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL197572001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL197573001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL197573001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL197573001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL197575001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL197575001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL197575001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL197576001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL197576001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL197576001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL197577001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL197577001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL197577001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL197578001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL197578001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL197578001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1975/dlpdf/DL19757C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197611001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197611001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197611001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197612001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197612001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197612001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197613001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197613001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197613001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197621001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197621001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197621001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197622001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197622001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197622001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197623001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197623001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197623001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197632001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197632001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197632001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197633001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197633001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197633001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197672001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197672001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197672001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197673001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197673001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197673001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197675001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197675001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197675001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197676001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197676001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197676001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197677001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197677001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197677001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL197678001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL197678001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL197678001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1976/dlpdf/DL19767C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197711001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197711001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197711001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197711011.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197711011.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197711011.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197712001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197712001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197712001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197712011.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197712011.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197712011.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197713001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197713001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197713001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197714001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197714001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197714001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197721001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197721001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197721001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197721002.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197721002.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197721002.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197722001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197722001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197722001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197722002.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197722002.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197722002.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197723001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197723001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197723001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197723002.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197723002.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197723002.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197731001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197731001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197731001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197732001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197732001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197732001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197733001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197733001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197733001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197772001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197772001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197772001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197773001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197773001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197773001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197775001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197775001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197775001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197776001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197776001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197776001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197777001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197777001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197777001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL197778001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL197778001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL197778001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777A0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777A0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777A0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777A0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777A0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777A0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777C0010.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777C0010.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777C0010.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777C0012.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777C0012.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1977/dlpdf/DL19777C0012.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197811001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197811001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197811001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197812001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197812001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197812001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197813001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197813001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197813001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197814001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197814001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197814001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197821001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197821001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197821001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197822001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197822001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197822001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
+  </item>
+  <item>
+    <title>[消失] https://www.bb.mof.go.jp/server/1978/dlpdf/DL197823001.pdf</title>
+    <link>https://www.bb.mof.go.jp/server/1978/dlpdf/DL197823001.pdf</link>
+    <guid isPermaLink="false">dead:https://www.bb.mof.go.jp/server/1978/dlpdf/DL197823001.pdf:2027-01-02T08:31:10.999144+00:00</guid>
+    <pubDate>Sat, 02 Jan 2027 08:31:10 +0000</pubDate>
+    <description>消失文書。参照元: </description>
   </item>
 </channel></rss>
